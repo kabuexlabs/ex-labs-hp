@@ -1,0 +1,43 @@
+---
+// イベント案内用の LINE アカウント（2026-11-30 資料「LINE情報」）。PC は QR、スマホはボタンで友だち追加。
+// VARS.LINE_URL が無い間は何も出さない。QR 画像は public/assets/zengaku/line-qr.png（リンクと同じ宛先）。
+import { VARS } from '../../lib/zengaku';
+---
+{VARS.LINE_URL && (
+  <section class="sec linesec" id="line">
+    <div class="wrap">
+      <div class="linebox rv">
+        <div class="linebox-t">
+          <p class="linebox-en" aria-hidden="true">LINE</p>
+          <h2 class="linebox-h">イベントの案内を<span>LINEで受け取る</span></h2>
+          <p class="linebox-d">視察や勉強会、海外研修の案内を、LINEでお届けします。</p>
+          <a class="linebox-btn" href={VARS.LINE_URL} target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.7 2 11.2c0 4 3.5 7.3 8.3 8v2.6c0 .4.5.6.8.3l3.5-3.2c4.3-1 7.4-4 7.4-7.7C22 6.7 17.5 3 12 3z"/></svg>
+            LINEで友だち追加
+          </a>
+        </div>
+        <a class="linebox-qr" href={VARS.LINE_URL} target="_blank" rel="noopener" aria-label="LINEの友だち追加ページを開く">
+          <img src="/assets/zengaku/line-qr.png" width="520" height="520" alt="LINE友だち追加のQRコード" loading="lazy" />
+        </a>
+      </div>
+    </div>
+  </section>
+)}
+<style is:global>
+.linesec{padding:64px 0}
+.linebox{max-width:880px;margin:0 auto;display:grid;grid-template-columns:1fr 200px;gap:36px;align-items:center;background:#fff;border:2px solid #06c755;border-radius:22px;padding:40px 44px}
+.linebox-en{font-family:var(--en);font-style:italic;font-size:20px;color:#06a648;letter-spacing:.12em;line-height:1}
+.linebox-h{font-family:var(--mincho);font-weight:800;font-size:clamp(22px,3.2vw,30px);letter-spacing:.06em;line-height:1.5;margin:8px 0 10px}
+.linebox-h span{display:inline-block}
+.linebox-d{color:var(--ink-2)}
+.linebox-btn{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:#06c755;color:#fff;font-weight:900;text-decoration:none;padding:14px 28px;border-radius:999px;letter-spacing:.06em;transition:transform .2s,background .2s}
+.linebox-btn:hover{background:#05b04b;transform:translateY(-2px)}
+.linebox-btn svg{width:24px;height:24px}
+.linebox-qr{display:block;border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff}
+.linebox-qr img{display:block;width:100%;height:auto}
+@media (max-width:700px){
+  .linebox{grid-template-columns:1fr;gap:20px;padding:30px 20px;text-align:center}
+  .linebox-qr{display:none}
+  .linebox-btn{width:100%;justify-content:center}
+}
+</style>

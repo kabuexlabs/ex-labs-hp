@@ -70,8 +70,9 @@ const applyHref = `${BASE}/milano/#apply`;
       <li><a href={`${BASE}/#contact`}>お問い合わせ</a></li>
       <li><a href={`${BASE}/privacy/`}>プライバシーポリシー</a></li>
     </ul>
-    {(VARS.SNS_INSTAGRAM || VARS.SNS_X) && (
+    {(VARS.SNS_INSTAGRAM || VARS.SNS_X || VARS.LINE_URL) && (
       <ul class="sns">
+        {VARS.LINE_URL && <li><a href={VARS.LINE_URL} target="_blank" rel="noopener" aria-label="LINE" class="sns-line"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C6.5 3 2 6.7 2 11.2c0 4 3.5 7.3 8.3 8v2.6c0 .4.5.6.8.3l3.5-3.2c4.3-1 7.4-4 7.4-7.7C22 6.7 17.5 3 12 3z"/></svg></a></li>}
         {VARS.SNS_INSTAGRAM && <li><a href={VARS.SNS_INSTAGRAM} target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a></li>}
         {VARS.SNS_X && <li><a href={VARS.SNS_X} target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4h4.6l4 5.6L17.4 4H20l-6.2 7.2L20.5 20h-4.6l-4.3-6-5.1 6H4l6.4-7.4z" fill="currentColor"/></svg></a></li>}
       </ul>
@@ -218,6 +219,7 @@ ul,ol{padding:0;list-style:none}
 .sns{display:flex;justify-content:center;gap:18px;margin-bottom:22px}
 .sns a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);box-shadow:var(--sh)}
 .sns svg{width:22px;height:22px}
+.sns .sns-line{background:#06c755;color:#fff}
 .copy{font-size:12px;color:var(--muted);letter-spacing:.06em}
 [data-page="milano"] .ft{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 @media (min-width:821px){[data-page="milano"] .ft{padding-bottom:40px}}
@@ -231,7 +233,7 @@ ul,ol{padding:0;list-style:none}
 .sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:45;transition:transform .35s,opacity .35s}
 .sticky-btn{display:flex;align-items:center;justify-content:center;min-height:62px;border-radius:14px;background:var(--red);color:#fff;font-weight:900;font-size:17px;letter-spacing:.08em;text-decoration:none;box-shadow:0 10px 26px rgba(23,40,80,.25);position:relative}
 .sticky-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--ink);font-size:12px;font-weight:700;padding:3px 14px;border-radius:999px;letter-spacing:.08em;line-height:1.5;white-space:nowrap}
-.at-apply .sticky{transform:translateY(140%);opacity:0;pointer-events:none}
+.at-apply .sticky,html.js:not(.scrolled) .sticky{transform:translateY(140%);opacity:0;pointer-events:none}
 @media (min-width:821px){.sticky{display:none}}
 .menu-open .sticky,.menu-open .totop{opacity:0;pointer-events:none}
 </style>

@@ -16,16 +16,34 @@ export const EVENT = 'ミラノ建築短期留学ツアー';
 
 // ---- 未確定の値（原稿 0.3）。値が入ったら null を文字列に置き換える ----
 export const VARS = {
-  TOUR_DATES: null as string | null,
-  TOUR_PLACES: null as string | null,
-  TOUR_COST: null as string | null,
+  // 2026-11-30 資料「文章訂正」で確定：日程 3/3〜3/10、訪問先と行程（milano/index.astro の SPOTS・DAYS）、費用の負担範囲
+  TOUR_DATES: '2027年3月3日（水）〜3月10日（水）' as string | null,
+  TOUR_PLACES: 'ドゥオーモ、サンシーロ、ボスコ・ヴェルティカーレなど、ミラノの建築とまちづくりの現場を訪ねます。訪問先と行程は、このページの「訪問先」「行程」をご覧ください。' as string | null,
+  TOUR_COST: '航空券代と宿泊費は無料です。食費、海外保険代、お土産代、ご自宅から日本の空港までの交通費は、ご自身の負担です。' as string | null,
   SEMINAR_DATES: null as string | null,
   DEADLINE_TIME: '23:59',
   SUPPORTERS: [] as string[], // 掲載の確認が取れた名前だけ。空の間はセクションごと出さない
-  MEMBERS: [] as { role: string; name: string; aff: string }[], // 代表以外。本人の確認が取れたものだけ
+  // 代表以外。本人の確認が取れたものだけ。2026-11-30 資料「出せる実績」の学生代表のメンバー（掲載順は資料のまま）
+  // 読み：水島 杏＝ミズシマ モモ／福田 笑心＝にこ／飯泉 菜帆＝いいずみ なほ／松本 維心＝まつもと いしん／大井 悠生＝おおい ゆうせい
+  // 水島さんの所属は資料から読み取れなかったため空（ユーザー確認待ち）
+  MEMBERS: [
+    { role: '学生代表メンバー', name: '水島 杏', aff: '' },
+    { role: '学生代表メンバー', name: '福田 笑心', aff: '法政大学 人間環境学部 2年' },
+    { role: '学生代表メンバー', name: '大場 麻貴', aff: '東京大学 理科一類 1年' },
+    { role: '学生代表メンバー', name: '飯泉 菜帆', aff: '昭和女子大学 国際学部 3年' },
+    { role: '学生代表メンバー', name: '森合 浩太郎', aff: '東洋大学 総合情報学部 3年' },
+    { role: '学生代表メンバー', name: '松本 維心', aff: '早稲田大学 建築学科 修士1年' },
+    { role: '学生代表メンバー', name: '大井 悠生', aff: '工学院大学 建築学部 建築デザイン学科 3年' },
+  ] as { role: string; name: string; aff: string }[],
   CONTACT_EMAIL: null as string | null, // 必須（公開前に必ず入れる）
   SNS_INSTAGRAM: null as string | null,
   SNS_X: null as string | null,
+  // イベント案内用の LINE アカウント（2026-11-30 資料「LINE情報」。QR は public/assets/zengaku/line-qr.png で、同じ宛先）
+  LINE_URL: 'https://line.me/ti/p/8_VWjN-Tmb' as string | null,
+  // ミラノツアーの応募フォーム（2026-11-30 資料「応募フォーム／回答者リンク」の Google フォーム）。
+  // 値がある間、応募ボタンはこのフォームを別タブで開く（回答は運営のスプレッドシートに集まる）。
+  // null に戻すと、サイト内のフォーム（受付番号・紹介コード・自動返信つき）に切り替わる。
+  APPLY_FORM_URL: 'https://forms.gle/VTLChzEreZoWJgGP8' as string | null,
   CAMPUS_SEMINAR: null as string | null,
   OPERATOR: null as string | null, // 必須（プライバシーポリシーの事業者名・所在地）
 };
@@ -35,7 +53,8 @@ export const SHOW = {
   TOUR_DATES: VARS.TOUR_DATES ?? '2027年3月（日程は決まり次第お知らせします）',
   TOUR_PLACES: VARS.TOUR_PLACES ?? 'ミラノ市内の建築・街づくりの現場（詳細は決まり次第お知らせします）',
   TOUR_COST: VARS.TOUR_COST ?? '決まり次第、このページでお知らせします',
-  SEMINAR_DATES: VARS.SEMINAR_DATES ?? '2027年1月〜3月に全2回（日程と会場は、応募された方にメールでお知らせします）',
+  // 2026-11-30：業種セミナーは1回の可能性もあるので、回数は書かない
+  SEMINAR_DATES: VARS.SEMINAR_DATES ?? '2027年1月〜3月（日程と会場は、応募された方にメールでお知らせします）',
   CAMPUS_SEMINAR: VARS.CAMPUS_SEMINAR ?? '日程調整中',
 };
 
@@ -272,7 +291,7 @@ export async function mailMilano(rec: MilanoRecord, origin: string): Promise<boo
 ・応募締切：2027年1月15日（金）
 ・選考は、応募いただいた順に行います。
 ・結果は、応募締切のあとにこのメールアドレスへお知らせします。
-・業種セミナー（全2回）の日程と会場も、メールでご案内します。
+・業種セミナーの日程と会場も、メールでご案内します。
 
 ■ 友達に紹介する
 下のリンクから、友達にもこのツアーを紹介できます。

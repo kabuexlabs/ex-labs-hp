@@ -10,7 +10,7 @@ for (const [k, v] of Object.entries(NOINDEX_HEADERS)) Astro.response.headers.set
 const t = Astro.url.searchParams.get('t') ?? '';
 const rec = t ? await findMilanoByToken(t).catch(() => null) : null;
 const link = rec ? refLink(Astro.url.origin, rec.myRef) : '';
-const shareText = `ミラノで建築を学ぶ短期留学ツアーに応募しました。建築に興味があれば、学部は問わないそうです。応募は1月15日まで。\n${link}`;
+const shareText = `ミラノで建築を学ぶ短期留学ツアーに応募しました。まちづくりに興味があれば、学部は問わないそうです。応募は1月15日まで。\n${link}`;
 const lineHref = `https://line.me/R/share?text=${encodeURIComponent(shareText)}`;
 const xHref = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}`;
 ---
