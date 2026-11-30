@@ -10,7 +10,9 @@ permissions:
   issues: write
 jobs:
   smoke:
-    if: github.event.deployment_status.state == 'success'
+    # 2026-11-30：同じリポジトリに未来視察連盟のサイト（sites/mirai-inspect、別の Vercel プロジェクト）を追加した。
+    # そちらのデプロイではこの確認（ex Labs のページを見る）を動かさない。プロジェクト名に「mirai」を含めること。
+    if: github.event.deployment_status.state == 'success' && !contains(github.event.deployment.environment, 'mirai') && !contains(github.event.deployment_status.environment_url, 'mirai')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -23,8 +25,12 @@ jobs:
           ENV_NAME: ${{ github.event.deployment.environment }}
           ENV_URL: ${{ github.event.deployment_status.environment_url }}
         run: |
-          if [ "$ENV_NAME" = "Production" ]; then echo "base=https://kabuexlabs.com" >> "$GITHUB_OUTPUT"; else echo "base=$ENV_URL" >> "$GITHUB_OUTPUT"; fi
-          echo "env=$ENV_NAME" >> "$GITHUB_OUTPUT"
+          # Vercel のプロジェクトが複数になると、環境名が「Production – プロジェクト名」の形になることがある。
+          # 「Production」で始まれば本番として扱う（未来視察連盟のサイトは上の if で除外済み）。
+          case "$ENV_NAME" in
+            Production*) echo "base=https://kabuexlabs.com" >> "$GITHUB_OUTPUT"; echo "env=Production" >> "$GITHUB_OUTPUT" ;;
+            *) echo "base=$ENV_URL" >> "$GITHUB_OUTPUT"; echo "env=$ENV_NAME" >> "$GITHUB_OUTPUT" ;;
+          esac
       - name: CDN の切り替わりを少し待つ
         run: sleep 20
       - name: 主要ページの確認

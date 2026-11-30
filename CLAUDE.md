@@ -175,5 +175,4 @@
 - 未確定の値（原稿の `{{ }}`）は src/lib/zengaku.ts の `VARS` 1か所。問い合わせ先は mirai.inspec@gmail.com（2026-11-30 ユーザー指定。「inspec」で t なし）。**プライバシーポリシーのページは 2026-11-30 ユーザー指示で削除**（リンク・同意チェックも外した。フォームには利用目的の1行だけ。原稿から戻さない）。締切（2027-01-15 23:59 JST）を過ぎると応募ボタン・フォーム・API が自動で受付終了。
 - 応募は Redis `zg:*`（受付番号＝連番、同じメールは2回目不可、紹介コード `?ref=`）。自動返信は sendMail の `fromName`（差出人名だけ団体名、アドレスは自社 SMTP）。合言葉 `ZENGAKU_PREVIEW_PASSWORD`（Basic 認証）・`ZENGAKU_ADMIN_KEY`（未設定なら YOYAKU_ADMIN_KEY）。
 - **2026-11-30 Drive 資料（フォルダ「学生団体＿かるらさん」）で更新**：募集対象は「まちづくりに興味のある学生」（「建築業界」に戻さない。表記は「まちづくり」）。日程 2027年3月3日（水）〜10日（水）、訪問先8か所と行程は milano/index.astro の `SPOTS`・`DAYS`。費用は「航空券代と宿泊費は無料／食費・海外保険代・お土産代・自宅〜日本の空港の交通費は自己負担」。**業種セミナーの回数は書かない**。応募は Google フォーム（`VARS.APPLY_FORM_URL`。null でサイト内フォームに戻る。ユーザーがミラノ留学のフォームと確認済み）。LINE 案内は `VARS.LINE_URL`＋`LineBox.astro`。学生代表メンバー7名は `VARS.MEMBERS`（水島さんの所属は確認待ち）。写真は public/assets/zengaku/。
-- 独自ドメイン（mirai＋inspect を含む名前）はユーザーの取得待ち。向け先の設定は vercel.json の変更になるので、プレビュー確認の手順を守る。
-
+- **2026-11-30 独立したサイトに分離：正本は `sites/mirai-inspect/`**（独立した Astro プロジェクト。別の Vercel プロジェクトで https://mirai-inspect.com として公開、検索に出す。手順は同フォルダの README.md）。内容の修正は必ず `sites/mirai-inspect/` 側で行う（設定は `src/lib/site.ts` の `VARS`）。直下の `/preview/zengaku-h4tq8wnm/` は新ドメインの動作確認後に転送へ切り替える予定で、それまでは触らない。部品の版は直下と同じに固定（`scripts/deps-guard.mjs` が両方を見る）。Vercel のプロジェクト名には「mirai」を含める（deploy-smoke／site-check がこの名前で除外する）。

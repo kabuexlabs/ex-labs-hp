@@ -59,3 +59,10 @@
 - ドメイン：ユーザー希望は「mirai」「inspect」を入れた独自ドメイン（例 mirai-inspect.com／.jp）。「.inspect」という末尾は存在しない。取得と Vercel への追加が済んだら、vercel.json でそのドメインの「/」をこの LP に向ける（配信設定の変更なので、プレビューで確認してから本番に出す手順）。
 - 2026-11-30 問い合わせ先メールを mirai.inspec@gmail.com に設定（ユーザー指定。「inspec」で t なし）。トップ・ミラノ・プライバシーポリシー・自動返信メールに反映。残る「未定」は事業者名・所在地（OPERATOR）だけ。
 - 2026-11-30 ユーザー指示「プライバシーポリシーはなしでいい」：/privacy/ のページ、フッターとミラノのページのリンク、フォームの「プライバシーポリシーに同意する」のチェックを削除。フォームには代わりに利用目的の1行（「入力いただいた内容は、〜の選考とご連絡のために使います。」）を置いた。事業者名・所在地（OPERATOR）は不要になった。
+- 2026-11-30 **独立したサイトに分離**（ユーザー指示：kabuexlabs.com とは完全に分けて、GitHub は1つで運営）。取得したドメインは **mirai-inspect.com**、検索に出す。
+  - 専用フォルダ `sites/mirai-inspect/`（独立した Astro プロジェクト。手順は同フォルダの README.md）。Vercel に新しいプロジェクト（Root Directory = `sites/mirai-inspect`、名前に「mirai」を含める）を作って公開する。
+  - URL は `/`・`/milano/`・`/representative/`。canonical・OGP 画像（ogp.png／ogp-milano.png）・sitemap.xml・robots.txt・団体の構造化データを追加。Basic 認証（ZENGAKU_PREVIEW_PASSWORD）は無し。
+  - 学内代表フォームは、保存先（KV）の設定が無い間はメールでの応募案内に切り替わる。メール送信は `src/lib/mail.ts`（差出人は新プロジェクトの SMTP_USER）。
+  - ex Labs 側の自動チェック（deploy-smoke／site-check）は、環境名・URL に「mirai」を含むデプロイを除外し、環境名が「Production – プロジェクト名」になっても本番として扱うようにした。`scripts/deps-guard.mjs` は両方のフォルダの版を見る。
+  - **内容を直すときは `sites/mirai-inspect/` 側を直す。** kabuexlabs.com の `/preview/zengaku-h4tq8wnm/` は、新ドメインの動作を確認したあとに新ドメインへの転送に切り替える（それまでは古い内容のまま残る）。
+

@@ -11,7 +11,7 @@ permissions:
   issues: write
 jobs:
   check:
-    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && startsWith(github.event.deployment.environment, 'Production') && !contains(github.event.deployment.environment, 'mirai') && !contains(github.event.deployment_status.environment_url, 'mirai'))
     runs-on: ubuntu-24.04 # ブラウザ（Playwright）が対応している版に固定
     timeout-minutes: 60 # 画面の撮影が終わらないまま何時間も動き続けないようにする
     steps:

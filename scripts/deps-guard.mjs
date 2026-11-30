@@ -12,14 +12,19 @@ const APPROVED = {
   vite: '8.1.3',
 };
 
-const lock = JSON.parse(fs.readFileSync(new URL('../package-lock.json', import.meta.url), 'utf8'));
-const pkg = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+// リポジトリ直下（ex Labs のサイト）と、sites/mirai-inspect（未来視察連盟のサイト。別の Vercel プロジェクト）の両方を見る
 let bad = 0;
-for (const [name, ver] of Object.entries(APPROVED)) {
-  const got = lock.packages?.[`node_modules/${name}`]?.version;
-  if (got !== ver) { console.error(`✗ ${name}: package-lock は ${got ?? '（なし）'}、許可している版は ${ver}`); bad++; }
-  const spec = pkg.dependencies?.[name];
-  if (spec !== undefined && spec !== ver) { console.error(`✗ ${name}: package.json の指定が "${spec}"（"${ver}" に固定すること）`); bad++; }
+for (const [label, dir] of [['直下', '../'], ['sites/mirai-inspect', '../sites/mirai-inspect/']]) {
+  const lockUrl = new URL(`${dir}package-lock.json`, import.meta.url);
+  if (!fs.existsSync(lockUrl)) continue;
+  const lock = JSON.parse(fs.readFileSync(lockUrl, 'utf8'));
+  const pkg = JSON.parse(fs.readFileSync(new URL(`${dir}package.json`, import.meta.url), 'utf8'));
+  for (const [name, ver] of Object.entries(APPROVED)) {
+    const got = lock.packages?.[`node_modules/${name}`]?.version;
+    if (got !== ver) { console.error(`✗ [${label}] ${name}: package-lock は ${got ?? '（なし）'}、許可している版は ${ver}`); bad++; }
+    const spec = pkg.dependencies?.[name];
+    if (spec !== undefined && spec !== ver) { console.error(`✗ [${label}] ${name}: package.json の指定が "${spec}"（"${ver}" に固定すること）`); bad++; }
+  }
 }
 if (bad) {
   console.error('\n部品の版が許可した版と違います。本番で表示できなくなる障害を防ぐため、ここで止めます。');

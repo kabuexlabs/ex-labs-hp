@@ -1,0 +1,21 @@
+---
+// ページが見つからないとき
+import Layout from '../components/Layout.astro';
+import { BASE } from '../lib/site';
+---
+<Layout noindex page="404" title="ページが見つかりません｜全国学生 未来視察連盟" description="お探しのページは見つかりませんでした。">
+  <section class="sec nf">
+    <div class="wrap">
+      <p class="nf-en" aria-hidden="true">404</p>
+      <h1 class="nf-h">ページが見つかりません</h1>
+      <p>お探しのページは、移動したか、なくなった可能性があります。</p>
+      <p class="nf-b"><a class="btn btn-blue" href={`${BASE}/`}>トップページへ<span class="ar" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+</Layout>
+<style>
+.nf{text-align:center;min-height:56vh;background:linear-gradient(180deg,#fff,var(--sky))}
+.nf-en{font-family:var(--en);font-size:72px;line-height:1;color:var(--blue)}
+.nf-h{font-family:var(--mincho);font-weight:800;font-size:clamp(24px,4vw,34px);letter-spacing:.06em;margin:10px 0 16px}
+.nf-b{margin-top:30px}
+</style>
