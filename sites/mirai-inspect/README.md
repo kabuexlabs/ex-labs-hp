@@ -33,5 +33,6 @@ ex Labs のサイト（リポジトリ直下）とは**別の Vercel プロジ�
 
 ## 作業のしかた
 - 部品（astro・@astrojs/vercel・vite）の版は、リポジトリ直下と同じに固定（`scripts/deps-guard.mjs`。上げない。理由は直下の `docs/deploy-safety.md`）。
+- ビルドは `npm run build`（`scripts/prebuild.mjs` → `astro build`）。prebuild は、Vercel で直下の tsconfig.json が「astro/tsconfigs/base」を見つけられずに止まるのを防ぐ下準備（直下の node_modules/astro が無いときだけ案内を置く）。**Vercel の Build Command を `astro build` に直接変えない**。
 - 確認：このフォルダで `npm ci` → `npm run check`（版の確認＋ビルド）。画面は `npx astro dev --port 4323 --host 127.0.0.1`。
 - main に push すると、ex Labs のサイトとこのサイトの両方が Vercel で作り直される（互いの表示には影響しない）。

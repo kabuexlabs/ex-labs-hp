@@ -65,4 +65,4 @@
   - 学内代表フォームは、保存先（KV）の設定が無い間はメールでの応募案内に切り替わる。メール送信は `src/lib/mail.ts`（差出人は新プロジェクトの SMTP_USER）。
   - ex Labs 側の自動チェック（deploy-smoke／site-check）は、環境名・URL に「mirai」を含むデプロイを除外し、環境名が「Production – プロジェクト名」になっても本番として扱うようにした。`scripts/deps-guard.mjs` は両方のフォルダの版を見る。
   - **内容を直すときは `sites/mirai-inspect/` 側を直す。** kabuexlabs.com の `/preview/zengaku-h4tq8wnm/` は、新ドメインの動作を確認したあとに新ドメインへの転送に切り替える（それまでは古い内容のまま残る）。
-
+- 2026-11-30 新プロジェクト（mirai-inspect）の初回ビルドが「Tsconfig not found astro/tsconfigs/base」で失敗。原因：ビルドの部品が親フォルダ（直下）の tsconfig.json も読み、Vercel では直下の node_modules が無いため参照先が見つからない（手元では直下にも node_modules があり再現しない。直下の node_modules を入れない複製で再現・確認）。対処：`sites/mirai-inspect/scripts/prebuild.mjs` を build の前に実行（直下の設定は変えない）。

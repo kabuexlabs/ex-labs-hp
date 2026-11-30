@@ -5,8 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "check": "node scripts/deps-guard.mjs && astro build"
+    "build": "node scripts/prebuild.mjs && astro build",
+    "check": "node scripts/deps-guard.mjs && npm run build"
   },
   "dependencies": {
     "@astrojs/vercel": "11.0.2",
