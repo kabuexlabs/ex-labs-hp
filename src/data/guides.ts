@@ -625,6 +625,14 @@ export const guideArticles: GuideArticle[] = [
     thumb: '/assets/guide/nazotoki-seisaku.webp',
   },
   {
+    href: '/guide/madamis-shurui/',
+    title: 'マダミスの種類｜遊ぶ場所・作風・人数と時間で選ぶ',
+    desc: '店舗公演・オンライン・パッケージ、推理系・物語重視・人狼との融合、GMの有無、人数と時間、難しさの5つの軸で整理。初めての人の選び方も。',
+    date: '2026-12-01',
+    category: 'murder',
+    thumb: '/assets/guide/madamis-shurui.webp',
+  },
+  {
     href: '/guide/madamis-ninzu/',
     title: 'マダミスは何人で遊ぶ？人数別の選び方｜少人数・大人数の目安',
     desc: '人数が作品ごとに決まっている理由、少人数・6〜8人・大人数の違い、一人参加や人数が足りないときの方法を解説。',

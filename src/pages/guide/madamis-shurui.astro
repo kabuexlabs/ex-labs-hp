@@ -1,0 +1,246 @@
+---
+// マダミスの種類｜遊ぶ場所・作風・進行役の有無・人数と時間で選ぶ（2026-12-01 追加）
+// 「マダミス 種類」「マーダーミステリー 種類／ジャンル」の受け皿。柱の /guide/madamis/ の「マダミスの種類」（4タイプの紹介）を、
+// 選び方の軸ごとに掘り下げるスポーク記事。人数は /guide/madamis-ninzu/、流れと所要時間は /guide/madamis-asobikata/ が担当。
+// 作品の人数・時間・形態は作品データ（src/data/toudaimurderWorks.ts）の値をそのまま使い、手書きしない。
+// 実績・費用の記載は、既存ページ（madamis-shoshinsha・madamis-cost・madamis-tenpo）に載せている内容だけを使う。
+export const prerender = false;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import LatestPosts from '../../components/LatestPosts.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import { jsonLd } from '../../lib/microcms';
+import { tmWorks } from '../../data/toudaimurderWorks';
+
+const site = Astro.site ?? new URL('https://kabuexlabs.com');
+const pageUrl = new URL('/guide/madamis-shurui/', site).toString();
+const TITLE = 'マダミスの種類｜遊ぶ場所・作風・人数と時間で選ぶ';
+const DESC = 'マダミス（マーダーミステリー）の種類を、遊ぶ場所（店舗公演・オンライン・パッケージ）、作風（推理系・物語重視・人狼との融合）、進行役（GM）の有無、人数と時間、難しさの5つの軸で整理。初めての人の選び方と、東大マーダーミステリーサークルの作品の形式も一覧で紹介します。';
+
+// 作品データから、形態（play）・人数・時間を取り出す
+const detail = (w: (typeof tmWorks)[number], re: RegExp) => w.details?.find((d) => re.test(d.label))?.value;
+const works = tmWorks
+  .map((w) => ({ w, people: detail(w, /^人数$/), time: detail(w, /^時間$/) }))
+  .filter((x): x is { w: (typeof tmWorks)[number]; people: string; time: string } => !!x.people && !!x.time);
+const countOf = (re: RegExp) => works.filter((x) => re.test(x.w.play)).length;
+const nStore = countOf(/店舗公演/);
+const nOnline = countOf(/オンライン/);
+const nGm = countOf(/GM必須/);
+
+const toc = [
+  { id: 'overview', label: 'マダミスの種類は5つの軸で分けられる' },
+  { id: 'place', label: '遊ぶ場所で分ける' },
+  { id: 'style', label: '作風で分ける' },
+  { id: 'gm', label: '進行役（GM）の有無で分ける' },
+  { id: 'size', label: '人数と時間で分ける' },
+  { id: 'first', label: '初めての人の選び方' },
+  { id: 'works', label: '作品ごとの形式' },
+  { id: 'biz', label: '企業・店舗で使う場合の種類' },
+  { id: 'faq', label: 'よくある質問' },
+];
+
+const faqs = [
+  {
+    q: 'マダミスにはどんな種類がありますか？',
+    a: '遊ぶ場所で分けると、専門店に集まる「店舗公演型」、ビデオ通話で遊ぶ「オンライン型」、市販のセットを買って自宅で遊ぶ「パッケージ型」があります。作風で分けると、証拠と論理で犯人を導く「推理系」、役になりきって物語を味わうことを重視する作品、正体隠匿ゲームの人狼と組み合わせた作品などがあります。',
+  },
+  {
+    q: '初めてなら、どの種類を選べばよいですか？',
+    a: '進行役（GM）が付く店舗公演で、4〜6人程度・2〜3時間の作品がおすすめです。進行とルールの判断を任せられ、全員の話を把握しやすいためです。店舗や作品ページの「初心者向け」の表記も目安になります。',
+  },
+  {
+    q: 'マダミスと人狼の違いは何ですか？',
+    a: '人狼は、毎回配られる役職をもとに短い時間で正体を探り合うゲームで、何度でも遊べます。マダミスは、決まった物語と登場人物があり、参加者が登場人物になりきって事件の真相に迫ります。真相を知ってしまうため、同じ作品は原則として一度しか遊べません。両方の要素を組み合わせた作品もあります。',
+  },
+  {
+    q: 'オンラインのマダミスと店舗公演はどう違いますか？',
+    a: 'オンラインは、ビデオ通話やセッション用のツールを使って自宅から参加でき、遠方の人とも遊べます。店舗公演は、小道具や空間の演出があり、同じ場所で顔を合わせて話せます。同じ作品が両方に対応している場合もあります。',
+  },
+  {
+    q: '同じマダミスを2回遊ぶことはできますか？',
+    a: '原則としてできません。マダミスは事件の真相が明かされて終わるため、結末を知った状態では推理や駆け引きが成り立たなくなります。そのため、遊ぶ作品を選ぶときに、種類・人数・所要時間を先に確かめておくことが大切です。',
+  },
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: TITLE,
+  description: DESC,
+  about: 'マダミス（マーダーミステリー）の種類',
+  inLanguage: 'ja',
+  image: [new URL('/assets/guide/madamis-shurui.webp', site).toString()],
+  author: { '@type': 'Organization', '@id': new URL('/#organization', site).toString(), name: '株式会社ex Labs', url: site.toString() },
+  publisher: { '@type': 'Organization', '@id': new URL('/#organization', site).toString(), name: '株式会社ex Labs', url: site.toString(), logo: { '@type': 'ImageObject', url: new URL('/assets/logo.png', site).toString() } },
+  datePublished: '2026-12-01',
+  dateModified: '2026-12-01',
+  mainEntityOfPage: pageUrl,
+};
+---
+<BaseLayout
+  title="マダミスの種類｜遊ぶ場所・作風・人数と時間で選ぶ - 株式会社ex Labs"
+  description="マダミス（マーダーミステリー）の種類を、遊ぶ場所（店舗公演・オンライン・パッケージ）、作風（推理系・物語重視・人狼との融合）、進行役（GM）の有無、人数と時間、難しさの5つの軸で整理。初めての人の選び方と、東大マーダーミステリーサークルの作品の形式も一覧で紹介します。"
+  ogImage="/assets/guide/madamis-shurui.webp"
+>
+<script type="application/ld+json" set:html={jsonLd(faqLd)} />
+<script type="application/ld+json" set:html={jsonLd(articleLd)} />
+<Breadcrumb items={[
+  { name: 'ホーム', href: '/' },
+  { name: 'マダミス完全ガイド', href: '/guide/madamis/' },
+  { name: 'マダミスの種類' },
+]} />
+
+<section class="section" style="padding-top:40px"><div class="wrap">
+<p class="eyebrow">TYPES</p>
+<h1 class="h2 serif"><span class="nobr">マダミスの種類</span><br><span class="nobr">遊ぶ場所・作風・</span><span class="nobr">人数と時間で選ぶ</span></h1>
+<p class="lede"><strong>マダミス（マーダーミステリー）</strong>は、遊ぶ場所や作風によって、いくつかの種類に分かれます。同じ作品は原則として一度しか遊べないため、<strong>自分に合う種類を先に知っておく</strong>と、作品を選びやすくなります。</p>
+<p class="lede">この記事では、マダミスの種類を5つの軸で整理し、初めての人の選び方をまとめます。</p>
+<p class="pub-date">公開日：2026年12月1日</p>
+<div class="key-points"><p class="key-points-h">この記事の要点</p><ul><li>マダミスの種類とは、遊ぶ場所・作風・進行役の有無・人数と時間・難しさによる作品の分け方のことです。</li><li>遊ぶ場所では「店舗公演型」「オンライン型」「パッケージ型」、作風では「推理系」「物語重視」「人狼との融合」に分かれます。</li><li>初めてなら、進行役（GM）が付く店舗公演で、4〜6人程度・2〜3時間の作品がおすすめです。</li></ul></div>
+<nav class="toc" aria-label="目次">
+<p class="toc-h">目次</p>
+<ol>
+{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+</ol>
+</nav>
+</div></section>
+
+<section class="section tinted" id="overview"><div class="wrap narrow">
+<p class="eyebrow">OVERVIEW</p><h2 class="h2 serif">マダミスの種類は5つの軸で分けられる</h2>
+<div class="cmp-wrap"><table class="cmp-table cmp-stack"><thead><tr><th>分け方</th><th>主な種類</th><th>選ぶときに見ること</th></tr></thead><tbody>
+<tr><th scope="row">遊ぶ場所</th><td data-label="主な種類">店舗公演型／オンライン型／パッケージ型</td><td data-label="見ること">どこに集まるか、何を用意するか</td></tr>
+<tr><th scope="row">作風</th><td data-label="主な種類">推理系／物語重視／人狼との融合</td><td data-label="見ること">推理を楽しみたいか、役になりきりたいか</td></tr>
+<tr><th scope="row">進行役（GM）</th><td data-label="主な種類">GMが付く／参加者だけで進める</td><td data-label="見ること">ルールや進行を任せたいか</td></tr>
+<tr><th scope="row">人数と時間</th><td data-label="主な種類">少人数〜大人数／短編〜長編</td><td data-label="見ること">集まる人数と、使える時間</td></tr>
+<tr><th scope="row">難しさ</th><td data-label="主な種類">初心者向け／経験者向け</td><td data-label="見ること">推理の複雑さ、ルールの量</td></tr>
+</tbody></table></div>
+<p class="vc-line"><a href="/guide/madamis/" style="color:var(--accent)">マダミスとは？意味・遊び方・費用まで（完全ガイド）→</a></p>
+</div></section>
+
+<section class="section" id="place"><div class="wrap narrow">
+<p class="eyebrow">WHERE</p><h2 class="h2 serif">遊ぶ場所で分ける</h2>
+<ul class="bullets">
+<li><strong>店舗公演型</strong>：専門店に集まって遊ぶ形式です。キャラクター資料・小道具・空間が店舗に用意されていて、手ぶらで参加できます。進行役（GM）が付く公演が多く、初めての人に向いています。</li>
+<li><strong>オンライン型</strong>：ビデオ通話やセッション用のツールを使い、自宅から参加する形式です。遠方の友人とも遊べます。</li>
+<li><strong>パッケージ型（ボードゲーム型）</strong>：市販のマダミスを買って、自宅などで遊ぶ形式です。作品に決められた人数の参加者と、静かに話せる場所を用意します。</li>
+<li><strong>イベント・宿泊型</strong>：企業のイベントや宿泊施設の企画として行う形式です。複数の卓を同時に進めたり、宿泊と組み合わせたりします。</li>
+</ul>
+<p class="vc-line"><a href="/guide/madamis-tokyo/" style="color:var(--accent)">東京でマダミスを遊ぶには（店舗・公演・オンラインの探し方）→</a></p>
+</div></section>
+
+<section class="section tinted" id="style"><div class="wrap narrow">
+<p class="eyebrow">STYLE</p><h2 class="h2 serif">作風で分ける</h2>
+<ul class="bullets">
+<li><strong>推理系</strong>：証拠と論理を積み上げて犯人を導く、推理小説のような作品です。手がかりを整理して考えることが好きな人に向いています。</li>
+<li><strong>物語重視</strong>：登場人物になりきり、物語の結末を味わうことを大切にする作品です。犯人当てよりも、自分の役の目的や感情を追います。</li>
+<li><strong>人狼との融合</strong>：正体隠匿ゲーム「人狼」の駆け引きを組み合わせた作品です。誰が味方かを探り合う要素が加わります。</li>
+</ul>
+<p class="lede">作風は作品ページの紹介文や、「推理重視」「経験者向け」などの表記から読み取れます。迷ったら、店舗や主催者に好みを伝えて相談するのが確実です。</p>
+<p class="vc-line"><a href="/guide/madamis-nazotoki-chigai/" style="color:var(--accent)">マダミスと謎解き・人狼・イマーシブの違い（比較表）→</a></p>
+</div></section>
+
+<section class="section" id="gm"><div class="wrap narrow">
+<p class="eyebrow">GAME MASTER</p><h2 class="h2 serif">進行役（GM）の有無で分ける</h2>
+<p class="lede"><strong>GM（ゲームマスター）</strong>は、ルールの説明、時間の管理、真相の解説を行う進行役です。</p>
+<ul class="bullets">
+<li><strong>GMが付く作品</strong>：進行とルールの判断をすべて任せられます。分からないことをその場で聞けるので、初めてでも迷いません。</li>
+<li><strong>参加者だけで進める作品</strong>：説明書や専用のツールに沿って、参加者だけで進めます。パッケージ型やオンライン型に多い形式です。</li>
+</ul>
+</div></section>
+
+<section class="section tinted" id="size"><div class="wrap narrow">
+<p class="eyebrow">SIZE &amp; TIME</p><h2 class="h2 serif">人数と時間で分ける</h2>
+<p class="lede">マダミスの人数は作品ごとに決まっていて、1卓4〜10人程度の作品が中心です。所要時間は、次の3つが目安です。</p>
+<ul class="bullets">
+<li><strong>短編（60〜90分）</strong>：読む資料が少なく、初めての体験に向いています。</li>
+<li><strong>中編（2〜3時間）</strong>：店舗公演で多い長さです。</li>
+<li><strong>長編（4時間以上）</strong>：重厚な物語をじっくり味わう作品です。</li>
+</ul>
+<p class="vc-line"><a href="/guide/madamis-ninzu/" style="color:var(--accent)">マダミスは何人で遊ぶ？（人数別の選び方）→</a>／<a href="/guide/madamis-asobikata/" style="color:var(--accent)">マダミスの遊び方（流れ・所要時間・必要なもの）→</a></p>
+</div></section>
+
+<section class="section" id="first"><div class="wrap narrow">
+<p class="eyebrow">FOR BEGINNERS</p><h2 class="h2 serif">初めての人の選び方</h2>
+<p class="lede">初めてなら、次の3つがそろう作品から選ぶと、当日に迷いにくくなります。</p>
+<ul class="bullets">
+<li><strong>GMが付く店舗公演</strong>：進行を任せられ、必要なものも店舗にそろっています。</li>
+<li><strong>4〜6人程度・2〜3時間</strong>：全員の話を把握しやすく、発言の機会も回ってきます。</li>
+<li><strong>「初心者向け」の表記がある</strong>：推理の複雑さやルールの量を抑えた作品の目安になります。</li>
+</ul>
+<p class="vc-line"><a href="/guide/madamis-shoshinsha/" style="color:var(--accent)">マダミス初心者ガイド（不安の解消と作品の選び方）→</a></p>
+</div></section>
+
+<section class="section tinted" id="works"><div class="wrap narrow">
+<p class="eyebrow">WORKS</p><h2 class="h2 serif">作品ごとの形式</h2>
+<p class="lede">東大マーダーミステリーサークル（UNLIMITED MYSTERY）の作品を、形式とあわせて一覧にしました。人数と所要時間を案内している{works.length}作品のうち、店舗公演に対応する作品が{nStore}本、オンラインに対応する作品が{nOnline}本、GMが必須の作品が{nGm}本です。</p>
+<div class="cmp-wrap"><table class="cmp-table cmp-stack"><thead><tr><th>作品</th><th>形式</th><th>人数</th><th>所要時間</th></tr></thead><tbody>
+{works.map(({ w, people, time }) => (
+  <tr>
+    <th scope="row"><a href={`/toudaimurder/works/${w.slug}/`} style="color:var(--accent)" data-track="show" data-show={`tm-${w.slug}`} data-place="madamis-shurui">{w.title}</a></th>
+    <td data-label="形式">{w.play}</td>
+    <td data-label="人数">{people}</td>
+    <td data-label="所要時間">{time}</td>
+  </tr>
+))}
+</tbody></table></div>
+<p class="lede">東大マーダーミステリーサークルでは、評価サイト「毎月マダミスアンケート」で3か月連続1位となった作品を含む、20作品以上を制作・公演しています。</p>
+<p class="vc-line"><a href="/toudaimurder/works/" style="color:var(--accent)">公演作品の一覧を見る（東大マーダーミステリーサークル）→</a></p>
+</div></section>
+
+<section class="section" id="biz"><div class="wrap narrow">
+<p class="eyebrow">FOR BUSINESS</p><h2 class="h2 serif">企業・店舗で使う場合の種類</h2>
+<p class="lede">企業や店舗がマダミスを使う場合は、目的によって合う種類が変わります。</p>
+<ul class="bullets">
+<li><strong>社内研修・チームづくり</strong>：1卓4〜10名の卓を複数つくり、同じ作品を同時に進めます。（<a href="/guide/madamis-kenshu/" style="color:var(--accent)">マダミス研修とは</a>）</li>
+<li><strong>店舗・宿泊施設の集客</strong>：貸切公演、常設のプログラム、宿泊プランとの連動があります。（<a href="/guide/madamis-tenpo/" style="color:var(--accent)">飲食店・バー・ホテルへのマダミス導入</a>）</li>
+<li><strong>動画・配信の企画</strong>：見る人に伝わりやすい人数と長さで、オリジナルの作品を作ります。（<a href="/guide/madamis-haishin/" style="color:var(--accent)">動画・配信用マダミスの制作依頼</a>）</li>
+</ul>
+<p class="lede">オリジナル作品の制作費の目安は、シナリオ制作のみで数十万円台から、テストプレイ・運営設計まで含めて100万円前後からです（<a href="/guide/madamis-cost/" style="color:var(--accent)">マダミス制作の費用相場</a>）。</p>
+</div></section>
+
+<section class="section tinted" id="faq"><div class="wrap">
+<p class="eyebrow">FAQ</p><h2 class="h2 serif">よくある質問</h2>
+<div class="faq-list tag-murder">
+{faqs.map((f) => (
+  <div class="faq-item">
+    <p class="faq-q">{f.q}</p>
+    <p class="faq-a">{f.a}</p>
+  </div>
+))}
+</div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="cta-mini">
+<p class="cta-mini-title serif">種類・人数・時間から、遊ぶ作品を選ぶ</p>
+<a class="btn" href="/toudaimurder/works/">公演作品の一覧を見る</a>
+<p class="svc-cta-sub">オリジナルマダミスの制作は<a href="/services/murder-mystery/" style="color:var(--accent)">マダミス制作サービス</a>へ。</p>
+</div>
+<p class="vc-line" style="margin-top:48px">関連ページ：<a href="/guide/madamis/" style="color:var(--accent)">マダミスとは（完全ガイド）</a>／<a href="/guide/madamis-ninzu/" style="color:var(--accent)">マダミスは何人で遊ぶ？</a>／<a href="/guide/madamis-asobikata/" style="color:var(--accent)">マダミスの遊び方</a>／<a href="/guide/madamis-shoshinsha/" style="color:var(--accent)">マダミス初心者ガイド</a>／<a href="/guide/madamis-tokyo/" style="color:var(--accent)">東京でマダミスを遊ぶには</a>／<a href="/guide/madamis-rekishi/" style="color:var(--accent)">マーダーミステリーの歴史</a>／<a href="/guide/madamis-nazotoki-chigai/" style="color:var(--accent)">マダミスと謎解きの違い</a></p>
+</div></section>
+
+<AuthorBox />
+
+<LatestPosts category="murder" />
+
+</BaseLayout>
+
+<style>
+.wrap.narrow{max-width:820px}
+.pub-date{margin:18px auto 0;max-width:680px;font-size:12.5px;color:rgba(51,48,43,.55)}
+.wrap.narrow .lede{text-align:left}
+.wrap.narrow .cmp-wrap{margin-top:22px;margin-bottom:22px}
+.wrap.narrow .bullets{margin-top:18px;margin-bottom:22px}
+.toc{max-width:520px;margin:28px auto 0;background:#fff;border:1px solid rgba(51,48,43,.08);border-radius:18px;padding:26px 30px;box-shadow:0 6px 22px rgba(51,48,43,.06)}
+.toc-h{margin:0 0 14px;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.toc ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px}
+.toc a{font-size:14.5px;font-weight:700;color:rgba(51,48,43,.8);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.toc a:hover{color:var(--accent);border-color:var(--accent)}
+#overview,#place,#style,#gm,#size,#first,#works,#biz,#faq{scroll-margin-top:88px}
+@media(max-width:640px){.toc{padding:22px 22px}}
+</style>

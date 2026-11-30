@@ -35,6 +35,7 @@
 | マダミス 店舗 導入 / マダミス 貸切 / ホテル マダミス | /guide/madamis-tenpo/（2026-09-12 新設） |
 | マダミス 初心者 / マダミス 遊び方 | /guide/madamis-shoshinsha/ /guide/madamis-asobikata/ |
 | マダミス 人数 / マダミス 何人 / マーダーミステリー 人数 / マダミス 大人数 | /guide/madamis-ninzu/（2026-11-19 新設。所要時間は asobikata が担当） |
+| マダミス 種類 / マーダーミステリー 種類 / マーダーミステリー ジャンル | /guide/madamis-shurui/（2026-12-01 新設。柱の「マダミスの種類」を選び方の軸ごとに掘り下げる） |
 | マダミス 謎解き 違い / マーダーミステリー 人狼 違い / イマーシブ マダミス 違い | /guide/madamis-nazotoki-chigai/（2026-09-05 新設） |
 
 ## 軸3 頭脳戦

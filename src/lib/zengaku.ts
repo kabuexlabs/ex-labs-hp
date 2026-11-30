@@ -113,6 +113,7 @@ export function previewGuard(request: Request): Response | null {
 
 // ---- 入力チェック（原稿 2.7 のエラーメッセージ。画面側の JS も同じ文言） ----
 export const MSG = {
+  tooMany: '短い時間に続けて送信されました。10分ほど待ってから、もう一度お試しください。',
   required: 'この項目は入力が必要です。',
   choose: '1つ選んでください。',
   kana: '全角カタカナで入力してください。',
@@ -198,6 +199,22 @@ async function redis(...command: (string | number)[]): Promise<unknown> {
   const data = (await res.json()) as { result?: unknown; error?: string };
   if (data.error) throw new Error(`[zengaku] KV command failed: ${data.error}`);
   return data.result;
+}
+
+// 応募 API の連続送信を抑える（2026-12-01 追加）。同じ IP からは10分で5件まで（管理画面の合言葉の入力は10分で30回まで）。
+// 応募 API は誰でも送信でき、送ると入力されたアドレスへ自動返信メールが出るため、制限が無いと
+// 第三者あての迷惑メールの踏み台や、送信用アカウントの上限切れ（お問い合わせ通知が止まる）につながる。
+// KV に届かないときは制限しない（正しい応募を落とさないため。その場合は保存も失敗して 503 になる）。
+export async function tooManyRequests(request: Request, kind: 'milano' | 'rep' | 'admin', max = 5): Promise<boolean> {
+  const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim().slice(0, 64) || 'unknown';
+  try {
+    const key = `zg:rl:${kind}:${ip}`;
+    const n = Number(await redis('INCR', key));
+    if (n === 1) await redis('EXPIRE', key, 600);
+    return n > max;
+  } catch {
+    return false;
+  }
 }
 const K = {
   mSeq: 'zg:milano:seq', mApps: 'zg:milano:apps', mEmails: 'zg:milano:emails', mTokens: 'zg:milano:tokens', mRefs: 'zg:milano:refs',

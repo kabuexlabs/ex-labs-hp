@@ -14,11 +14,11 @@ import { jsonLd } from '../../lib/microcms';
 const site = Astro.site ?? new URL('https://kabuexlabs.com');
 const pageUrl = new URL('/guide/kaiyu/', site).toString();
 const TITLE = '回遊とは？意味と、商業施設・商店街で回遊を生む施策';
-const DESC = '回遊（かいゆう）の意味と読み方、回遊性・回遊率・買い回りなど関連する言葉の違い、商業施設や商店街で回遊が起きにくい理由、回遊を生む施策の種類と選び方、回遊の測り方を、施設での周遊型イベントを手がける株式会社ex Labsが解説します。';
+const DESC = '回遊（かいゆう）の意味と読み方、回遊性・回遊率・回遊コンテンツなど関連する言葉の違い、商業施設や商店街で回遊が起きにくい理由、回遊を生む施策の種類と選び方、回遊の測り方を、施設での周遊型イベントを手がける株式会社ex Labsが解説します。';
 
 const toc = [
   { id: 'meaning', label: '回遊とは（意味・読み方）' },
-  { id: 'terms', label: '回遊性・回遊率・買い回りの違い' },
+  { id: 'terms', label: '回遊性・回遊率・回遊コンテンツの違い' },
   { id: 'shuyu', label: '回遊と周遊の違い' },
   { id: 'why', label: '回遊が起きにくい理由' },
   { id: 'measures', label: '回遊を生む施策の種類' },
@@ -44,6 +44,14 @@ const faqs = [
     a: 'ほぼ同じ意味で使われます。「周遊」は参加者が巡る体験そのもの、「回遊」は施設側から見た人の流れ（回遊率・滞在時間）を指す言葉として使い分けられることが多く、商業施設では「館内回遊」、観光や街歩きでは「周遊」と呼ばれる傾向があります。',
   },
   {
+    q: '回遊コンテンツとは何ですか？',
+    a: '回遊コンテンツは、来場者が「巡ること」そのものを楽しめる展示・催し・体験のことです。スタンプラリー、館内を巡る謎解き、複数の場所に物語を置く周遊型イベントなどが当たります。買い物や食事とは別に、施設や街を巡る理由を作ります。',
+  },
+  {
+    q: '回遊を生むイベントの費用と準備期間の目安は？',
+    a: '株式会社ex Labsの目安では、受託の場合、フロアを横断する周遊型（2〜4週間の会期）で100万円前後から、街全体や複数の施設を使う場合は数百万円規模です。有料チケット型なら初期費用0円のレベニューシェア型も選べます。準備期間は、既存コンテンツの導入で2〜4週間、オリジナル制作で最短1ヶ月・標準1〜3ヶ月です。',
+  },
+  {
     q: '回遊を増やすには、何から始めればよいですか？',
     a: 'まず「どこからどこへ人を流したいか」を決めます。上層階へ上がってほしいのか、奥の区画まで歩いてほしいのか、特定の店舗に立ち寄ってほしいのかで、合う施策が変わります。行ってほしい場所が決まったら、そこへ行く理由を作る施策（案内の見直し、特典、周遊型イベントなど）を選びます。',
   },
@@ -64,13 +72,13 @@ const articleLd = {
   author: { '@type': 'Organization', '@id': new URL('/#organization', site).toString(), name: '株式会社ex Labs', url: site.toString() },
   publisher: { '@type': 'Organization', '@id': new URL('/#organization', site).toString(), name: '株式会社ex Labs', url: site.toString(), logo: { '@type': 'ImageObject', url: new URL('/assets/logo.png', site).toString() } },
   datePublished: '2026-11-27',
-  dateModified: '2026-11-27',
+  dateModified: '2026-12-01',
   mainEntityOfPage: pageUrl,
 };
 ---
 <BaseLayout
   title="回遊とは？意味と、商業施設・商店街で回遊を生む施策 - 株式会社ex Labs"
-  description="回遊（かいゆう）の意味と読み方、回遊性・回遊率・買い回りなど関連する言葉の違い、商業施設や商店街で回遊が起きにくい理由、回遊を生む施策の種類と選び方、回遊の測り方を、施設での周遊型イベントを手がける株式会社ex Labsが解説します。"
+  description="回遊（かいゆう）の意味と読み方、回遊性・回遊率・回遊コンテンツなど関連する言葉の違い、商業施設や商店街で回遊が起きにくい理由、回遊を生む施策の種類と選び方、回遊の測り方を、施設での周遊型イベントを手がける株式会社ex Labsが解説します。"
   ogImage="/assets/guide/kaiyu.webp"
 >
 <script type="application/ld+json" set:html={jsonLd(faqLd)} />
@@ -108,14 +116,16 @@ const articleLd = {
 </div></section>
 
 <section class="section" id="terms"><div class="wrap narrow">
-<p class="eyebrow">TERMS</p><h2 class="h2 serif">回遊性・回遊率・買い回りの違い</h2>
+<p class="eyebrow">TERMS</p><h2 class="h2 serif">回遊性・回遊率・回遊コンテンツの違い</h2>
 <div class="cmp-wrap"><table class="cmp-table cmp-stack"><thead><tr><th>言葉</th><th>意味</th><th>使う場面</th></tr></thead><tbody>
 <tr><th scope="row">回遊</th><td data-label="意味">来場者が複数の場所を巡ること</td><td data-label="使う場面">人の流れそのものを指すとき</td></tr>
 <tr><th scope="row">回遊性</th><td data-label="意味">巡りやすさ、巡りたくなる度合い</td><td data-label="使う場面">施設や街のつくりを評価するとき</td></tr>
 <tr><th scope="row">回遊率</th><td data-label="意味">来館者のうち、複数のフロアやエリアを訪れた人の割合</td><td data-label="使う場面">施策の前後を数字で比べるとき</td></tr>
 <tr><th scope="row">買い回り</th><td data-label="意味">複数の店舗で買い物をすること</td><td data-label="使う場面">売上とのつながりを見るとき</td></tr>
 <tr><th scope="row">回遊施策</th><td data-label="意味">回遊を増やすための取り組み全般</td><td data-label="使う場面">企画や計画を立てるとき</td></tr>
+<tr><th scope="row">回遊コンテンツ</th><td data-label="意味">巡ること自体を目的にできる展示・催し・体験</td><td data-label="使う場面">施策の中身を考えるとき</td></tr>
 </tbody></table></div>
+<p class="lede"><strong>回遊コンテンツ</strong>とは、来場者が「巡ること」そのものを楽しめる展示・催し・体験のことです。スタンプラリー、館内を巡る謎解き、複数の場所に物語を置く周遊型イベントなどが当たります。買い物や食事とは別に、施設や街を巡る理由になります。</p>
 <p class="lede">回遊率に決まった計算式はありません。「何か所以上を訪れたら回遊と数えるか」「どの範囲を1か所と数えるか」を施設ごとに決め、前後を比べるときは同じ決め方でそろえます。</p>
 </div></section>
 
@@ -172,6 +182,7 @@ const articleLd = {
 <li><strong>受付と終了の場所を決める</strong>：始まりと終わりの場所で、人の流れの向きが決まります。</li>
 <li><strong>通常の営業と両立させる</strong>：一般の来館者と動線が重ならないか、店舗にどこまで協力をお願いするかを先に決めます。</li>
 </ul>
+<p class="lede">費用の目安は、受託の場合、フロアを横断する周遊型（2〜4週間の会期）で<strong>100万円前後〜</strong>、街全体や複数の施設を使う場合は数百万円規模です（株式会社ex Labsの目安）。有料チケット型なら、初期費用0円のレベニューシェア型も選べます。準備期間は、既存コンテンツの導入で2〜4週間、オリジナル制作で最短1ヶ月・標準1〜3ヶ月。参加人数は、周遊型で1日数十〜数百名の規模で設計します。</p>
 <p class="lede">株式会社ex Labsは、渋谷サクラステージ全体を周遊する「ウワサバナシ調査委員会」（東急不動産様ほか協力、日本経済新聞掲載）や、下北沢の街を歩く「ロスト・フレーム」（2026年7月〜8月31日、全公演完売）を手がけています。</p>
 <p class="vc-line"><a href="/guide/shuyu-event-seisaku/" style="color:var(--accent)">周遊イベントの制作依頼（費用・スケジュール・施設側の準備）→</a>／<a href="/guide/shotengai-event/" style="color:var(--accent)">商店街・街全体を使う回遊イベントの企画 →</a></p>
 </div></section>

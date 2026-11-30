@@ -3,7 +3,7 @@
 // 知った経路（大学／学生団体／施策）と紹介コード別の人数、CSV 書き出し。
 export const prerender = false;
 import { timingSafeEqual } from 'node:crypto';
-import { BASE, SOURCES, listMilano, listRep, jstStamp, isKvConfigured, previewGuard, NOINDEX_HEADERS } from '../../../../lib/zengaku';
+import { BASE, SOURCES, listMilano, listRep, jstStamp, isKvConfigured, previewGuard, tooManyRequests, NOINDEX_HEADERS } from '../../../../lib/zengaku';
 
 const blocked = previewGuard(Astro.request);
 if (blocked) return blocked;
@@ -17,7 +17,9 @@ if (Astro.request.method === 'POST') {
   key = String(fd?.get('key') ?? '');
   format = String(fd?.get('format') ?? '');
 }
-const ok = !!expected && !!key && Buffer.byteLength(key) === Buffer.byteLength(expected) && timingSafeEqual(Buffer.from(key), Buffer.from(expected));
+// 合言葉の総当たりを防ぐ：同じ IP からの送信は10分で30回まで（超えたら、正しい合言葉でも開かない）
+const throttled = Astro.request.method === 'POST' && (await tooManyRequests(Astro.request, 'admin', 30));
+const ok = !throttled && !!expected && !!key && Buffer.byteLength(key) === Buffer.byteLength(expected) && timingSafeEqual(Buffer.from(key), Buffer.from(expected));
 let apps: Awaited<ReturnType<typeof listMilano>> = [];
 let reps: Awaited<ReturnType<typeof listRep>> = [];
 let err = '';
