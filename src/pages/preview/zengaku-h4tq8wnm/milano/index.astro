@@ -266,7 +266,7 @@ const faq = [
           </Field>
           <Field id="referrer" label="紹介してくれた人・団体の名前"><input id="f-referrer" name="referrer" type="text" placeholder="例：〇〇大学の田中さん、〇〇サークル" maxlength="100" /></Field>
           <Field id="reason" label="応募の理由" hint="200字まで"><textarea id="f-reason" name="reason" data-max="200" aria-describedby="e-reason"></textarea><p class="cnt" data-count="reason" aria-live="polite">残り200字</p></Field>
-          <Field id="agree" label="個人情報の取り扱いへの同意" req><label class="check"><input id="f-agree" name="agree" type="checkbox" required data-msg="agree" /><span><a href={`${BASE}/privacy/`} target="_blank" rel="noopener">プライバシーポリシー</a>に同意する</span></label></Field>
+          <p class="form-note">入力いただいた内容は、ツアーの選考とご連絡のために使います。</p>
           <Field id="optin" label="賛同企業からのご案内"><label class="check"><input id="f-optin" name="optin" type="checkbox" /><span>賛同企業のセミナーやイベントの案内を受け取る</span></label></Field>
           <input type="hidden" name="ref" value="" />
           <div class="hp" aria-hidden="true"><label>空欄のまま<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
@@ -301,7 +301,6 @@ const faq = [
         {VARS.SUPPORTERS.length > 0 && <div><dt>協力</dt><dd>{VARS.SUPPORTERS.join('、')}</dd></div>}
         <div><dt>お問い合わせ</dt><dd>{VARS.CONTACT_EMAIL ? <a href={`mailto:${VARS.CONTACT_EMAIL}`}>{VARS.CONTACT_EMAIL}</a> : <><span class="tbd">準備中</span><span class="tbd-note">未定</span></>}</dd></div>
       </dl>
-      <p class="org-link rv"><a href={`${BASE}/privacy/`}>プライバシーポリシー →</a></p>
     </div>
   </section>
   <FormKit />

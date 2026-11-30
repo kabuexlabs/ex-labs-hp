@@ -12,7 +12,7 @@
 | `/milano/thanks` | `…/milano/thanks/?t=受付トークン` | `milano/thanks/index.astro` |
 | `/representative` | `…/representative/` | `representative/index.astro` |
 | `/representative/thanks` | `…/representative/thanks/` | `representative/thanks/index.astro` |
-| `/privacy` | `…/privacy/` | `privacy/index.astro` |
+| `/privacy` | （なし） | 2026-11-30 ユーザー指示で削除 |
 | （運営用） | `…/admin/` | `admin/index.astro`：応募一覧・知った経路（大学／学生団体／施策）・紹介コード別人数・CSV |
 
 共通部品：`src/components/zengaku/`（ZLayout＝head・ヘッダー・フッター・共通CSS、Head＝見出し、Field／FormKit＝フォーム）。改行は `src/components/gensou/J.astro`（BudouX）。
@@ -58,3 +58,4 @@
   - ミラノの FV とトップの企画カードに「航空券代・宿泊費は無料」の札を追加。スマホの追従ボタンは少しスクロールしてから出す。
 - ドメイン：ユーザー希望は「mirai」「inspect」を入れた独自ドメイン（例 mirai-inspect.com／.jp）。「.inspect」という末尾は存在しない。取得と Vercel への追加が済んだら、vercel.json でそのドメインの「/」をこの LP に向ける（配信設定の変更なので、プレビューで確認してから本番に出す手順）。
 - 2026-11-30 問い合わせ先メールを mirai.inspec@gmail.com に設定（ユーザー指定。「inspec」で t なし）。トップ・ミラノ・プライバシーポリシー・自動返信メールに反映。残る「未定」は事業者名・所在地（OPERATOR）だけ。
+- 2026-11-30 ユーザー指示「プライバシーポリシーはなしでいい」：/privacy/ のページ、フッターとミラノのページのリンク、フォームの「プライバシーポリシーに同意する」のチェックを削除。フォームには代わりに利用目的の1行（「入力いただいた内容は、〜の選考とご連絡のために使います。」）を置いた。事業者名・所在地（OPERATOR）は不要になった。

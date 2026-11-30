@@ -46,7 +46,7 @@ export const VARS = {
   // null に戻すと、サイト内のフォーム（受付番号・紹介コード・自動返信つき）に切り替わる。
   APPLY_FORM_URL: 'https://forms.gle/VTLChzEreZoWJgGP8' as string | null,
   CAMPUS_SEMINAR: null as string | null,
-  OPERATOR: null as string | null, // 必須（プライバシーポリシーの事業者名・所在地）
+  OPERATOR: null as string | null, // 未使用（プライバシーポリシーのページは 2026-11-30 ユーザー指示で削除）
 };
 
 // 原稿の「仮の表示」
@@ -148,8 +148,8 @@ function common(body: Record<string, unknown>, e: Errors) {
   const faculty = s(body.faculty, 80); if (!faculty) e.faculty = MSG.required;
   const grade = s(body.grade, 20); if (!grade || !GRADES.includes(grade)) e.grade = MSG.choose;
   const email = s(body.email, 254).toLowerCase(); if (!email) e.email = MSG.required; else if (!validEmail(email)) e.email = MSG.email;
-  const agree = body.agree === true || body.agree === 'on' || body.agree === '1';
-  if (!agree) e.agree = MSG.agree;
+  // 2026-11-30 ユーザー指示でプライバシーポリシーのページをなくしたため、同意のチェックは求めない（フォームには利用目的の1行だけ出す）
+  const agree = true;
   return { name, kana, univ, faculty, grade, email, agree };
 }
 
