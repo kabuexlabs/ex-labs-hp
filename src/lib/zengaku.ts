@@ -35,12 +35,13 @@ export const VARS = {
     { role: '学生代表メンバー', name: '松本 維心', aff: '早稲田大学 建築学科 修士1年' },
     { role: '学生代表メンバー', name: '大井 悠生', aff: '工学院大学 建築学部 建築デザイン学科 3年' },
   ] as { role: string; name: string; aff: string }[],
-  CONTACT_EMAIL: null as string | null, // 必須（公開前に必ず入れる）
+  CONTACT_EMAIL: 'mirai.inspec@gmail.com' as string | null, // 2026-11-30 ユーザー指定（「inspec」で t なし。指定のまま）
   SNS_INSTAGRAM: null as string | null,
   SNS_X: null as string | null,
   // イベント案内用の LINE アカウント（2026-11-30 資料「LINE情報」。QR は public/assets/zengaku/line-qr.png で、同じ宛先）
   LINE_URL: 'https://line.me/ti/p/8_VWjN-Tmb' as string | null,
   // ミラノツアーの応募フォーム（2026-11-30 資料「応募フォーム／回答者リンク」の Google フォーム）。
+  // 同日、ユーザーが「ミラノ留学のフォームはこちら」と確認済み。
   // 値がある間、応募ボタンはこのフォームを別タブで開く（回答は運営のスプレッドシートに集まる）。
   // null に戻すと、サイト内のフォーム（受付番号・紹介コード・自動返信つき）に切り替わる。
   APPLY_FORM_URL: 'https://forms.gle/VTLChzEreZoWJgGP8' as string | null,
