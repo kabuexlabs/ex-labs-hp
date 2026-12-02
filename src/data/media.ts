@@ -74,3 +74,20 @@ export const mediaItems: MediaItem[] = [
     related: [{ label: '公演ページ', href: '/kaitou/' }],
   },
 ];
+
+// 出演（音声配信・番組など）。/media/ の掲載一覧の下に、リンクだけを小さく並べる（新しいものを上に追加）。
+// 番組名・回の題名・配信日は、確認できたものだけ書く（分からないものは書かない）。
+// URL は共有用の追跡パラメータ（?si=…）を外したものを入れる。
+export interface AppearanceItem {
+  /** 何に出たか（表示する見出し） */
+  title: string;
+  /** 配信ページの URL */
+  url: string;
+  /** リンクの文言（例：配信ページ（Spotify）） */
+  linkLabel: string;
+}
+
+export const appearanceItems: AppearanceItem[] = [
+  // 2026-12-02 ユーザー提供の配信ページ。番組名・回の題名はこの環境から確認できなかったため、まだ書いていない
+  { title: '音声配信に出演しました', url: 'https://open.spotify.com/episode/5HYfw9rqqyJQ0nFXVJ9Dg5', linkLabel: '配信ページ（Spotify）' },
+];

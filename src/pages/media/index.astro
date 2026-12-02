@@ -6,7 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ListHero from '../../components/x/ListHero.astro';
 import Cls from '../../components/x/Cls.astro';
 import { jsonLd } from '../../lib/microcms';
-import { mediaItems } from '../../data/media';
+import { mediaItems, appearanceItems } from '../../data/media';
 import { seg } from '../../lib/jpbreak';
 
 // 掲載実績をマシンリーダブルにする（AI検索が「ex Labsは日経に掲載された」
@@ -95,6 +95,16 @@ const brk = (t: string): string => {
       </article>
     ))}
   </div>
+  {appearanceItems.length > 0 && (
+  <div class="xm-app">
+    <h2 class="xm-app-h">出演</h2>
+    <ul class="xm-app-l">
+      {appearanceItems.map((a) => (
+        <li><span class="xm-app-t">{a.title}</span><a href={a.url} target="_blank" rel="noopener" data-track="show" data-show="media-appearance" data-place="media-list">{a.linkLabel}<span class="xm-ext">外部サイト ↗</span></a></li>
+      ))}
+    </ul>
+  </div>
+  )}
   <p class="xm-note"><Cls text="※外部サイトの記事は、媒体側の都合により閲覧に会員登録が必要な場合や、公開が終了する場合があります。" emph={false} /></p>
   <nav class="xm-more" aria-label="関連ページ">
     <a href="/press/" class="x-btn is-line">プレスリリース&nbsp;→</a>
@@ -133,6 +143,14 @@ const brk = (t: string): string => {
 .xm-ext{font-size:10.5px;font-weight:500;opacity:.8;letter-spacing:.06em}
 .xm-rel{margin:0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;font-weight:700}
 .xm-rel a{color:var(--x-blue);border-bottom:1px solid currentColor;padding-bottom:1px}
+/* 出演（音声配信など）：掲載一覧の下に、リンクだけを小さく並べる */
+.xm-app{max-width:960px;margin:28px auto 0;padding:18px clamp(18px,4vw,32px);border:1px solid rgba(255,255,255,.35);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:baseline;color:#fff}
+.xm-app-h{margin:0;font-family:var(--x-en);font-weight:700;font-size:14px;letter-spacing:.2em;color:var(--x-lime)}
+.xm-app-l{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.xm-app-l li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;font-size:14.5px;line-height:1.7}
+.xm-app-t{font-weight:700}
+.xm-app-l a{display:inline-flex;align-items:baseline;gap:8px;color:var(--x-lime);font-weight:700;border-bottom:1px solid currentColor;padding-bottom:1px}
+@media(max-width:560px){.xm-app{grid-template-columns:minmax(0,1fr)}}
 .xm-note{max-width:960px;margin:24px auto 0;font-size:12px;line-height:1.8;color:var(--x-pale2)}
 .xm-more{max-width:960px;margin:56px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .xm-more .x-btn{padding:14px 28px}
