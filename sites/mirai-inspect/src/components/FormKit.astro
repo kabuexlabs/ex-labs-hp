@@ -58,7 +58,7 @@
           if(j&&j.ok){try{sessionStorage.removeItem('zg_ref')}catch(_){}location.href=form.dataset.next+(j.token?'?t='+encodeURIComponent(j.token):'');return}
           btn.disabled=false;btn.textContent=label;
           if(j&&j.errors){var f1=null;Object.keys(j.errors).forEach(function(k){setErr(k,j.errors[k]);if(!f1)f1=k});if(f1){var bx=form.querySelector('[data-field="'+f1+'"]');if(bx)bx.scrollIntoView({behavior:'smooth',block:'center'})}return}
-          if(msg){msg.textContent=(j&&j.closed)?'応募受付は終了しました':M.fail;msg.hidden=false}
+          if(msg){msg.textContent=(j&&j.closed)?'応募受付は終了しました':((j&&typeof j.message==='string'&&j.message)||M.fail);msg.hidden=false}
         })
         .catch(function(){btn.disabled=false;btn.textContent=label;if(msg){msg.textContent=M.fail;msg.hidden=false}});
     });

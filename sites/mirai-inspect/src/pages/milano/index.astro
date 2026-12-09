@@ -1,5 +1,5 @@
 ---
-// 全国学生 未来視察連盟「ミラノ建築短期留学ツアー」イベントページ（https://mirai-inspect.com/milano/）。原稿 2章。
+// 未来 街づくり 視察連盟「ミラノ建築短期留学ツアー」イベントページ（https://mirai-inspect.com/milano/）。原稿 2章。
 // 2026-11-30 資料（Drive「学生団体＿かるらさん」の「文章訂正」）で更新：対象は「建築業界」→「まちづくり」、日程 3/3〜3/10、
 //   訪問先8か所と8日間の行程、費用（航空券代・宿泊費は無料）、業種セミナーは回数を書かない、Q&A に海外保険を追加。
 // 応募は VARS.APPLY_FORM_URL（Google フォーム）があればそちらを開く。null ならサイト内フォーム
@@ -12,11 +12,12 @@ import Field from '../../components/Field.astro';
 import FormKit from '../../components/FormKit.astro';
 import J from '../../components/J.astro';
 import LineBox from '../../components/LineBox.astro';
+import SpotArt from '../../components/SpotArt.astro';
 import { BASE, VARS, SHOW, GRADES, SOURCES, UNIVERSITIES, CLOSED_TEXT, isClosed, PUBLIC_HEADERS } from '../../lib/site';
 
 for (const [k, v] of Object.entries(PUBLIC_HEADERS)) Astro.response.headers.set(k, v);
 const closed = isClosed();
-const KEEP = ['未来視察連盟', 'ミラノ建築短期留学ツアー', '業種セミナー', '賛同企業', 'プライバシーポリシー', '迷惑メール', 'まちづくり', 'ボスコ・ヴェルティカーレ', 'ドゥオーモ', 'サンシーロ', 'ガッレリア', 'リノベーション', 'ルネサンス', 'アーケード', 'スタジアム', 'サステナブル', 'キャンパス', '海外保険', 'お土産代'];
+const KEEP = ['視察連盟', '街づくり', 'ミラノ建築短期留学ツアー', '業種セミナー', '賛同企業', 'プライバシーポリシー', '迷惑メール', 'まちづくり', 'ボスコ・ヴェルティカーレ', 'ドゥオーモ', 'サンシーロ', 'ガッレリア', 'リノベーション', 'ルネサンス', 'アーケード', 'スタジアム', 'サステナブル', 'キャンパス', '海外保険', 'お土産代'];
 const FORM = VARS.APPLY_FORM_URL;
 
 const facts = [
@@ -31,7 +32,7 @@ const overview = [
   { k: '人数', v: '6名' },
   { k: '内容', v: SHOW.TOUR_PLACES },
   { k: '費用', v: SHOW.TOUR_COST },
-  { k: '主催', v: '全国学生 未来視察連盟' },
+  { k: '主催', v: '未来 街づくり 視察連盟' },
 ];
 const forList = ['建築やまちづくりを、海外で実際に見てみたい', 'まちづくりに関わる仕事について知りたい', '大学の外で、全国の仲間と学びたい', '建築学科ではないけれど、建築に興味がある'];
 const gains = [
@@ -66,10 +67,11 @@ const DAYS: { date: string; items: { w?: string; t: string; d?: string }[] }[] =
   { date: '3月9日（火）', items: [{ t: 'ミラノ・マルペンサ国際空港を出発' }, { t: '経由地に到着' }] },
   { date: '3月10日（水）', items: [{ t: '日本帰国に向けたフライトに搭乗' }, { t: '国内空港に到着' }, { t: '解散' }] },
 ];
-const schedule = [
+// 2026-12-08：業種セミナーが 1/10 開催予定になったので、日付の順に並べ替えた（締切 1/15 より前）。key＝赤で強調する行
+const schedule: { d: string; t: string; key?: boolean }[] = [
   { d: '2026年12月1日（火）', t: '応募受付開始' },
-  { d: `2027年1月15日（金）${VARS.DEADLINE_TIME}`, t: '応募締切' },
-  { d: '2027年1月〜3月', t: '業種セミナー' },
+  { d: '2027年1月10日（日）', t: '業種セミナー' },
+  { d: `2027年1月15日（金）${VARS.DEADLINE_TIME}`, t: '応募締切', key: true },
   { d: '2027年3月3日（水）', t: 'ミラノへ出発' },
 ];
 const faq = [
@@ -77,11 +79,11 @@ const faq = [
   { q: '学年に制限はありますか？', a: 'ありません。学部生も大学院生も応募できます。' },
   { q: '選考はどのように行われますか？', a: '応募いただいた順に行います。早めのご応募をおすすめします。' },
   { q: '結果はいつ、どのように届きますか？', a: '応募締切のあと、応募時のメールアドレスにお知らせします。' },
-  { q: '費用はかかりますか？', a: SHOW.TOUR_COST },
+  { q: '費用はかかりますか？', a: '航空券代と宿泊費は無料となりますが、食費、海外保険代、お土産代、ご自宅から日本の空港までの交通費は、ご自身の負担です。' },
   { q: '日程はいつですか？', a: VARS.TOUR_DATES ? `${VARS.TOUR_DATES}の8日間です。` : SHOW.TOUR_DATES },
   { q: '海外保険などは必要ですか？', a: '指定した保険に、必ず入っていただきます。保険代はご自身の負担です。' },
-  { q: '業種セミナーとは何ですか？', a: '賛同企業の業種を、学生がピッチ形式で紹介する勉強会です。まちづくりに関わる仕事の広さを知ることができます。' },
-  { q: 'ツアーに行けなかった場合、応募した意味はありますか？', a: 'あります。応募された方には、業種セミナーのご案内など、ツアー以外の機会もお届けします。' },
+  { q: '業種セミナーとは何ですか？', a: '賛同企業の業種を、学生がピッチ形式で紹介する勉強会です。まちづくりに関わる仕事の広さを知ることができます。2027年1月10日（日）に開催予定です。' },
+  { q: 'ツアーに行けなかった場合、応募した意味はありますか？', a: 'あります。応募された方には、2027年に企画しているバルセロナ（スペイン）短期留学ツアーや、国内での見学ツアーに、優先的にご案内させていただきます。' },
   { q: '友達と一緒に応募できますか？', a: FORM ? 'できます。応募は1人ずつ行ってください。' : 'できます。応募は1人ずつ行ってください。応募のあとに表示される紹介リンクで、友達に知らせることができます。' },
   { q: '応募内容を間違えました。', a: 'お問い合わせ先までメールでご連絡ください。' },
 ];
@@ -89,7 +91,7 @@ const faq = [
 <Layout
   page="milano"
   sticky
-  title="ミラノ建築短期留学ツアー｜全国学生 未来視察連盟"
+  title="ミラノ建築短期留学ツアー｜未来 街づくり 視察連盟"
   description="2027年3月3日〜10日、ミラノで建築とまちづくりを学ぶ短期留学ツアー。まちづくりに興味のある学生なら、大学・学年・学部は問いません。航空券代と宿泊費は無料。応募締切は2027年1月15日。"
   ogTitle="ミラノ建築短期留学ツアー｜応募受付中"
   ogDesc="世界の建築を、自分の目で。応募は1月15日まで。応募いただいた順に選考します。"
@@ -107,7 +109,7 @@ const faq = [
     </svg>
     <div class="wrap mfv-in">
       <p class="mfv-lb">{closed ? '応募受付は終了しました' : '応募受付中'}</p>
-      <p class="mfv-sub">全国学生 未来視察連盟　海外研修 第1弾</p>
+      <p class="mfv-sub">未来 街づくり 視察連盟　海外研修 第1弾</p>
       <h1 class="mfv-t"><span>ミラノ建築</span><span>短期留学ツアー</span></h1>
       <p class="mfv-catch">世界の建築を、自分の目で。</p>
       <dl class="mfv-facts">
@@ -140,10 +142,13 @@ const faq = [
       <ol class="spot-list">
         {SPOTS.map((sp, i) => (
           <li class={`spot rv d${(i % 4) + 1}`}>
-            <span class="spot-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <p class="spot-en" lang="it">{sp.en}</p>
-            <h3 class="spot-ja wb"><J t={sp.ja} keep={KEEP} /></h3>
-            <p class="spot-d wb"><J t={sp.d} keep={KEEP} /></p>
+            <div class="spot-v"><SpotArt i={i} /></div>
+            <div class="spot-b">
+              <span class="spot-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <p class="spot-en" lang="it">{sp.en}</p>
+              <h3 class="spot-ja wb"><J t={sp.ja} keep={KEEP} /></h3>
+              <p class="spot-d wb"><J t={sp.d} keep={KEEP} /></p>
+            </div>
           </li>
         ))}
       </ol>
@@ -224,7 +229,7 @@ const faq = [
       <Head en="Schedule" ja="スケジュール" />
       <ol class="sch">
         {schedule.map((s, i) => (
-          <li class={`rv d${i + 1}${i === 1 ? ' is-key' : ''}`}>
+          <li class={`rv d${i + 1}${s.key ? ' is-key' : ''}`}>
             <span class="sch-no">{i + 1}</span>
             <p class="sch-d">{s.d}</p>
             <p class="sch-t">{s.t}</p>
@@ -296,7 +301,7 @@ const faq = [
   <section class="sec org" id="organizer">
     <div class="wrap">
       <dl class="tbl org-tbl rv">
-        <div><dt>主催</dt><dd>全国学生 未来視察連盟</dd></div>
+        <div><dt>主催</dt><dd>未来 街づくり 視察連盟</dd></div>
         {VARS.SUPPORTERS.length > 0 && <div><dt>協力</dt><dd>{VARS.SUPPORTERS.join('、')}</dd></div>}
         <div><dt>お問い合わせ</dt><dd>{VARS.CONTACT_EMAIL ? <a href={`mailto:${VARS.CONTACT_EMAIL}`}>{VARS.CONTACT_EMAIL}</a> : <><span class="tbd">準備中</span><span class="tbd-note">未定</span></>}</dd></div>
       </dl>
@@ -349,14 +354,17 @@ const faq = [
 /* ---------- spots ---------- */
 .spots{background:var(--cream)}
 .spot-list{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.spot{background:#fff;border-radius:var(--r);padding:26px 22px 24px;border:1px solid var(--line);position:relative;overflow:hidden}
-.spot::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--red),var(--blue))}
-.spot-no{display:block;font-family:var(--en);font-size:40px;font-weight:500;line-height:1;color:#b9975b}
-.spot-en{font-family:var(--en);font-size:21px;font-weight:600;line-height:1.3;margin-top:12px;letter-spacing:.01em}
+.spot{background:#fff;border-radius:var(--r);border:1px solid var(--line);position:relative;overflow:hidden}
+.spot::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--red),var(--blue));z-index:1}
+.spot-v{aspect-ratio:16/9;background:var(--sky);border-bottom:1px solid var(--line)}
+.spot-v :global(svg){display:block;width:100%;height:100%}
+.spot-b{padding:20px 22px 24px}
+.spot-no{display:block;font-family:var(--en);font-size:36px;font-weight:500;line-height:1;color:#b9975b}
+.spot-en{font-family:var(--en);font-size:21px;font-weight:600;line-height:1.3;margin-top:10px;letter-spacing:.01em}
 .spot-ja{font-size:14px;font-weight:700;color:var(--blue);margin:4px 0 12px;line-height:1.6}
 .spot-d{font-size:14.5px;line-height:1.85;color:var(--ink-2)}
 @media (max-width:1000px){.spot-list{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.spot-list{grid-template-columns:1fr;gap:12px}.spot{display:grid;grid-template-columns:54px 1fr;column-gap:10px;padding:22px 18px}.spot-no{grid-row:1/4;font-size:34px}.spot-en{margin-top:0}.spot-d{grid-column:1/-1}}
+@media (max-width:560px){.spot-list{grid-template-columns:1fr;gap:14px}.spot-b{display:grid;grid-template-columns:50px 1fr;column-gap:10px;padding:18px 18px 20px}.spot-no{grid-row:1/3;font-size:32px}.spot-en{margin-top:0}.spot-d{grid-column:1/-1}}
 
 /* ---------- itinerary ---------- */
 .day-list{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:16px 22px;max-width:980px;margin:0 auto}

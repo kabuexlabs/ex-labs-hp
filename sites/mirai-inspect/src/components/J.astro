@@ -7,7 +7,7 @@ interface Props { t: string; keep?: string[]; markMax?: number }
 const parser = loadDefaultJapaneseParser();
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // 途中で切りたくない語（固有名詞・慣用句）
-const KEEP = ['決まり次第', '未来視察連盟', 'まちづくり'];
+const KEEP = ['決まり次第', '視察連盟', '街づくり', 'まちづくり'];
 const line = (raw: string) => {
   // 「**」を外して強調範囲を記録
   const marks: [number, number][] = [];

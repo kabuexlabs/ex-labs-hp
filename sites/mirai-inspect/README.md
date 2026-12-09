@@ -1,4 +1,6 @@
-# 全国学生 未来視察連盟のサイト（https://mirai-inspect.com）
+# 未来 街づくり 視察連盟のサイト（https://mirai-inspect.com）
+
+団体名は 2026-12-08 に「全国学生 未来視察連盟」から「未来 街づくり 視察連盟」へ変更（`src/lib/site.ts` の `ORG`。団体名の「街づくり」は漢字、本文の「まちづくり」はひらがな）。
 
 ex Labs のサイト（リポジトリ直下）とは**別の Vercel プロジェクト**で公開する、独立したサイト。GitHub は同じ `ex-labs-hp`。
 2026-11-30 に `/preview/zengaku-h4tq8wnm/`（ex Labs のサイト内の限定公開ページ）から、このフォルダへ独立させた。
@@ -14,6 +16,8 @@ ex Labs のサイト（リポジトリ直下）とは**別の Vercel プロジ�
 | `/admin/` | 応募の一覧・集計・CSV（合言葉 `ADMIN_KEY`） |
 
 - 未確定の値・連絡先・応募フォームの URL・メンバーは `src/lib/site.ts` の `VARS`。
+- メンバー写真は `public/assets/members/`（4:3。本人と大学の看板が入るように切り出し）。`VARS.MEMBERS` の `photo` で指定、無い人は頭文字の印。
+- 訪問先のビジュアルは自作のイラスト（`src/components/SpotArt.astro`）。利用してよい写真が届いたら差し替える。
 - 検索に出す設定（canonical・OGP・`public/sitemap.xml`・`public/robots.txt`）。完了ページと管理画面は noindex。
 - ページを足したら `public/sitemap.xml` にも足す。
 

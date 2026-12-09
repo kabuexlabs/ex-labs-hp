@@ -2,7 +2,7 @@
 // 応募の一覧と集計（運営用）。合言葉は環境変数 ADMIN_KEY（未設定なら誰も入れない）。
 // 知った経路（大学／学生団体／施策）と紹介コード別の人数、CSV 書き出し。
 export const prerender = false;
-import { BASE, SOURCES, listMilano, listRep, jstStamp, isKvConfigured, checkAdminKey, adminKeyConfigured, PRIVATE_HEADERS } from '../../lib/site';
+import { BASE, SOURCES, listMilano, listRep, jstStamp, isKvConfigured, checkAdminKey, adminKeyConfigured, tooManyRequests, PRIVATE_HEADERS } from '../../lib/site';
 
 for (const [k, v] of Object.entries(PRIVATE_HEADERS)) Astro.response.headers.set(k, v);
 let key = '';
@@ -12,7 +12,9 @@ if (Astro.request.method === 'POST') {
   key = String(fd?.get('key') ?? '');
   format = String(fd?.get('format') ?? '');
 }
-const ok = checkAdminKey(key);
+// 合言葉の総当たりを防ぐ：同じ IP からの送信は10分で30回まで（超えたら、正しい合言葉でも開かない）
+const throttled = Astro.request.method === 'POST' && (await tooManyRequests(Astro.request, 'admin', 30));
+const ok = !throttled && checkAdminKey(key);
 const expected = adminKeyConfigured();
 let apps: Awaited<ReturnType<typeof listMilano>> = [];
 let reps: Awaited<ReturnType<typeof listRep>> = [];
@@ -38,7 +40,7 @@ const byRef = apps.filter((a) => apps.some((b) => b.ref === a.myRef)).map((a) =>
 const unknownRefs = apps.filter((a) => a.ref && !apps.some((b) => b.myRef === a.ref)).length;
 ---
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>応募一覧｜未来視察連盟</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>応募一覧｜未来 街づくり 視察連盟</title>
 <style>
 body{font-family:system-ui,'Hiragino Sans',sans-serif;margin:0;padding:20px;background:#f5f7fa;color:#1d222b;font-size:14px}
 h1{font-size:20px}h2{font-size:16px;margin-top:28px}
@@ -48,7 +50,7 @@ input,button{font:inherit;padding:8px 12px}button{cursor:pointer}
 .kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi div{background:#fff;border-radius:10px;padding:12px 18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}.kpi b{font-size:22px;display:block}
 .err{color:#c00;font-weight:700}
 </style></head><body>
-<h1>全国学生 未来視察連盟　応募一覧</h1>
+<h1>未来 街づくり 視察連盟　応募一覧</h1>
 {!ok ? (
   <form method="post" class="card"><label>合言葉 <input type="password" name="key" autocomplete="current-password" /></label> <button>開く</button>{key && <p class="err">合言葉が違います</p>}{!expected && <p class="err">合言葉（ADMIN_KEY）が未設定です</p>}</form>
 ) : err ? <p class="err">{err}</p> : (

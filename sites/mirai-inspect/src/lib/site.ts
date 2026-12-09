@@ -2,7 +2,7 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { sendMail, validEmail } from './mail';
 
 // ---------------------------------------------------------------------------
-// 全国学生 未来視察連盟のサイト（https://mirai-inspect.com）の設定とデータ層。
+// 未来 街づくり 視察連盟のサイト（https://mirai-inspect.com）の設定とデータ層。
 // 正本メモ：リポジトリ直下の docs/zengaku-lp.md。文言はユーザー提供の原稿（2026-11-27）と Drive 資料（2026-11-30）のまま。
 //
 // ・2026-11-30 に ex Labs のサイト（/preview/zengaku-h4tq8wnm/）から、この専用フォルダ（別の Vercel プロジェクト）へ独立させた。
@@ -12,7 +12,8 @@ import { sendMail, validEmail } from './mail';
 
 export const SITE_URL = 'https://mirai-inspect.com';
 export const BASE = ''; // ページはドメイン直下（/・/milano/・/representative/）。リンクは `${BASE}/milano/` の形のまま使える
-export const ORG = '全国学生 未来視察連盟';
+// 団体名：2026-12-08 資料「修正箇所」で「全国学生 未来視察連盟」から変更（「街づくり」は漢字。本文の「まちづくり」はひらがなのまま）
+export const ORG = '未来 街づくり 視察連盟';
 export const EVENT = 'ミラノ建築短期留学ツアー';
 
 // ---- 未確定の値（原稿 0.3）。値が入ったら null を文字列に置き換える ----
@@ -21,21 +22,25 @@ export const VARS = {
   TOUR_DATES: '2027年3月3日（水）〜3月10日（水）' as string | null,
   TOUR_PLACES: 'ドゥオーモ、サンシーロ、ボスコ・ヴェルティカーレなど、ミラノの建築とまちづくりの現場を訪ねます。訪問先と行程は、このページの「訪問先」「行程」をご覧ください。' as string | null,
   TOUR_COST: '航空券代と宿泊費は無料です。食費、海外保険代、お土産代、ご自宅から日本の空港までの交通費は、ご自身の負担です。' as string | null,
-  SEMINAR_DATES: null as string | null,
+  // 2026-12-08 資料「修正箇所」：業種セミナーは 1/10 開催予定（回数は書かない）
+  SEMINAR_DATES: '2027年1月10日（日）に開催予定です（会場は、応募された方にメールでお知らせします）' as string | null,
   DEADLINE_TIME: '23:59',
   SUPPORTERS: [] as string[], // 掲載の確認が取れた名前だけ。空の間はセクションごと出さない
-  // 代表以外。本人の確認が取れたものだけ。2026-11-30 資料「出せる実績」の学生代表のメンバー（掲載順は資料のまま）
+  // 代表以外。本人の確認が取れたものだけ。2026-11-30 資料「出せる実績」の学生代表のメンバー＋2026-12-08 資料「学生団体メンバー写真」。
   // 読み：水島 杏＝ミズシマ モモ／福田 笑心＝にこ／飯泉 菜帆＝いいずみ なほ／松本 維心＝まつもと いしん／大井 悠生＝おおい ゆうせい
-  // 水島さんの所属は資料から読み取れなかったため空（ユーザー確認待ち）
+  // photo は public/assets/members/<名前>.webp（4:3。本人と大学の看板が入るように切り出した）。写真の無い人は頭文字の印。
+  // ・水島さんと福田さんは2人で1枚の写真（ファイル名「水島杏、福田笑心」）なので、1枚のカードにまとめた。
+  //   所属は、最初の資料で2人の名前のあとに1つだけ書かれていた「法政大学 人間環境学部 2年」を2人共通として扱った（要確認）。
+  // ・池内さんは写真だけ届いた（所属の資料なし）。写真の看板から「桜美林大学」とだけ表示（学部・学年は要確認）。
   MEMBERS: [
-    { role: '学生代表メンバー', name: '水島 杏', aff: '' },
-    { role: '学生代表メンバー', name: '福田 笑心', aff: '法政大学 人間環境学部 2年' },
-    { role: '学生代表メンバー', name: '大場 麻貴', aff: '東京大学 理科一類 1年' },
-    { role: '学生代表メンバー', name: '飯泉 菜帆', aff: '昭和女子大学 国際学部 3年' },
+    { role: '学生代表メンバー', name: '水島 杏・福田 笑心', aff: '法政大学 人間環境学部 2年', photo: 'mizushima-fukuda', alt: '法政大学の看板の前に立つ水島 杏さんと福田 笑心さん' },
+    { role: '学生代表メンバー', name: '大場 麻貴', aff: '東京大学 理科一類 1年', photo: 'oba', alt: '東京大学教養学部の門の前に立つ大場 麻貴さん' },
+    { role: '学生代表メンバー', name: '飯泉 菜帆', aff: '昭和女子大学 国際学部 3年', photo: 'iizumi', alt: '昭和女子大学の看板の前に立つ飯泉 菜帆さん' },
+    { role: '学生代表メンバー', name: '松本 維心', aff: '早稲田大学 建築学科 修士1年', photo: 'matsumoto', alt: '早稲田大学西早稲田キャンパスの看板の前に立つ松本 維心さん' },
+    { role: '学生代表メンバー', name: '大井 悠生', aff: '工学院大学 建築学部 建築デザイン学科 3年', photo: 'oi', alt: '工学院大学の入口の前に立つ大井 悠生さん' },
+    { role: '学生代表メンバー', name: '池内 杏夏', aff: '桜美林大学', photo: 'ikeuchi', alt: '桜美林大学の看板の前に立つ池内 杏夏さん' },
     { role: '学生代表メンバー', name: '森合 浩太郎', aff: '東洋大学 総合情報学部 3年' },
-    { role: '学生代表メンバー', name: '松本 維心', aff: '早稲田大学 建築学科 修士1年' },
-    { role: '学生代表メンバー', name: '大井 悠生', aff: '工学院大学 建築学部 建築デザイン学科 3年' },
-  ] as { role: string; name: string; aff: string }[],
+  ] as { role: string; name: string; aff: string; photo?: string; alt?: string }[],
   CONTACT_EMAIL: 'mirai.inspec@gmail.com' as string | null, // 2026-11-30 ユーザー指定（「inspec」で t なし。指定のまま）
   SNS_INSTAGRAM: null as string | null,
   SNS_X: null as string | null,
@@ -109,6 +114,7 @@ const notifyEmail = () => readEnv('NOTIFY_EMAIL') ?? VARS.CONTACT_EMAIL ?? '';
 
 // ---- 入力チェック（原稿 2.7 のエラーメッセージ。画面側の JS も同じ文言） ----
 export const MSG = {
+  tooMany: '短い時間に続けて送信されました。10分ほど待ってから、もう一度お試しください。',
   required: 'この項目は入力が必要です。',
   choose: '1つ選んでください。',
   kana: '全角カタカナで入力してください。',
@@ -195,6 +201,20 @@ async function redis(...command: (string | number)[]): Promise<unknown> {
   if (data.error) throw new Error(`[zengaku] KV command failed: ${data.error}`);
   return data.result;
 }
+// 応募 API の連続送信を抑える（直下の旧ページに 2026-12-01 に入った対策と同じ）。同じ IP からは10分で5件まで、
+// 管理画面の合言葉の入力は10分で30回まで。送ると入力されたアドレスへ自動返信メールが出るため、制限が無いと
+// 第三者あての迷惑メールの踏み台になる。KV に届かないときは制限しない（その場合は保存も失敗する）。
+export async function tooManyRequests(request: Request, kind: 'milano' | 'rep' | 'admin', max = 5): Promise<boolean> {
+  const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim().slice(0, 64) || 'unknown';
+  try {
+    const key = `zg:rl:${kind}:${ip}`;
+    const n = Number(await redis('INCR', key));
+    if (n === 1) await redis('EXPIRE', key, 600);
+    return n > max;
+  } catch {
+    return false;
+  }
+}
 const K = {
   mSeq: 'zg:milano:seq', mApps: 'zg:milano:apps', mEmails: 'zg:milano:emails', mTokens: 'zg:milano:tokens', mRefs: 'zg:milano:refs',
   rSeq: 'zg:rep:seq', rApps: 'zg:rep:apps', rTokens: 'zg:rep:tokens',
@@ -273,7 +293,7 @@ export async function mailMilano(rec: MilanoRecord, origin: string): Promise<boo
   const link = refLink(origin, rec.myRef);
   const text = `${rec.name} 様
 
-全国学生 未来視察連盟です。
+未来 街づくり 視察連盟です。
 ミラノ建築短期留学ツアーにご応募いただき、ありがとうございます。
 下記の内容で受け付けました。
 
@@ -294,27 +314,27 @@ export async function mailMilano(rec: MilanoRecord, origin: string): Promise<boo
 下のリンクから、友達にもこのツアーを紹介できます。
 ${link}
 ${contactBlock()}${VARS.CONTACT_EMAIL ? '\n※このメールに心当たりがない場合は、お手数ですが上記までご連絡ください。\n' : ''}
-全国学生 未来視察連盟
+未来 街づくり 視察連盟
 ${origin}${BASE}/
 `;
-  const ok = await sendMail(rec.email, '【全国学生 未来視察連盟】ミラノ建築短期留学ツアーの応募を受け付けました', text, { fromName: ORG, replyTo: VARS.CONTACT_EMAIL ?? undefined });
+  const ok = await sendMail(rec.email, '【未来 街づくり 視察連盟】ミラノ建築短期留学ツアーの応募を受け付けました', text, { fromName: ORG, replyTo: VARS.CONTACT_EMAIL ?? undefined });
   // 運営への通知（個人情報はメール本文のみ。件名には出さない）
-  await sendMail(notifyEmail(), `【未来視察連盟】ミラノ応募 受付番号${rec.no}`, `受付番号：${rec.no}\n応募日時：${jstStamp(rec.createdAt)}\nお名前：${rec.name}（${rec.kana}）\n大学：${rec.univ} ${rec.faculty} ${rec.grade}\nメール：${rec.email}\n電話：${rec.tel || '—'}\n知った経路：${SOURCES.find((x) => x.key === rec.source)?.label ?? rec.source}\n紹介者：${rec.referrer || '—'}\n紹介コード：${rec.ref || '—'}\n賛同企業の案内：${rec.optin ? '受け取る' : '受け取らない'}\n応募の理由：\n${rec.reason || '—'}\n\n一覧：${origin}${BASE}/admin/`, { fromName: ORG }).catch(() => false);
+  await sendMail(notifyEmail(), `【未来 街づくり 視察連盟】ミラノ応募 受付番号${rec.no}`, `受付番号：${rec.no}\n応募日時：${jstStamp(rec.createdAt)}\nお名前：${rec.name}（${rec.kana}）\n大学：${rec.univ} ${rec.faculty} ${rec.grade}\nメール：${rec.email}\n電話：${rec.tel || '—'}\n知った経路：${SOURCES.find((x) => x.key === rec.source)?.label ?? rec.source}\n紹介者：${rec.referrer || '—'}\n紹介コード：${rec.ref || '—'}\n賛同企業の案内：${rec.optin ? '受け取る' : '受け取らない'}\n応募の理由：\n${rec.reason || '—'}\n\n一覧：${origin}${BASE}/admin/`, { fromName: ORG }).catch(() => false);
   return ok;
 }
 export async function mailRep(rec: RepRecord, origin: string): Promise<boolean> {
   const text = `${rec.name} 様
 
-全国学生 未来視察連盟です。
+未来 街づくり 視察連盟です。
 学内代表にご応募いただき、ありがとうございます。
 
 内容を確認のうえ、運営メンバーからあらためてご連絡します。
 少しお時間をいただく場合があります。
 ${contactBlock()}
-全国学生 未来視察連盟
+未来 街づくり 視察連盟
 ${origin}${BASE}/
 `;
-  const ok = await sendMail(rec.email, '【全国学生 未来視察連盟】学内代表への応募を受け付けました', text, { fromName: ORG, replyTo: VARS.CONTACT_EMAIL ?? undefined });
-  await sendMail(notifyEmail(), `【未来視察連盟】学内代表 応募 ${rec.no}`, `番号：${rec.no}\n応募日時：${jstStamp(rec.createdAt)}\nお名前：${rec.name}（${rec.kana}）\n大学：${rec.univ} ${rec.faculty} ${rec.grade}\nメール：${rec.email}\n所属団体：${rec.group || '—'}\nやってみたいこと：\n${rec.wish || '—'}\n\n一覧：${origin}${BASE}/admin/`, { fromName: ORG }).catch(() => false);
+  const ok = await sendMail(rec.email, '【未来 街づくり 視察連盟】学内代表への応募を受け付けました', text, { fromName: ORG, replyTo: VARS.CONTACT_EMAIL ?? undefined });
+  await sendMail(notifyEmail(), `【未来 街づくり 視察連盟】学内代表 応募 ${rec.no}`, `番号：${rec.no}\n応募日時：${jstStamp(rec.createdAt)}\nお名前：${rec.name}（${rec.kana}）\n大学：${rec.univ} ${rec.faculty} ${rec.grade}\nメール：${rec.email}\n所属団体：${rec.group || '—'}\nやってみたいこと：\n${rec.wish || '—'}\n\n一覧：${origin}${BASE}/admin/`, { fromName: ORG }).catch(() => false);
   return ok;
 }

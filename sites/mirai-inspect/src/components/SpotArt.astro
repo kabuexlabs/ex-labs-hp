@@ -1,0 +1,152 @@
+---
+// 訪問先8か所のイラスト（自作の SVG。2026-12-08 資料「修正箇所」④「訪問先一覧に建築のビジュアルを追加」）。
+// 写真は使っていない：資料のスライドにあった写真は出どころ・利用条件を確認できず、写真素材サイトにもこの環境から
+// 接続できなかったため。利用してよい写真が届いたら、ここを <img> に差し替える（milano/index.astro の SPOTS に photo を足す）。
+// i は SPOTS の並び順（0＝サンシーロ … 7＝ボッコーニ大学）。
+interface Props { i: number }
+const { i } = Astro.props;
+const N = '#27457f'; // 線
+---
+<svg class="spot-art" viewBox="0 0 320 180" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id={`sky${i}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcedf8"/><stop offset="1" stop-color="#f6fbfe"/></linearGradient>
+    <linearGradient id={`gl${i}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6e9f6"/><stop offset="1" stop-color="#a9cfe9"/></linearGradient>
+  </defs>
+  <rect width="320" height="180" fill={`url(#sky${i})`}/>
+  <circle cx="268" cy="34" r="13" fill="#fff" opacity=".8"/>
+  <rect y="150" width="320" height="30" fill="#eef2ee"/>
+  <g fill="none" stroke={N} stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+    {i === 0 && (
+      <>
+        {/* サンシーロ：らせん状の塔と赤い大梁 */}
+        <rect x="44" y="82" width="232" height="68" fill="#f3f6fa"/>
+        <path d="M44 94h232M44 106h232M44 118h232M44 130h232M44 142h232" stroke-width="1"/>
+        {[26, 106, 178, 258].map((x) => (
+          <>
+            <rect x={x} y="62" width="36" height="88" rx="3" fill="#fff"/>
+            <path d={`M${x} 76l36 -8M${x} 90l36 -8M${x} 104l36 -8M${x} 118l36 -8M${x} 132l36 -8M${x} 146l36 -8`} stroke-width="1.1"/>
+          </>
+        ))}
+        <rect x="14" y="44" width="292" height="12" fill="#d7343c" stroke="#a9242b"/>
+        <path d="M24 44l14 -12 14 12 14 -12 14 12 14 -12 14 12 14 -12 14 12 14 -12 14 12 14 -12 14 12 14 -12 14 12 14 -12 14 12 14 -12 14 12 14 -12 14 12" stroke="#a9242b" stroke-width="1.2"/>
+        <path d="M24 32h272" stroke="#a9242b" stroke-width="1.6"/>
+      </>
+    )}
+    {i === 1 && (
+      <>
+        {/* ドゥオーモ：尖塔が並ぶゴシックの正面 */}
+        <path d="M58 150V98l42 -14 30 -14 30 -22 30 22 30 14 42 14v52z" fill="#fff"/>
+        {[[58, 98, 22], [100, 84, 26], [130, 70, 28], [190, 70, 28], [220, 84, 26], [262, 98, 22]].map(([x, y, h]) => (
+          <>
+            <path d={`M${x} 150V${y}`} stroke-width="1.2"/>
+            <path d={`M${x - 3.5} ${y}L${x} ${y - h}L${x + 3.5} ${y}z`} fill="#fff"/>
+          </>
+        ))}
+        <path d="M156.5 48L160 14l3.5 34z" fill="#fff"/>
+        <circle cx="160" cy="12" r="2.2" fill="#c9a24b" stroke="#c9a24b"/>
+        <path d="M150 150v-22a10 10 0 0 1 20 0v22M110 150v-16a7 7 0 0 1 14 0v16M196 150v-16a7 7 0 0 1 14 0v16M73 150v-12a6 6 0 0 1 12 0v12M235 150v-12a6 6 0 0 1 12 0v12" fill="#dbe6f3"/>
+        <path d="M153 104v-14a7 7 0 0 1 14 0v14zM112 116v-9a5 5 0 0 1 10 0v9zM198 116v-9a5 5 0 0 1 10 0v9z" fill={`url(#gl${i})`}/>
+        <circle cx="160" cy="70" r="5" fill={`url(#gl${i})`}/>
+        <path d="M58 122h204" stroke-width="1"/>
+      </>
+    )}
+    {i === 2 && (
+      <>
+        {/* サンタ・マリア・デッレ・グラツィエ教会：れんがの身廊と大きな円蓋 */}
+        <path d="M36 150V104l42 -30 42 30v46z" fill="#f1d9c8"/>
+        <circle cx="78" cy="104" r="8" fill="#fff"/>
+        <path d="M70 150v-18a8 8 0 0 1 16 0v18" fill="#dbe6f3"/>
+        <path d="M36 122h84" stroke-width="1"/>
+        <rect x="120" y="86" width="160" height="64" fill="#f1d9c8"/>
+        <path d="M132 150v-28a14 14 0 0 1 28 0v28M240 150v-28a14 14 0 0 1 28 0v28" fill="#f7e6da"/>
+        {[150, 176, 202, 228, 254].map((x) => <circle cx={x} cy="100" r="5" fill="#fff"/>)}
+        <rect x="158" y="50" width="88" height="36" fill="#fff"/>
+        <path d="M166 86V68a5 5 0 0 1 10 0v18M182 86V68a5 5 0 0 1 10 0v18M198 86V68a5 5 0 0 1 10 0v18M214 86V68a5 5 0 0 1 10 0v18M230 86V68a5 5 0 0 1 10 0v18" stroke-width="1.1"/>
+        <path d="M152 50l50 -24 50 24z" fill="#c98b6b"/>
+        <rect x="197" y="14" width="10" height="12" fill="#fff"/>
+        <path d="M194 14l8 -8 8 8z" fill="#c98b6b"/>
+      </>
+    )}
+    {i === 3 && (
+      <>
+        {/* ガッレリア：ガラス屋根のアーケード */}
+        <rect x="18" y="62" width="56" height="88" fill="#f3ead9"/>
+        <rect x="246" y="62" width="56" height="88" fill="#f3ead9"/>
+        <path d="M28 78h12v14H28zM52 78h12v14H52zM28 104h12v14H28zM52 104h12v14H52zM256 78h12v14h-12zM280 78h12v14h-12zM256 104h12v14h-12zM280 104h12v14h-12z" fill="#dbe6f3" stroke-width="1.1"/>
+        <rect x="70" y="30" width="180" height="120" fill="#f8f1e3"/>
+        <rect x="62" y="22" width="196" height="10" fill="#fff"/>
+        <path d="M98 150V86a62 62 0 0 1 124 0v64z" fill={`url(#gl${i})`}/>
+        <path d="M160 24v62M160 86L112 46M160 86L208 46M160 86L100 70M160 86L220 70M160 86L134 30M160 86L186 30" stroke="#fff" stroke-width="1.1"/>
+        <path d="M98 86a62 62 0 0 1 124 0" stroke-width="1.8"/>
+        <path d="M126 150v-48a34 34 0 0 1 68 0v48" fill="#eef6fb"/>
+        <path d="M144 150v-36a16 16 0 0 1 32 0v36" fill="#fff"/>
+        <path d="M98 150l46 -8M222 150l-46 -8" stroke-width="1"/>
+        <path d="M80 150V60M240 150V60" stroke-width="1"/>
+      </>
+    )}
+    {i === 4 && (
+      <>
+        {/* ボスコ・ヴェルティカーレ：木を植えたバルコニーが重なる2棟 */}
+        <rect x="92" y="22" width="60" height="128" fill="#eef1f5"/>
+        <rect x="186" y="58" width="50" height="92" fill="#eef1f5"/>
+        <path d="M92 38h60M92 54h60M92 70h60M92 86h60M92 102h60M92 118h60M92 134h60M186 74h50M186 90h50M186 106h50M186 122h50M186 138h50" stroke-width="1"/>
+        <path d="M82 46h18v6H82zM144 62h18v6h-18zM82 78h18v6H82zM144 94h18v6h-18zM82 110h18v6H82zM144 126h18v6h-18zM176 82h16v6h-16zM230 98h16v6h-16zM176 114h16v6h-16zM230 130h16v6h-16z" fill="#fff" stroke-width="1.1"/>
+        <g fill="#5fae72" stroke="#3d8a55" stroke-width="1">
+          <circle cx="88" cy="40" r="6.5"/><circle cx="97" cy="42" r="4.5"/><circle cx="154" cy="56" r="6.5"/><circle cx="146" cy="58" r="4"/>
+          <circle cx="88" cy="72" r="6"/><circle cx="96" cy="74" r="4"/><circle cx="155" cy="88" r="6.5"/><circle cx="147" cy="90" r="4.5"/>
+          <circle cx="87" cy="104" r="6.5"/><circle cx="96" cy="106" r="4"/><circle cx="154" cy="120" r="6"/><circle cx="146" cy="122" r="4"/>
+          <circle cx="122" cy="20" r="6"/><circle cx="110" cy="22" r="4.5"/><circle cx="134" cy="22" r="4"/>
+          <circle cx="181" cy="76" r="5.5"/><circle cx="189" cy="78" r="3.5"/><circle cx="239" cy="92" r="5.5"/><circle cx="232" cy="94" r="3.5"/>
+          <circle cx="181" cy="108" r="5.5"/><circle cx="240" cy="124" r="5.5"/><circle cx="211" cy="56" r="5.5"/><circle cx="200" cy="58" r="4"/>
+        </g>
+        <g fill="#7fc08d" stroke="#3d8a55" stroke-width="1"><circle cx="48" cy="140" r="11"/><circle cx="276" cy="142" r="9"/><circle cx="262" cy="145" r="6"/></g>
+      </>
+    )}
+    {i === 5 && (
+      <>
+        {/* ポルタ・ヌオーヴァ地区：尖塔のある高層ビルと広場 */}
+        <rect x="52" y="98" width="46" height="52" fill="#eef1f5"/>
+        <path d="M52 110h46M52 122h46M52 134h46" stroke-width="1"/>
+        <path d="M112 150V64q26 -24 44 -8v94z" fill={`url(#gl${i})`}/>
+        <path d="M112 78h44M112 92h44M112 106h44M112 120h44M112 134h44" stroke="#fff" stroke-width="1"/>
+        <path d="M140 50L146 10" stroke-width="1.8"/>
+        <path d="M164 150V78q16 -14 30 -4v76z" fill={`url(#gl${i})`}/>
+        <path d="M164 92h30M164 106h30M164 120h30M164 134h30" stroke="#fff" stroke-width="1"/>
+        <path d="M204 150V96q14 -10 26 -2v56z" fill="#dfeaf3"/>
+        <path d="M240 150V72l18 -12 16 14v76z" fill="#eef1f5"/>
+        <path d="M240 86h34M240 100h34M240 114h34M240 128h34M240 142h34M258 60v90" stroke-width="1"/>
+        <ellipse cx="160" cy="160" rx="92" ry="9" fill="#fff"/>
+        <ellipse cx="160" cy="160" rx="52" ry="5" fill={`url(#gl${i})`}/>
+        <g fill="#7fc08d" stroke="#3d8a55" stroke-width="1"><circle cx="34" cy="143" r="8"/><circle cx="290" cy="144" r="7"/></g>
+      </>
+    )}
+    {i === 6 && (
+      <>
+        {/* フォンダツィオーネ・プラダ：金色の棟と白い塔 */}
+        <rect x="28" y="112" width="118" height="38" fill="#e7eaee"/>
+        <path d="M28 124h118M52 112v38M76 112v38M100 112v38M124 112v38" stroke-width="1"/>
+        <rect x="62" y="124" width="64" height="26" fill={`url(#gl${i})`}/>
+        <rect x="150" y="56" width="52" height="94" fill="#dcb95c" stroke="#a88432"/>
+        <path d="M160 70h11v13h-11zM181 70h11v13h-11zM160 96h11v13h-11zM181 96h11v13h-11zM160 122h11v13h-11zM181 122h11v13h-11z" fill="#f3dc94" stroke="#a88432" stroke-width="1.1"/>
+        <path d="M150 56h52" stroke="#a88432" stroke-width="2"/>
+        <path d="M216 150V44l60 -12v118z" fill="#fff"/>
+        <path d="M224 64l44 -8v20l-44 4zM224 94l44 -4v20h-44zM224 124h44v18h-44z" fill={`url(#gl${i})`} stroke-width="1.1"/>
+        <path d="M276 150V32l14 6v112z" fill="#e7eaee"/>
+      </>
+    )}
+    {i === 7 && (
+      <>
+        {/* ボッコーニ大学新キャンパス：曲線の低い建物が連なる */}
+        <rect x="118" y="66" width="140" height="84" rx="40" fill="#fff"/>
+        <path d="M122 96h132M118 110h140M118 124h140M122 138h132M132 82h112" stroke-width="1"/>
+        <rect x="26" y="88" width="132" height="62" rx="30" fill="#fff"/>
+        <path d="M30 108h124M26 120h132M28 132h128M36 144h112M38 98h108" stroke-width="1"/>
+        <rect x="216" y="98" width="86" height="52" rx="24" fill="#fff"/>
+        <path d="M220 114h78M216 126h86M220 138h78" stroke-width="1"/>
+        <path d="M0 162q80 -14 160 0t160 0" stroke="#b9c6d8" stroke-width="1.2"/>
+        <g stroke="#3d8a55" stroke-width="1.2"><path d="M96 150v-16M206 150v-18M284 150v-12"/></g>
+        <g fill="#7fc08d" stroke="#3d8a55" stroke-width="1"><circle cx="96" cy="128" r="9"/><circle cx="206" cy="126" r="10"/><circle cx="284" cy="134" r="7"/></g>
+      </>
+    )}
+  </g>
+</svg>
