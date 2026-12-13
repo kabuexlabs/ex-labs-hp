@@ -198,11 +198,11 @@ const NIKKEI_HEAD = NIKKEI?.title.match(/^「(.*)」/)?.[1] ?? NIKKEI?.title;
 const HASHTAG = '#午前零時の幻想集';
 const X_SEARCH = 'https://x.com/search?q=' + encodeURIComponent(HASHTAG) + '&f=live';
 
-const credits: { k: string; s: string; href?: string }[] = [
+const credits: { k: string; s: string; href?: string; logo?: boolean }[] = [
   { k: '企画・制作', s: '株式会社ex Labs', href: 'https://kabuexlabs.com/' },
   { k: '脚本', s: '夏目美緒' },
   { k: 'ディレクター（演出・デザイン）', s: '荒巻まりの' },
-  { k: '会場協力', s: 'サンシャイン水族館🟥' },
+  { k: '会場協力', s: 'サンシャイン水族館🟥', logo: true },
 ].filter((c) => MARK_TBD || c.s.replace(/🟥/g, '').trim());
 
 // 泡（位置・大きさ・速さは固定値。毎回同じ見た目）
@@ -211,16 +211,6 @@ const bubbles = Array.from({ length: 16 }, (_, i) => {
   return { x: (h * 37) % 100, s: 4 + (h % 12), d: 9 + (h % 9), dl: -((h * 3) % 17) };
 });
 // 写真（2026-12-13 ユーザー提供。サンシャイン水族館で撮影。public/assets/gensou2/ に書き出し。位置情報なし）
-const gallery = [
-  { f: 'g-793', w: 400, alt: 'クラゲの水槽を並んで見つめる2人の後ろ姿' },
-  { f: 'g-711', w: 900, alt: '光るクラゲの水槽の前に立つ2人' },
-  { f: 'g-830', w: 400, alt: 'クラゲの水槽の前で向かい合う2人の横顔' },
-  { f: 'g-749', w: 900, alt: 'クラゲに囲まれた通路に立つ2人' },
-  { f: 'g-630', w: 400, alt: '天井まで続くクラゲの水槽と2人の影' },
-  { f: 'g-730', w: 900, alt: 'クラゲの水槽をのぞきこむ2人' },
-  { f: 'g-661', w: 400, alt: 'クラゲの水槽に沿って歩く2人' },
-  { f: 'g-829', w: 400, alt: 'クラゲの水槽を背にした2人の影' },
-];
 // 予約ボタンの中をのぼる泡（位置・大きさ・速さは固定値）
 const btnBubbles = Array.from({ length: 7 }, (_, i) => ({ x: 6 + ((i * 53) % 88), s: 4 + ((i * 5) % 7), d: 2.6 + ((i * 7) % 5) * 0.5, dl: -((i * 11) % 9) * 0.4 }));
 let charIndex = 0;
@@ -368,7 +358,7 @@ ul,ol{padding:0;list-style:none}
 @keyframes rays{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(56px,9svh,96px) 24px 96px;overflow:hidden;text-align:center}
+.hero{position:relative;min-height:max(100svh,calc(540px + 60vw));display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(56px,9svh,96px) 24px 96px;overflow:hidden;text-align:center}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent);animation:kb 16s ease-out both}
 @keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(1,0,31,.5) 0,rgba(1,0,31,.2) 40%,transparent 60%);pointer-events:none}
@@ -381,6 +371,10 @@ ul,ol{padding:0;list-style:none}
 .hero-no{margin-top:28px;font:500 17px/1 var(--min);letter-spacing:.6em;padding-left:.6em;text-shadow:var(--glow-s)}
 .ready .hero-no{animation:spread 1.6s var(--ease) .4s both}
 @keyframes spread{from{opacity:0;letter-spacing:1.4em}to{opacity:1;letter-spacing:.6em}}
+.hero-x{margin-top:16px;font:400 15px/1 var(--min);text-shadow:var(--glow-s)}
+.ready .hero-x{animation:up 1.2s var(--ease) .6s both}
+.hero-aq{margin-top:14px;width:min(70vw,270px)}
+.ready .hero-aq{animation:up 1.4s var(--ease) .75s both}
 .hero-v{margin-top:22px;font:500 clamp(17px,5vw,22px)/1.5 var(--min);letter-spacing:.14em;padding-left:.14em;text-shadow:var(--glow-s)}
 .ready .hero-v{animation:up 1.4s var(--ease) .9s both}
 .hero-d{margin-top:16px;font:400 clamp(19px,6.2vw,32px)/1.2 var(--min);letter-spacing:.06em;text-shadow:var(--glow-s);white-space:nowrap}
@@ -516,13 +510,8 @@ ul,ol{padding:0;list-style:none}
 /* 写真（端をぼかして背景になじませる）とギャラリー（横に流れる） */
 .ph{margin:0 -24px 22px}
 .ph img{width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 80%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 80%,transparent)}
-.gal{position:relative;padding:8px 0 40px;overflow:hidden}
-.gal-t{display:flex;gap:10px;width:max-content;animation:galMove 46s linear infinite}
-.gal-t img{flex:none;height:clamp(200px,58vw,300px);width:auto;border:1px solid var(--line2)}
-@keyframes galMove{to{transform:translateX(-50%)}}
-.gal-n{margin-top:10px;text-align:center;font-size:11.5px;letter-spacing:.14em;opacity:.85}
-.ven-ph{margin:0 0 20px;border:1px solid var(--line)}
-.ven-ph img{width:100%;height:auto}
+.ven-ph{margin:0 0 24px}
+.ven-ph img{width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
 
 /* あらすじ */
 .story .glow{font-size:clamp(15px,4.6vw,24px);line-height:2.3}
@@ -582,11 +571,16 @@ ul,ol{padding:0;list-style:none}
 .tk-rows{margin-top:36px}
 
 /* 集合案内 */
+/* サンシャイン水族館のロゴ：支給データの色・形は変えず、白地の板に載せる */
+.aq{display:block;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 0 22px rgba(190,215,255,.45),0 0 2px rgba(255,255,255,.9);line-height:0}
+.aq img{display:block;width:100%;height:auto}
+.ven-aq{width:min(78vw,320px);margin:0 auto 18px}
+.cr-aq{width:min(72vw,290px);margin:10px auto 10px}
 .ven{text-align:center}
 .ven b{display:block;font:500 clamp(19px,5.6vw,23px)/1.6 var(--min);letter-spacing:.16em;text-shadow:var(--glow)}
 .ven span{display:block;margin-top:4px;font-size:13px;line-height:1.9;text-wrap:balance}
-.map{position:relative;margin-top:20px;aspect-ratio:16/11;border:1px solid var(--line);background:rgba(255,255,255,.06)}
-.map iframe{display:block;width:100%;height:100%;border:0}
+.map{position:relative;margin-top:20px;height:clamp(340px,96vw,460px);border:1px solid var(--line);background:rgba(255,255,255,.06);overflow:hidden}
+.map iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
 .ac-rows{margin-top:32px}
 
 /* ご参加にあたって（開閉式） */
@@ -615,6 +609,7 @@ ul,ol{padding:0;list-style:none}
 .xb{display:flex;align-items:center;justify-content:center;gap:12px;max-width:340px;min-height:64px;margin:0 auto;padding:0 20px;border:1px solid var(--line);text-decoration:none;font:500 clamp(16px,4.6vw,19px)/1.4 var(--min);letter-spacing:.16em;text-shadow:var(--glow);transition:background .2s,box-shadow .3s}
 .xb:hover{background:rgba(255,255,255,.08);box-shadow:0 0 24px rgba(170,205,255,.4)}
 .xb .ic{width:18px;height:18px}
+.ph-n{margin-top:28px;text-align:center;font-size:11.5px;letter-spacing:.14em;opacity:.8}
 .cr{display:grid;gap:26px;margin-top:52px}
 .cr dt{font-size:12.5px;line-height:1.6;letter-spacing:.3em;padding-left:.3em}
 .cr dd{margin-top:4px;font:500 clamp(16px,4.6vw,19px)/1.7 var(--min);letter-spacing:.16em;text-shadow:var(--glow-s)}
@@ -639,6 +634,13 @@ ul,ol{padding:0;list-style:none}
 @media (min-width:700px){
   :root{--hs:.58}
   body{font-size:16px}
+}
+/* PC：左に文字、右に写真（文字が人物に重ならないように） */
+@media (min-width:900px){
+  .hero{min-height:100svh;justify-content:center;padding:72px 50% 72px 0}
+  .hero-in{width:100%}
+  .hero-bg{left:50%;width:50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(180deg,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 26%),linear-gradient(180deg,#000 78%,transparent);mask-composite:intersect}
+  .hero::before{display:none}
 }
 @media (max-width:370px){
   .wrap{padding:0 18px}
@@ -728,6 +730,8 @@ ul,ol{padding:0;list-style:none}
       <img class="hero-logo" src="/assets/gensou/logo-light.webp" alt="午前零時の幻想集 Midnight Tales" width="720" height="711" fetchpriority="high">
       <p class="hero-no">第二夜</p>
       <h1 class="sr">{TITLE}</h1>
+      <p class="hero-x" aria-hidden="true">×</p>
+      <p class="aq hero-aq"><img src="/assets/gensou2/sunshine-logo-c.webp" alt="サンシャイン水族館 sunshine aquarium" width="1200" height="195"></p>
       <p class="hero-v">閉館後のサンシャイン水族館</p>
       <p class="hero-d">2027.02.14 — 03.19<small>全10日間</small></p>
     </div>
@@ -763,12 +767,6 @@ ul,ol{padding:0;list-style:none}
     </div>
   </section>
 
-  <div class="gal" aria-label="会場で撮影した写真">
-    <div class="gal-t">
-      {[...gallery, ...gallery].map((g, i) => <img src={`/assets/gensou2/${g.f}.webp`} alt={i < gallery.length ? g.alt : ''} aria-hidden={i < gallery.length ? undefined : 'true'} width={g.w} height="600" decoding="async">)}
-    </div>
-    <p class="gal-n">写真はイメージです。</p>
-  </div>
 
   <section class="sec" id="point" aria-labelledby="h-point">
     <div class="wrap">
@@ -833,10 +831,11 @@ ul,ol{padding:0;list-style:none}
   <section class="sec" id="access" aria-labelledby="h-access">
     <div class="wrap">
       <Head id="access" />
-      <figure class="ven-ph fi a-z"><img src="/assets/gensou2/p-access.webp" alt="サンシャイン水族館のクラゲの水槽" width="1200" height="800" loading="lazy" decoding="async"></figure>
+      <figure class="ven-ph fi a-z"><img src="/assets/gensou2/p-access.webp" alt="サンシャイン水族館のクラゲの水槽" width="1400" height="696" loading="lazy" decoding="async"></figure>
+      <p class="aq ven-aq fi a-z"><img src="/assets/gensou2/sunshine-logo-a.webp" alt="サンシャイン水族館 sunshine aquarium" width="1200" height="438" loading="lazy" decoding="async"></p>
       <p class="ven fi"><b>サンシャイン水族館</b><span>東京都豊島区東池袋3-1<br>サンシャインシティ ワールドインポートマートビル 屋上</span></p>
       <div class="fi a-z">
-        <div class="map"><iframe src={MAP_EMBED} title="サンシャイン水族館の地図（Google マップ）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="map"><iframe src={MAP_EMBED} title="サンシャイン水族館の地図（Google マップ）" width="600" height="460" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
         <a class="btn-o" href={MAP_LINK} target="_blank" rel="noopener" data-place="minasoko-map">Google マップで開く<svg width="12" height="12" aria-hidden="true"><use href="#arw"/></svg></a>
       </div>
       <ul class="rows ac-rows">
@@ -891,10 +890,11 @@ ul,ol{padding:0;list-style:none}
     <div class="wrap">
       <a class="xb fi a-z" href={X_URL} target="_blank" rel="noopener" aria-label={`午前零時の幻想集 公式X ${X_ID}`}><svg class="ic" aria-hidden="true"><use href="#xlogo"/></svg><span>幻想集 公式X</span></a>
       <dl class="cr stg">
-        {credits.map((c, i) => <div style={`--i:${i}`}><dt>{c.k}</dt><dd>{c.href ? <a href={c.href} target="_blank" rel="noopener"><Tx s={c.s} mark={MARK_TBD} /></a> : <Tx s={c.s} mark={MARK_TBD} />}</dd></div>)}
+        {credits.map((c, i) => <div style={`--i:${i}`}><dt>{c.k}</dt><dd>{c.logo && <span class="aq cr-aq"><img src="/assets/gensou2/sunshine-logo-c.webp" alt="" width="1200" height="195" loading="lazy" decoding="async"></span>}{c.href ? <a href={c.href} target="_blank" rel="noopener"><Tx s={c.s} mark={MARK_TBD} /></a> : <Tx s={c.s} mark={MARK_TBD} />}</dd></div>)}
       </dl>
       <a class="ct" href={`mailto:${MAIL}`}><span>イベントに関するお問い合わせ</span><span class="arw"><svg width="12" height="12" aria-hidden="true"><use href="#arw"/></svg></span></a>
       <p class="ct-m">{MAIL}</p>
+      <p class="ph-n">掲載の写真はイメージです。</p>
       <p class="copy">© ex Labs Inc.</p>
     </div>
   </footer>
