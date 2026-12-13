@@ -88,23 +88,22 @@ const times = ['18:50', '19:00', '19:10', '19:20', '19:30', '19:40', '19:50'];
 
 // 体験のポイント（「異変を探す」は削除。FAQ の「生き物は見られますか」は 01 に、チケット欄の「お連れ様は同じグループ」は 04 にまとめた）
 const points = [
-  { t: '音声に導かれて、\n夜の水族館を巡る', s: 'ご自身のスマートフォンとイヤホンで、チャプターごとの誘導音声を聞きながら進みます。来場前に、**専用アプリ**を入れて音声を保存していただきます。' },
-  { t: '館内のスポットで、\n物語の登場人物と出会う', s: '水槽の前やエリアの先で演者が待っています。**皆様からは話さずに**、登場人物の言葉に耳を傾けてください。' },
-  { t: '日によって、\n出演者と声が変わる', s: '誘導音声はその日に出演する演者の声で流れます。別の日に参加すると、**違う出演者に出会えます**。' },
-  { t: '少人数のグループで巡る', s: '各回の参加者は6名ずつのグループに分かれ、グループごとに違う順路と音声で進むため、**混み合わずに館内を巡れます**。お連れ様は同じグループになります。🟥' },
+  { t: '音声に導かれて、\n夜の水族館を巡る', s: 'スマートフォンとイヤホンで、音声を聞きながら進みます。' },
+  { t: '館内のスポットで、\n物語の登場人物と出会う', s: '水槽の前やエリアの先で、演者が待っています。' },
+  { t: '日によって、\n出演者と声が変わる', s: '別の日に参加すると、**違う出演者**に出会えます。' },
+  { t: '少人数のグループで巡る', s: '6名ずつのグループに分かれ、違う順路で巡ります。🟥' },
 ].map((p, i) => ({ ...p, no: String(i + 1).padStart(2, '0') }));
 
 // 体験の流れ（2026-12-13「体験の進め方」と「当日の流れ」を1本に。文は原稿のまま）。
 // 時刻は 18:50 集合の回の例（集合＋10分で出発、約70分で終了。原稿の数字から計算）。時刻のない項目は体験中の順番
 const flow = [
   { t: '来場前', k: 'アプリの準備', s: '専用アプリを入れ、購入確認メールの事前コードで、**音声を保存**しておきます。' },
-  { t: '18:50', k: '集合・受付', s: '**集合時刻に遅れると、参加できない場合があります**。🟥' },
-  { t: '〜19:00', k: '準備・事前説明', s: 'アプリの確認とテスト音、事前説明を行います。テスト音で、**イヤホンから音が聞こえるか**を確かめます。' },
+  { t: '18:50', k: '集合・受付', s: '**集合時刻に遅れると、参加できない場合があります**。' },
+  { t: '〜19:00', k: '準備・事前説明', s: '' },
   { t: '19:00', k: '出発', s: '音声の案内に従って、館内へ進みます。' },
   { t: '', k: '聞き取り', s: 'スポットで登場人物と出会い、話を聞きます。' },
   { t: '', k: '探索', s: '館内を歩きながら、いつもと違うところを探します。' },
-  { t: '', k: '報告', s: '見つけたことを、アプリで選んで報告します。🟥' },
-  { t: '', k: '結末', s: 'あなたの報告を受けて、物語が結末を迎えます。' },
+  { t: '', k: '結末', s: '物語が結末を迎えます。' },
   { t: '20:00頃', k: '終了', s: 'スタッフの案内に従ってご退館ください。\n最終回は21:00ごろ終了します。' },
 ];
 
@@ -116,19 +115,19 @@ const ticketRows = [
 ];
 
 const access = [
-  { k: 'アクセス', s: '東京メトロ有楽町線「東池袋駅」6・7番出口、または各線「池袋駅」35番出口から地下通路でサンシャインシティへ。', todo: '駅から徒歩約◯分' },
-  { k: '集合場所', s: '閉館後は通常の入口と異なる場合があります。🟥' },
+  { k: 'アクセス', s: '東京メトロ有楽町線「東池袋駅」6・7番出口、または各線「池袋駅」35番出口から地下通路でサンシャインシティへ。' },
+  { k: '集合場所', s: 'サンシャイン水族館の通常の受付にお集まりください。' },
   { k: '移動の注意', s: 'サンシャインシティ館内は広く、水族館までの移動に時間がかかります。**時間に余裕を持ってお越しください**。' },
 ];
 
 type Row = { k?: string; s: string; todo?: string };
 const notices: { t: string; rows: Row[] }[] = [
   { t: '怖さ・演出について', rows: [
-    { k: '怖さの目安', s: '**ホラー作品ではありません**。🟥' },
+    { k: '怖さの目安', s: '**ホラー作品ではありません**。' },
     { k: '暗所', s: '照明を落とした館内を歩きます。足元に注意してお進みください。' },
-    { k: '物音・驚かせる演出', s: 'ありません。🟥' },
+    { k: '物音・驚かせる演出', s: 'ありません。' },
     { k: '追いかけられる演出', s: 'ありません。' },
-    { k: '身体接触', s: '演者からお客様に触れることはありません。🟥' },
+    { k: '身体接触', s: '演者からお客様に触れることはありません。' },
   ] },
   { t: '参加条件', rows: [
     { k: '対象年齢', s: '🟥', todo: '対象年齢' },
@@ -200,7 +199,8 @@ const credits: { k: string; s: string; href?: string }[] = [
   { k: '出演', s: '🟥' },
   { k: '主催', s: '🟥' },
   { k: '企画・制作', s: '株式会社ex Labs', href: 'https://kabuexlabs.com/' },
-  { k: '脚本', s: '🟥' },
+  { k: '脚本', s: '夏目美緒' },
+  { k: 'ディレクター（演出・デザイン）', s: '荒巻まりの' },
   { k: '会場協力', s: 'サンシャイン水族館🟥' },
 ].filter((c) => MARK_TBD || c.s.replace(/🟥/g, '').trim());
 
@@ -209,6 +209,8 @@ const bubbles = Array.from({ length: 16 }, (_, i) => {
   const h = (i * 7919 + 13) % 997;
   return { x: (h * 37) % 100, s: 4 + (h % 12), d: 9 + (h % 9), dl: -((h * 3) % 17) };
 });
+// 予約ボタンの中をのぼる泡（位置・大きさ・速さは固定値）
+const btnBubbles = Array.from({ length: 7 }, (_, i) => ({ x: 6 + ((i * 53) % 88), s: 4 + ((i * 5) % 7), d: 2.6 + ((i * 7) % 5) * 0.5, dl: -((i * 11) % 9) * 0.4 }));
 // オープニングの水槽の魚（水槽ごとに数匹。向き・高さ・速さは固定値）
 const fish = (n: number, seed: number) => Array.from({ length: n }, (_, i) => {
   const h = (seed * 131 + i * 977) % 1000;
@@ -431,12 +433,25 @@ ul,ol{padding:0;list-style:none}
 .need-t{padding:16px 12px 18px;background:linear-gradient(90deg,var(--pink0),var(--pink) 12%,var(--pink) 88%,var(--pink0));text-align:center;font-size:clamp(11.5px,3.4vw,13px);line-height:2.05}
 
 /* ボタン（白地に紺の文字。光が走る） */
-.btn{position:relative;display:flex;align-items:center;justify-content:center;min-height:64px;margin-top:32px;padding:0 56px 0 20px;background:#fff;color:var(--navy);text-decoration:none;font:600 clamp(15px,4.4vw,18px)/1.4 var(--min);letter-spacing:.16em;white-space:nowrap;overflow:hidden;box-shadow:0 0 18px rgba(255,255,255,.45),0 0 44px rgba(170,205,255,.35);transition:transform .2s,box-shadow .3s}
-.btn::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:35%;background:linear-gradient(90deg,transparent,rgba(0,87,160,.22),transparent);transform:skewX(-20deg);animation:shine 4s ease-in-out infinite}
-@keyframes shine{0%{left:-60%}40%,100%{left:130%}}
-.btn:hover{box-shadow:0 0 26px rgba(255,255,255,.7),0 0 60px rgba(170,205,255,.5)}
-.btn:active{transform:translateY(2px)}
-.btn .arw{position:absolute;right:14px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;animation:nudge 2.4s ease-in-out infinite}
+.cta{position:relative;margin-top:36px}
+.cta::before,.cta::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.85);pointer-events:none;animation:ring 2.8s ease-out infinite}
+.cta::after{animation-delay:1.4s}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.09,1.55);opacity:0}}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;min-height:66px;padding:0 58px 0 20px;background:#fff;color:var(--navy);text-decoration:none;font:600 clamp(15px,4.4vw,18px)/1.4 var(--min);letter-spacing:.16em;white-space:nowrap;overflow:hidden;box-shadow:0 0 18px rgba(255,255,255,.45),0 0 44px rgba(170,205,255,.35);animation:breath 2.8s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:scale(1);box-shadow:0 0 14px rgba(255,255,255,.4),0 0 36px rgba(170,205,255,.3)}50%{transform:scale(1.025);box-shadow:0 0 26px rgba(255,255,255,.8),0 0 64px rgba(170,205,255,.6)}}
+.btn::before,.fxbar a::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:36%;background:linear-gradient(90deg,transparent,rgba(0,87,160,.3),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+.btn:active{animation:none;transform:scale(.98)}
+.btn-t{position:relative;z-index:1}
+/* ボタンの中をのぼる泡 */
+.bb{position:absolute;inset:0;pointer-events:none}
+.bb i{position:absolute;bottom:-10px;border-radius:50%;border:1px solid rgba(0,87,160,.45);background:rgba(0,87,160,.1);animation:bbr linear infinite}
+@keyframes bbr{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(6px,-84px);opacity:0}}
+/* 矢印：右上へ飛んで、左下から戻ってくる */
+.arw.fly{overflow:hidden}
+.arw.fly svg{animation:fly 1.8s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes fly{0%,35%{transform:none;opacity:1}55%{transform:translate(16px,-16px);opacity:0}56%{transform:translate(-16px,16px);opacity:0}80%,100%{transform:none;opacity:1}}
+.btn .arw{position:absolute;z-index:1;right:14px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center}
 @keyframes nudge{0%,70%,100%{transform:none}80%{transform:translate(3px,-3px)}}
 .btn-note{margin-top:14px;text-align:center}
 .btn-o{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border:1px solid var(--line);border-top:0;text-decoration:none;font-size:13px;letter-spacing:.12em;transition:background .2s}
@@ -503,7 +518,6 @@ ul,ol{padding:0;list-style:none}
 .js .fl.in .fl-d,.js .fl.in .fl-t,.js .fl.in li > div{opacity:1;transform:none}
 .fl.in .fl-d:not(.s){animation:pulse 2.6s ease-out infinite;animation-delay:calc(var(--i) * .28s + 1.6s)}
 @keyframes pulse{0%{box-shadow:0 0 6px 2px rgba(255,255,255,.8),0 0 0 0 rgba(255,255,255,.5)}100%{box-shadow:0 0 6px 2px rgba(255,255,255,.8),0 0 0 12px rgba(255,255,255,0)}}
-.rcp{margin-top:26px;padding-top:16px;border-top:1px solid var(--line2);font-size:13px}
 
 /* チケット（料金・開催日・集合時刻） */
 .tk{padding:24px 16px 20px;border:1px solid var(--line);text-align:center}
@@ -567,11 +581,16 @@ ul,ol{padding:0;list-style:none}
 .copy{margin-top:32px;font-size:12px;letter-spacing:.2em}
 
 /* 画面下いっぱいの固定ボタン（白地に紺） */
-.fxbar{position:fixed;left:0;right:0;bottom:0;z-index:50;transform:translateY(110%);transition:transform .45s var(--ease);box-shadow:0 -4px 22px rgba(170,205,255,.45)}
+.fxbar{position:fixed;left:0;right:0;bottom:0;z-index:50;transform:translateY(130%);transition:transform .5s var(--ease);filter:drop-shadow(0 -4px 14px rgba(170,205,255,.55))}
 .fxbar.on{transform:none}
+.fxbar::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 10' preserveAspectRatio='none'%3E%3Cpath d='M0 6Q10 0 20 6T40 6T60 6T80 6V10H0Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 0 0/80px 10px;animation:wave 2.4s linear infinite}
+@keyframes wave{to{background-position-x:-80px}}
 .fxbar a{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 16px env(safe-area-inset-bottom);background:#fff;color:var(--navy);text-decoration:none;white-space:nowrap;font:600 16px/1 var(--min);letter-spacing:.18em;overflow:hidden}
-.fxbar a::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:30%;background:linear-gradient(90deg,transparent,rgba(0,87,160,.25),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
-.fxbar .arw{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;animation:nudge 2.4s ease-in-out infinite}
+.fxbar a > span{position:relative;z-index:1}
+.fxbar .fx-t{animation:fxt 2.8s ease-in-out infinite}
+@keyframes fxt{0%,100%{letter-spacing:.18em}50%{letter-spacing:.24em}}
+.fxbar .arw{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center}
+.fxbar .bb{z-index:0}
 
 @media (min-width:700px){
   :root{--hs:.58}
@@ -701,26 +720,6 @@ ul,ol{padding:0;list-style:none}
     </div>
   </section>
 
-  <section class="sec" id="series" aria-labelledby="h-series">
-    <div class="wrap">
-      <Head id="series" />
-      <p class="ser-b fi"><Tx s="『午前零時の幻想集』は、閉館後の施設を舞台に、物語の登場人物と出会いながら館内を巡る体験型イベントのシリーズです。第一夜「草陰の夢」は2026年11月に夢の島熱帯植物館で開催し、**日本経済新聞にも取り上げられました**。" mark={MARK_TBD} /></p>
-      {NIKKEI && <a class="nk fi a-z" href={NIKKEI.url} target="_blank" rel="noopener" data-track="show" data-show="media-nikkei" data-place="minasoko-series"><span class="nk-k">MEDIA</span><span class="nk-o">{NIKKEI.outlet}</span><span class="nk-h">「<J t={NIKKEI_HEAD ?? ''} />」</span><span class="nk-x">記事を読む（外部サイト）<svg width="11" height="11" aria-hidden="true"><use href="#arw"/></svg></span></a>}
-      <a class="ser-l fi" href={SERIES_URL}>第一夜「草陰の夢」の公式サイト<svg width="11" height="11" aria-hidden="true"><use href="#arw"/></svg></a>
-    </div>
-  </section>
-
-  <section class="sec" id="voice" aria-labelledby="h-voice">
-    <div class="wrap">
-      <Head id="voice" />
-      <p class="vc-lead fi a-b"><J t={"第一夜にご参加いただいた方の、Xでの感想を\n一部抜粋・要約してご紹介します。"} /></p>
-      <ul class="vc">
-        {voices.map((v, i) => <li class={`vb fi ${i % 2 ? 'r a-r' : 'l a-l'}`}><J t={v} /></li>)}
-      </ul>
-      <p class="vc-more fi a-z">感想は <a href={X_SEARCH} target="_blank" rel="noopener" data-place="minasoko-voice">{HASHTAG}</a> で<br>Xでご検索ください</p>
-    </div>
-  </section>
-
   <section class="sec story" id="story" aria-labelledby="h-story">
     <div class="wrap">
       <Head id="story" />
@@ -744,9 +743,8 @@ ul,ol{padding:0;list-style:none}
       <Head id="flow" />
       <p class="fl-note fi">時刻は、18:50集合の回の例です。</p>
       <ol class="fl stg">
-        {flow.map((f, i) => <li style={`--i:${i}`}><span class="fl-t">{f.t}</span><span class={`fl-d${f.t ? '' : ' s'}`} aria-hidden="true"></span><div><h3 class="fl-k">{f.k}</h3><p class="fl-s"><Tx s={f.s} mark={MARK_TBD} /></p></div></li>)}
+        {flow.map((f, i) => <li style={`--i:${i}`}><span class="fl-t">{f.t}</span><span class={`fl-d${f.t ? '' : ' s'}`} aria-hidden="true"></span><div><h3 class="fl-k">{f.k}</h3>{f.s && <p class="fl-s"><Tx s={f.s} mark={MARK_TBD} /></p>}</div></li>)}
       </ol>
-      {MARK_TBD && <p class="rcp fi">受付の場所：<Tx s="🟥" mark={MARK_TBD} /></p>}
     </div>
   </section>
 
@@ -773,7 +771,7 @@ ul,ol{padding:0;list-style:none}
       <div class="times stg">{times.map((t, i) => <span style={`--i:${i}`}>{t}</span>)}</div>
 
       <MustBring />
-      <a href={reserveHref} class="btn fi a-z" data-place="minasoko-ticket" {...reserveAttrs}>日時を選んで予約する<span class="arw"><svg width="13" height="13" aria-hidden="true"><use href="#arw"/></svg></span></a>
+      <div class="cta fi a-z"><a href={reserveHref} class="btn" data-place="minasoko-ticket" {...reserveAttrs}><span class="bb" aria-hidden="true">{btnBubbles.map((b) => <i style={`left:${b.x}%;width:${b.s}px;height:${b.s}px;animation-duration:${b.d}s;animation-delay:${b.dl}s`}></i>)}</span><span class="btn-t">日時を選んで予約する</span><span class="arw fly"><svg width="13" height="13" aria-hidden="true"><use href="#arw"/></svg></span></a></div>
       {!RESERVE_URL && MARK_TBD && <p class="btn-note"><span class="tbd-empty">未定：チケット販売ページのURL</span></p>}
       <ul class="rows tk-rows fi">
         {ticketRows.map((r) => <li><span class="rk">{r.k}</span><p class="rv">{r.todo && MARK_TBD && <><span class="tbd-empty">未定：{r.todo}</span><br></>}<Tx s={r.s} mark={MARK_TBD} /></p></li>)}
@@ -811,6 +809,26 @@ ul,ol{padding:0;list-style:none}
     </div>
   </section>
 
+  <section class="sec" id="series" aria-labelledby="h-series">
+    <div class="wrap">
+      <Head id="series" />
+      <p class="ser-b fi"><Tx s="『午前零時の幻想集』は、閉館後の施設を舞台に、物語の登場人物と出会いながら館内を巡る体験型イベントのシリーズです。第一夜「草陰の夢」は2026年11月に夢の島熱帯植物館で開催し、**日本経済新聞にも取り上げられました**。" mark={MARK_TBD} /></p>
+      {NIKKEI && <a class="nk fi a-z" href={NIKKEI.url} target="_blank" rel="noopener" data-track="show" data-show="media-nikkei" data-place="minasoko-series"><span class="nk-k">MEDIA</span><span class="nk-o">{NIKKEI.outlet}</span><span class="nk-h">「<J t={NIKKEI_HEAD ?? ''} />」</span><span class="nk-x">記事を読む（外部サイト）<svg width="11" height="11" aria-hidden="true"><use href="#arw"/></svg></span></a>}
+      <a class="ser-l fi" href={SERIES_URL}>第一夜「草陰の夢」の公式サイト<svg width="11" height="11" aria-hidden="true"><use href="#arw"/></svg></a>
+    </div>
+  </section>
+
+  <section class="sec" id="voice" aria-labelledby="h-voice">
+    <div class="wrap">
+      <Head id="voice" />
+      <p class="vc-lead fi a-b"><J t={"第一夜にご参加いただいた方の、Xでの感想を\n一部抜粋・要約してご紹介します。"} /></p>
+      <ul class="vc">
+        {voices.map((v, i) => <li class={`vb fi ${i % 2 ? 'r a-r' : 'l a-l'}`}><J t={v} /></li>)}
+      </ul>
+      <p class="vc-more fi a-z">感想は <a href={X_SEARCH} target="_blank" rel="noopener" data-place="minasoko-voice">{HASHTAG}</a> で<br>Xでご検索ください</p>
+    </div>
+  </section>
+
   <footer class="foot" aria-label="クレジット・お問い合わせ">
     <div class="wrap">
       <a class="xb fi a-z" href={X_URL} target="_blank" rel="noopener" aria-label={`午前零時の幻想集 公式X ${X_ID}`}><svg class="ic" aria-hidden="true"><use href="#xlogo"/></svg><span>幻想集 公式X</span></a>
@@ -825,7 +843,7 @@ ul,ol{padding:0;list-style:none}
 </main>
 
 <nav class="fxbar" id="fx" aria-label="予約">
-  <a href={reserveHref} data-place="minasoko-fixed" {...reserveAttrs}><span>チケットを予約する</span><span class="arw"><svg width="12" height="12" aria-hidden="true"><use href="#arw"/></svg></span></a>
+  <a href={reserveHref} data-place="minasoko-fixed" {...reserveAttrs}><span class="bb" aria-hidden="true">{btnBubbles.map((b) => <i style={`left:${b.x}%;width:${b.s}px;height:${b.s}px;animation-duration:${b.d}s;animation-delay:${b.dl}s`}></i>)}</span><span class="fx-t">チケットを予約する</span><span class="arw fly"><svg width="12" height="12" aria-hidden="true"><use href="#arw"/></svg></span></a>
 </nav>
 
 <script is:inline>
