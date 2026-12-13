@@ -1,18 +1,12 @@
 ---
-// 水底の夢 LP の「必ずお持ちください」（原稿の【必ずお持ちください】）。
-// アイコン（#phone・#earbuds）はページ側の SVG スプライトに置いてある。文言は原稿のまま
-import J from './J.astro';
-// 文言は原稿のまま。改行位置だけ「、。」で指定
-const MUST = 'イヤホンと充電されたスマートフォンを、\n必ずご持参ください。\nお一人様1つずつないと、\n体験に参加できません。';
+// 水底の夢 LP の「必ずお持ちください」（原稿の【必ずお持ちください】）。2026-12-13 支給のモックどおりの構成と文言。
+// ピンク（#e01559 の78%）を使うのはここだけ。アイコン（#i-phone・#i-buds）はページ側の SVG スプライトにある。
 ---
-<div class="need fi a-z" role="note" aria-label="必ずお持ちください">
-  <p class="need-h"><span class="need-ex" aria-hidden="true">!</span>必ずお持ちください</p>
-  <div class="need-b">
-    <ul class="need-g stg">
-      <li style="--i:1"><span class="need-ic"><svg aria-hidden="true"><use href="#phone"/></svg></span><b>充電された<br><span class="nw">スマートフォン</span></b></li>
-      <li style="--i:2"><span class="need-ic"><svg aria-hidden="true"><use href="#earbuds"/></svg></span><b>イヤホン</b><small>有線・Bluetooth<br>どちらでも可</small></li>
-    </ul>
-    <p class="need-one">お一人様<em>1つずつ</em></p>
-    <p class="need-t"><J t={MUST} keep={['スマートフォン']} /></p>
-  </div>
+<div class="need fi" role="note" aria-label="必ずお持ちください">
+  <p class="need-h">必ずお持ちください</p>
+  <ul class="need-g">
+    <li style="--i:0"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><b>充電された<br><span class="nw">スマートフォン</span></b></li>
+    <li style="--i:1"><svg class="ic" aria-hidden="true"><use href="#i-buds"/></svg><b>イヤホン</b><small>有線・Bluetooth<br>どちらでも可</small></li>
+  </ul>
+  <p class="need-t">お一人様1つずつ<br>イヤホンと充電されたスマートフォンを、<br>必ずご持参ください。<br>お一人様1つずつないと、<wbr>体験に参加できません。</p>
 </div>

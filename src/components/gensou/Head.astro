@@ -1,0 +1,20 @@
+---
+// 水底の夢 LP のセクション見出し。2026-12-13 支給の見出し画像（筆記体の英字＋日本語、白い光彩。背景は透明）を使う。
+// 画像は public/assets/gensou2/h-<id>.webp（支給の1枚画像から切り出し。About だけはモック画像から白と透明度を取り出したもの）。
+// 表示幅は「元画像の幅 × --hs」（ページ側の CSS）。見出しを差し替えるときは画像を置き換え、ここの幅・高さを直す。
+const HEADS = {
+  about: { w: 493, h: 270, ja: 'どんな体験？' },
+  series: { w: 561, h: 301, ja: '午前零時の幻想集' },
+  voice: { w: 460, h: 317, ja: '第一回の感想' },
+  story: { w: 439, h: 302, ja: 'あらすじ' },
+  point: { w: 476, h: 315, ja: '体験のポイント' },
+  flow: { w: 427, h: 328, ja: '体験の流れ' },
+  ticket: { w: 446, h: 325, ja: 'チケット' },
+  access: { w: 521, h: 325, ja: '集合案内' },
+  notice: { w: 607, h: 338, ja: 'ご参加にあたって' },
+} as const;
+interface Props { id: keyof typeof HEADS }
+const { id } = Astro.props;
+const h = HEADS[id];
+---
+<div class="sh fi"><h2 id={`h-${id}`}><img src={`/assets/gensou2/h-${id}.webp`} alt={h.ja} width={h.w} height={h.h} style={`--w:${h.w}`} decoding="async"></h2></div>

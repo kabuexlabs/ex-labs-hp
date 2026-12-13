@@ -155,7 +155,7 @@
 ## 「午前零時の幻想集 第二夜『水底の夢』× サンシャイン水族館」LP（2026-11-15 限定公開）
 - 関係者確認用の限定URL **/preview/gensou-minasoko-mbyzr3md/**（noindex＋`X-Robots-Tag`、sitemap・llms.txt・ナビ非掲載、`Cache-Control: private, no-store`）。正本メモは docs/gensou-minasoko-lp.md。本番URLは未定。
 - 文言はユーザーの Googleドキュメント原稿のまま。原稿の 🟥（未確定）は `MARK_TBD` が true の間「要確認」「未定」の印で表示（src/components/gensou/Tx.astro）。本公開前に false。
-- デザインは参考サイトのスクリーンショットの雰囲気のみ（青地・白い装飾・ライム色のクレジット欄）。参考サイトの画像・文言・ロゴは使わない。
+- **デザインは 2026-12-13 の指示が正本**（それ以前の青×白×ライムの版には戻さない）：背景は #03004c〜#0057a0 の45度グラデーションの繰り返し、文字は明朝（Shippori Mincho）・白・字間 .1em・線幅 .25px、見出しは支給の画像（`public/assets/gensou2/h-*.webp`、Head.astro）、アイコンは白の光彩。**ピンク（#e01559 の78%）は「必ずお持ちください」だけ**（ほかの場所は指示待ち）。構成は About（どんな体験？）→ Series → Voice → Story → Point → Flow（進め方と当日の流れを1本に）→ Ticket（料金・開催日・集合時刻）→ Access（会場・地図）→ Notice。トップの演出はユーザーが GIF を作る予定（届くまで今のオープニングのまま）。
 - 環境変数 `GENSOU2_PREVIEW_PASSWORD` で Basic 認証。
 - 2026-11-15 ユーザー指示：注意書き以外の重複は削る（目立つ方を残す）。オープニング（水槽の明かりが消え「閉館後の水族館で／1夜きりの物語体験を」）は毎回流す（SKIP あり、視差効果を減らす設定では流さない）。
 
