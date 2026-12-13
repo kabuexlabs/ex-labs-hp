@@ -547,7 +547,15 @@ ul,ol{padding:0;list-style:none}
 .tk-h{font:500 14px/1.6 var(--min);letter-spacing:.3em;padding-left:.3em}
 .tk-pr{display:inline-flex;align-items:baseline;gap:6px;margin-top:4px;font:400 clamp(46px,14vw,60px)/1.2 var(--min);letter-spacing:.04em;text-shadow:var(--glow)}
 .tk-pr small{font-size:14px;letter-spacing:.1em;text-shadow:var(--glow-s)}
-.tk-n{margin-top:8px;font-size:12.5px;line-height:1.9}
+.tk-inc{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:9px 16px 10px 12px;background:#fff;color:var(--navy);font:600 clamp(15px,4.5vw,18px)/1.5 var(--min);letter-spacing:.1em;white-space:nowrap;overflow:hidden;animation:incGlow 2.8s ease-in-out infinite}
+.tk-inc::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:36%;background:linear-gradient(90deg,transparent,rgba(0,87,160,.28),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+.tk-inc svg{flex:none}
+@keyframes incGlow{0%,100%{box-shadow:0 0 12px rgba(255,255,255,.5),0 0 30px rgba(170,205,255,.35)}50%{box-shadow:0 0 24px rgba(255,255,255,.95),0 0 60px rgba(170,205,255,.7)}}
+.tk-sum{display:flex;align-items:stretch;justify-content:center;gap:8px;margin-top:16px}
+.tk-sum li{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 12px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:13px;line-height:1.5;letter-spacing:.08em;white-space:nowrap}
+.tk-sum small{font-size:11px;letter-spacing:.06em}
+.tk-sum .pl{padding:0;border:0;background:none;font-size:18px;text-shadow:var(--glow-s)}
+.tk-n{margin-top:10px;font-size:12.5px;line-height:1.9}
 .cal{display:grid;gap:14px}
 .cal-m{display:grid;grid-template-columns:48px 1fr;gap:8px;align-items:start}
 .cal-ml{font-size:13px;line-height:1.2;white-space:nowrap;padding-top:6px}
@@ -778,7 +786,14 @@ ul,ol{padding:0;list-style:none}
       <div class="tk fi a-z">
         <p class="tk-h">参加費</p>
         <p class="tk-pr"><span class="count" data-to="5800">5,800</span><small>円（税込）／1名</small></p>
-        <p class="tk-n">水族館の入館料を含みます。</p>
+        {/* 2026-12-13 ユーザー指示：入館料込みを金額のそばで強く見せる（白地の帯＋内訳） */}
+        <p class="tk-inc"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>水族館の入館料を含みます</span></p>
+        <ul class="tk-sum stg" aria-label="参加費に含まれるもの">
+          <li style="--i:1"><span>物語体験</span><small>約70分</small></li>
+          <li class="pl" style="--i:2" aria-hidden="true">＋</li>
+          <li style="--i:3"><span>水族館の入館料</span></li>
+        </ul>
+        <p class="tk-n">入館料を別に<wbr>お支払いいただく<wbr>必要はありません。</p>
       </div>
 
       <h3 class="sub fi">開催日<small>全10日間</small></h3>
