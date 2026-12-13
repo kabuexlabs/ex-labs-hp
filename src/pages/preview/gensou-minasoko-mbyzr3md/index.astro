@@ -24,6 +24,7 @@ import J from '../../../components/gensou/J.astro';
 import Tx from '../../../components/gensou/Tx.astro';
 import MustBring from '../../../components/gensou/MustBring.astro';
 import Head from '../../../components/gensou/Head.astro';
+import AppNotice from '../../../components/gensou/AppNotice.astro';
 import { mediaItems } from '../../../data/media';
 
 const readEnv = (name: string) => ((import.meta.env as Record<string, string | undefined>)[name] ?? process.env[name])?.trim() || undefined;
@@ -138,7 +139,7 @@ const notices: { t: string; rows: Row[] }[] = [
     { k: '対応言語', s: '日本語のみ🟥' },
   ] },
   { t: '来場前の準備', rows: [
-    { k: '専用アプリ', s: '来場前に専用アプリを入れ、購入確認メールの事前コードを入れて、**音声を保存**してください。', todo: 'アプリの名前と公開時期' },
+    { k: '専用アプリ', s: '来場前に専用アプリを入れ、購入確認メールの事前コードを入れて、**音声を保存**してください。アプリがリリースされましたら、チケット購入者様にはご連絡いたします。' },
     { k: '空き容量', s: 'スマートフォンの空き容量を200MBほど空けてお越しください。' },
     { k: '充電', s: 'スマートフォンは十分に充電してお越しください。' },
     { k: '着信と通知', s: '開始前に、機内モードかおやすみモードにしていただきます（Bluetoothイヤホンは機内モードでもつながります）。' },
@@ -429,6 +430,24 @@ ul,ol{padding:0;list-style:none}
 .need-g small{font-size:12px;line-height:1.7;letter-spacing:.08em}
 .need.in .need-g .ic{animation:bob 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * .5s)}
 .need-t{padding:16px 12px 18px;background:linear-gradient(90deg,var(--pink0),var(--pink) 12%,var(--pink) 88%,var(--pink0));text-align:center;font-size:clamp(11.5px,3.4vw,13px);line-height:2.05}
+
+/* アプリの事前ダウンロードのお願い（AppNotice.astro）。二重の枠＋光るアイコン。ピンクは使わない */
+.app{position:relative;margin-top:28px;padding:30px 16px 24px;border:1px solid rgba(255,255,255,.85);background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));text-align:center;overflow:hidden;box-shadow:0 0 22px rgba(170,205,255,.35),inset 0 0 26px rgba(170,205,255,.16)}
+.app::before{content:"";position:absolute;inset:5px;border:1px solid var(--line2);pointer-events:none}
+.app::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-20deg);animation:shine 4.2s ease-in-out infinite;pointer-events:none}
+.app-ic{position:relative;width:84px;height:84px;margin:0 auto 16px;animation:bob 3.4s ease-in-out infinite}
+.app-ic::before{content:"";position:absolute;inset:0;border-radius:22px;border:1px solid rgba(255,255,255,.8);animation:ring2 2.6s ease-out infinite}
+@keyframes ring2{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+.app-tile{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:22px;border:1px solid #fff;background:linear-gradient(45deg,var(--navy),var(--blue));box-shadow:0 0 14px rgba(255,255,255,.7),0 0 36px rgba(170,205,255,.6)}
+.app-tile img{width:74%;height:auto;filter:drop-shadow(0 0 5px rgba(255,255,255,.7))}
+.app-dl{position:absolute;right:-9px;bottom:-9px;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 0 10px rgba(255,255,255,.8)}
+.app-dl svg{animation:dl 1.6s ease-in-out infinite}
+@keyframes dl{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
+.app-k{display:inline-block;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:12px;line-height:2;letter-spacing:.2em}
+.app-h{margin-top:10px;font:600 clamp(18px,5.4vw,23px)/1.6 var(--min);letter-spacing:.12em;text-shadow:var(--glow)}
+.app-t{margin-top:10px;font-size:clamp(12.5px,3.6vw,14px);line-height:2}
+.app-os{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.app-os span{padding:0 14px;border:1px solid var(--line2);background:rgba(255,255,255,.06);font-size:12px;line-height:2.1;letter-spacing:.14em}
 
 /* ボタン（白地に紺の文字。光が走る） */
 .cta{position:relative;margin-top:36px}
@@ -721,6 +740,7 @@ ul,ol{padding:0;list-style:none}
         <div class="tile" style="--i:2"><svg class="ic" aria-hidden="true"><use href="#i-newbie"/></svg><span>謎解き・演技の<br>経験不要</span></div>
       </div>
       <MustBring />
+      <AppNotice />
     </div>
   </section>
 
@@ -775,6 +795,7 @@ ul,ol{padding:0;list-style:none}
       <div class="times stg">{times.map((t, i) => <span style={`--i:${i}`}>{t}</span>)}</div>
 
       <MustBring />
+      <AppNotice />
       <div class="cta fi a-z"><a href={reserveHref} class="btn" data-place="minasoko-ticket" {...reserveAttrs}><span class="bb" aria-hidden="true">{btnBubbles.map((b) => <i style={`left:${b.x}%;width:${b.s}px;height:${b.s}px;animation-duration:${b.d}s;animation-delay:${b.dl}s`}></i>)}</span><span class="btn-t">日時を選んで予約する</span><span class="arw fly"><svg width="13" height="13" aria-hidden="true"><use href="#arw"/></svg></span></a></div>
       {!RESERVE_URL && MARK_TBD && <p class="btn-note"><span class="tbd-empty">未定：チケット販売ページのURL</span></p>}
       <ul class="rows tk-rows fi">
