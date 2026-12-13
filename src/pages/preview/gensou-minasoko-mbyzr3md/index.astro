@@ -91,7 +91,7 @@ const points = [
   { t: '音声に導かれて、\n夜の水族館を巡る', s: 'スマートフォンとイヤホンで、音声を聞きながら進みます。' },
   { t: '館内のスポットで、\n物語の登場人物と出会う', s: '水槽の前やエリアの先で、演者が待っています。' },
   { t: '日によって、\n出演者と声が変わる', s: '別の日に参加すると、**違う出演者**に出会えます。' },
-  { t: '少人数のグループで巡る', s: '6名ずつのグループに分かれ、違う順路で巡ります。🟥' },
+  { t: '少人数のグループで巡る', s: 'グループに分かれ、若干異なる順路で巡ります。' },
 ].map((p, i) => ({ ...p, no: String(i + 1).padStart(2, '0') }));
 
 // 体験の流れ（2026-12-13「体験の進め方」と「当日の流れ」を1本に。文は原稿のまま）。
@@ -102,13 +102,13 @@ const flow = [
   { t: '〜19:00', k: '準備・事前説明', s: '' },
   { t: '19:00', k: '出発', s: '音声の案内に従って、館内へ進みます。' },
   { t: '', k: '聞き取り', s: 'スポットで登場人物と出会い、話を聞きます。' },
-  { t: '', k: '探索', s: '館内を歩きながら、いつもと違うところを探します。' },
+  { t: '', k: '探索', s: '' },
   { t: '', k: '結末', s: '物語が結末を迎えます。' },
   { t: '20:00頃', k: '終了', s: 'スタッフの案内に従ってご退館ください。\n最終回は21:00ごろ終了します。' },
 ];
 
 const ticketRows = [
-  { k: '定員', s: '各回40名様まで（1日最大280名）' },
+  { k: '定員', s: '各回34名様まで（1日最大238名）' },
   { k: '最低催行人数', s: '各回1名から実施🟥' },
   { k: '販売期間', s: '**各回の集合時刻の3時間前まで**🟥', todo: '販売開始日' },
   { k: '販売方法', s: 'チケットサイトでの日時指定・先着順🟥' },
@@ -196,8 +196,6 @@ const HASHTAG = '#午前零時の幻想集';
 const X_SEARCH = 'https://x.com/search?q=' + encodeURIComponent(HASHTAG) + '&f=live';
 
 const credits: { k: string; s: string; href?: string }[] = [
-  { k: '出演', s: '🟥' },
-  { k: '主催', s: '🟥' },
   { k: '企画・制作', s: '株式会社ex Labs', href: 'https://kabuexlabs.com/' },
   { k: '脚本', s: '夏目美緒' },
   { k: 'ディレクター（演出・デザイン）', s: '荒巻まりの' },
@@ -467,8 +465,14 @@ ul,ol{padding:0;list-style:none}
 .sub small{font-weight:400;font-size:12px;letter-spacing:.1em}
 
 /* シリーズ紹介 */
-.ser-b{font-size:14.5px;line-height:2.05;text-wrap:pretty}
-.nk{display:grid;gap:2px;margin-top:22px;padding:16px 18px;border:1px solid var(--line);text-decoration:none;transition:background .2s}
+.ser-b{font-size:15px;line-height:2.15;text-align:center}
+.ser-b .mk,.ser-n .mk{font-size:1.14em;text-shadow:var(--glow)}
+.ser-1{margin-top:26px;padding:18px 16px 16px;border:1px solid var(--line);text-align:center}
+.ser-k{display:inline-block;padding:0 12px;border:1px solid var(--line2);border-radius:999px;font-size:11.5px;line-height:1.9;letter-spacing:.2em}
+.ser-t{margin-top:10px;font:600 clamp(18px,5.2vw,21px)/1.6 var(--min);letter-spacing:.14em;text-shadow:var(--glow)}
+.ser-d{font-size:13px;line-height:1.9}
+.ser-n{margin-top:6px;font-size:14px;line-height:1.9}
+.nk{display:grid;gap:2px;margin-top:10px;padding:16px 18px;border:1px solid var(--line);text-decoration:none;transition:background .2s}
 .nk:hover{background:rgba(255,255,255,.08)}
 .nk-k{font-size:11px;letter-spacing:.3em}
 .nk-o{font:600 14px/1.7 var(--min);text-shadow:var(--glow-s)}
@@ -812,7 +816,13 @@ ul,ol{padding:0;list-style:none}
   <section class="sec" id="series" aria-labelledby="h-series">
     <div class="wrap">
       <Head id="series" />
-      <p class="ser-b fi"><Tx s="『午前零時の幻想集』は、閉館後の施設を舞台に、物語の登場人物と出会いながら館内を巡る体験型イベントのシリーズです。第一夜「草陰の夢」は2026年11月に夢の島熱帯植物館で開催し、**日本経済新聞にも取り上げられました**。" mark={MARK_TBD} /></p>
+      <p class="ser-b fi"><Tx s={"『午前零時の幻想集』は、\n**閉館後の施設**を舞台に、\n物語の登場人物と出会いながら\n館内を巡る\n**体験型イベントのシリーズ**です。"} mark={MARK_TBD} /></p>
+      <div class="ser-1 fi a-z">
+        <p class="ser-k">これまでの開催</p>
+        <p class="ser-t">第一夜「草陰の夢」</p>
+        <p class="ser-d">2026年11月／夢の島熱帯植物館</p>
+        <p class="ser-n"><Tx s="**日本経済新聞にも取り上げられました**。" mark={MARK_TBD} /></p>
+      </div>
       {NIKKEI && <a class="nk fi a-z" href={NIKKEI.url} target="_blank" rel="noopener" data-track="show" data-show="media-nikkei" data-place="minasoko-series"><span class="nk-k">MEDIA</span><span class="nk-o">{NIKKEI.outlet}</span><span class="nk-h">「<J t={NIKKEI_HEAD ?? ''} />」</span><span class="nk-x">記事を読む（外部サイト）<svg width="11" height="11" aria-hidden="true"><use href="#arw"/></svg></span></a>}
       <a class="ser-l fi" href={SERIES_URL}>第一夜「草陰の夢」の公式サイト<svg width="11" height="11" aria-hidden="true"><use href="#arw"/></svg></a>
     </div>
