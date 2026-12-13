@@ -1,7 +1,7 @@
 ---
-// 未来 街づくり 視察連盟 トップページ（https://mirai-inspect.com/）。原稿：2026-11-27「LP 原稿（実装用・確定版）」1章。
+// 未来 まちづくり 視察連盟 トップページ（https://mirai-inspect.com/）。原稿：2026-11-27「LP 原稿（実装用・確定版）」1章。
 // 正本メモ：リポジトリ直下の docs/zengaku-lp.md。未確定の値は src/lib/site.ts の VARS。
-// 2026-11-30 資料（Drive「学生団体＿かるらさん」）で更新：写真3枚・学生代表メンバー・LINE案内・ツアーの日程と費用、「街づくり」→「まちづくり」。
+// 2026-11-30 資料（Drive「学生団体＿かるらさん」）で更新：写真3枚・学生代表メンバー・LINE案内・ツアーの日程と費用、「まちづくり」→「まちづくり」。
 export const prerender = false;
 import Layout from '../components/Layout.astro';
 import Head from '../components/Head.astro';
@@ -33,19 +33,19 @@ const merits = [
 // お知らせ（新しい順。プレスリリースもここへ足す）
 const news: { date: string; title: string; href?: string }[] = [
   { date: '2026.12.01', title: 'ミラノ建築短期留学ツアーの応募受付を開始しました', href: `${BASE}/milano/` },
-  { date: '2026.11.15', title: '未来 街づくり 視察連盟を設立しました' },
+  { date: '2026.11.15', title: '未来 まちづくり 視察連盟を設立しました' },
 ];
 const repTasks = ['連盟の企画を、自分の大学の学生に伝える', '大学の仲間からの質問や参加の窓口になる', '視察や勉強会の企画に、運営側として関わる'];
 const members = [{ role: '代表', name: '飯田 雄貴', aff: '東京大学 法学部' }, ...VARS.MEMBERS];
-const KEEP = ['視察連盟', '街づくり', '最高裁判所', 'ミラノ建築短期留学ツアー', '学内代表', '業種セミナー', '賛同企業'];
+const KEEP = ['視察連盟', 'まちづくり', '最高裁判所', 'ミラノ建築短期留学ツアー', '学内代表', '業種セミナー', '賛同企業'];
 // 構造化データ（団体の名前・URL・問い合わせ先）
-const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name: '未来 街づくり 視察連盟', url: SITE_URL + '/', logo: SITE_URL + '/apple-touch-icon.png', ...(VARS.CONTACT_EMAIL ? { email: VARS.CONTACT_EMAIL } : {}) };
+const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name: '未来 まちづくり 視察連盟', url: SITE_URL + '/', logo: SITE_URL + '/apple-touch-icon.png', ...(VARS.CONTACT_EMAIL ? { email: VARS.CONTACT_EMAIL } : {}) };
 ---
 <Layout
   page="top"
-  title="未来 街づくり 視察連盟｜教室の外に、未来の教科書がある。"
+  title="未来 まちづくり 視察連盟｜教室の外に、未来の教科書がある。"
   description="全国の大学生が、国会・最高裁判所・スタジアム・海外の現場を視察し、未来の社会と仕事を学ぶ学生団体です。ミラノ建築短期留学ツアーの応募を受付中（2027年1月15日締切）。"
-  ogTitle="未来 街づくり 視察連盟"
+  ogTitle="未来 まちづくり 視察連盟"
   ogDesc="教室の外に、未来の教科書がある。全国の学生が現場を訪ねて学ぶ団体です。"
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(orgLd)} />
@@ -54,7 +54,7 @@ const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name:
     <div class="wrap fv-in">
       <figure class="fv-ph"><img src="/assets/stadium-view.webp" width="1400" height="1778" alt="スタジアムを見学する学生たち" fetchpriority="high" /></figure>
       <div class="fv-txt">
-      <p class="fv-org">未来 街づくり 視察連盟</p>
+      <p class="fv-org">未来 まちづくり 視察連盟</p>
       <h1 class="fv-catch"><span class="ln">教室の外に、</span><span class="ln"><span class="hl">未来の教科書</span>がある。</span></h1>
       <p class="fv-desc wb"><J t="全国の大学生が、国会・最高裁判所・スタジアム・海外の現場を視察し、未来の社会と仕事を学ぶ学生団体です。" keep={KEEP} /></p>
       <div class="fv-ctas">
@@ -78,7 +78,7 @@ const orgLd = { '@context': 'https://schema.org', '@type': 'Organization', name:
         <p class="about-catch rv wb"><J t="現場に行かないと、わからないことがある。" /></p>
         <div class="about-txt">
           <p class="rv wb"><J t="社会を動かしている現場は、教室からは見えません。" /></p>
-          <p class="rv wb"><J t="未来 街づくり 視察連盟は、全国の学生が大学や学部の枠を越えて集まり、国の中枢からまちづくりの最前線、そして海外まで、自分の足で訪ねて学ぶ団体です。" keep={KEEP} /></p>
+          <p class="rv wb"><J t="未来 まちづくり 視察連盟は、全国の学生が大学や学部の枠を越えて集まり、国の中枢からまちづくりの最前線、そして海外まで、自分の足で訪ねて学ぶ団体です。" keep={KEEP} /></p>
           <p class="rv wb"><J t="見て、聞いて、考えたことを、学生自身の言葉で発信していきます。" /></p>
         </div>
       </div>

@@ -1,5 +1,5 @@
 ---
-// 未来 街づくり 視察連盟「ミラノ建築短期留学ツアー」イベントページ（https://mirai-inspect.com/milano/）。原稿 2章。
+// 未来 まちづくり 視察連盟「ミラノ建築短期留学ツアー」イベントページ（https://mirai-inspect.com/milano/）。原稿 2章。
 // 2026-11-30 資料（Drive「学生団体＿かるらさん」の「文章訂正」）で更新：対象は「建築業界」→「まちづくり」、日程 3/3〜3/10、
 //   訪問先8か所と8日間の行程、費用（航空券代・宿泊費は無料）、業種セミナーは回数を書かない、Q&A に海外保険を追加。
 // 応募は VARS.APPLY_FORM_URL（Google フォーム）があればそちらを開く。null ならサイト内フォーム
@@ -17,7 +17,7 @@ import { BASE, VARS, SHOW, GRADES, SOURCES, UNIVERSITIES, CLOSED_TEXT, isClosed,
 
 for (const [k, v] of Object.entries(PUBLIC_HEADERS)) Astro.response.headers.set(k, v);
 const closed = isClosed();
-const KEEP = ['視察連盟', '街づくり', 'ミラノ建築短期留学ツアー', '業種セミナー', '賛同企業', 'プライバシーポリシー', '迷惑メール', 'まちづくり', 'ボスコ・ヴェルティカーレ', 'ドゥオーモ', 'サンシーロ', 'ガッレリア', 'リノベーション', 'ルネサンス', 'アーケード', 'スタジアム', 'サステナブル', 'キャンパス', '海外保険', 'お土産代'];
+const KEEP = ['視察連盟', 'まちづくり', 'ミラノ建築短期留学ツアー', '業種セミナー', '賛同企業', 'プライバシーポリシー', '迷惑メール', 'まちづくり', 'ボスコ・ヴェルティカーレ', 'ドゥオーモ', 'サンシーロ', 'ガッレリア', 'リノベーション', 'ルネサンス', 'アーケード', 'スタジアム', 'サステナブル', 'キャンパス', '海外保険', 'お土産代'];
 const FORM = VARS.APPLY_FORM_URL;
 
 const facts = [
@@ -32,7 +32,7 @@ const overview = [
   { k: '人数', v: '6名' },
   { k: '内容', v: SHOW.TOUR_PLACES },
   { k: '費用', v: SHOW.TOUR_COST },
-  { k: '主催', v: '未来 街づくり 視察連盟' },
+  { k: '主催', v: '未来 まちづくり 視察連盟' },
 ];
 const forList = ['建築やまちづくりを、海外で実際に見てみたい', 'まちづくりに関わる仕事について知りたい', '大学の外で、全国の仲間と学びたい', '建築学科ではないけれど、建築に興味がある'];
 const gains = [
@@ -91,7 +91,7 @@ const faq = [
 <Layout
   page="milano"
   sticky
-  title="ミラノ建築短期留学ツアー｜未来 街づくり 視察連盟"
+  title="ミラノ建築短期留学ツアー｜未来 まちづくり 視察連盟"
   description="2027年3月3日〜10日、ミラノで建築とまちづくりを学ぶ短期留学ツアー。まちづくりに興味のある学生なら、大学・学年・学部は問いません。航空券代と宿泊費は無料。応募締切は2027年1月15日。"
   ogTitle="ミラノ建築短期留学ツアー｜応募受付中"
   ogDesc="世界の建築を、自分の目で。応募は1月15日まで。応募いただいた順に選考します。"
@@ -109,7 +109,7 @@ const faq = [
     </svg>
     <div class="wrap mfv-in">
       <p class="mfv-lb">{closed ? '応募受付は終了しました' : '応募受付中'}</p>
-      <p class="mfv-sub">未来 街づくり 視察連盟　海外研修 第1弾</p>
+      <p class="mfv-sub">未来 まちづくり 視察連盟　海外研修 第1弾</p>
       <h1 class="mfv-t"><span>ミラノ建築</span><span>短期留学ツアー</span></h1>
       <p class="mfv-catch">世界の建築を、自分の目で。</p>
       <dl class="mfv-facts">
@@ -301,7 +301,7 @@ const faq = [
   <section class="sec org" id="organizer">
     <div class="wrap">
       <dl class="tbl org-tbl rv">
-        <div><dt>主催</dt><dd>未来 街づくり 視察連盟</dd></div>
+        <div><dt>主催</dt><dd>未来 まちづくり 視察連盟</dd></div>
         {VARS.SUPPORTERS.length > 0 && <div><dt>協力</dt><dd>{VARS.SUPPORTERS.join('、')}</dd></div>}
         <div><dt>お問い合わせ</dt><dd>{VARS.CONTACT_EMAIL ? <a href={`mailto:${VARS.CONTACT_EMAIL}`}>{VARS.CONTACT_EMAIL}</a> : <><span class="tbd">準備中</span><span class="tbd-note">未定</span></>}</dd></div>
       </dl>

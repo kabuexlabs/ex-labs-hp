@@ -1,5 +1,5 @@
 export const prerender = false;
-// 未来 街づくり 視察連盟「学内代表」の応募受付（JSON）。画面は /representative/。
+// 未来 まちづくり 視察連盟「学内代表」の応募受付（JSON）。画面は /representative/。
 import type { APIRoute } from 'astro';
 import { tooManyRequests, validateRep, saveRep, mailRep, MSG, NOINDEX_HEADERS } from '../../lib/site';
 

@@ -2,7 +2,7 @@ import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { sendMail, validEmail } from './mail';
 
 // ---------------------------------------------------------------------------
-// 未来 街づくり 視察連盟のサイト（https://mirai-inspect.com）の設定とデータ層。
+// 未来 まちづくり 視察連盟のサイト（https://mirai-inspect.com）の設定とデータ層。
 // 正本メモ：リポジトリ直下の docs/zengaku-lp.md。文言はユーザー提供の原稿（2026-11-27）と Drive 資料（2026-11-30）のまま。
 //
 // ・2026-11-30 に ex Labs のサイト（/preview/zengaku-h4tq8wnm/）から、この専用フォルダ（別の Vercel プロジェクト）へ独立させた。
@@ -12,8 +12,8 @@ import { sendMail, validEmail } from './mail';
 
 export const SITE_URL = 'https://mirai-inspect.com';
 export const BASE = ''; // ページはドメイン直下（/・/milano/・/representative/）。リンクは `${BASE}/milano/` の形のまま使える
-// 団体名：2026-12-08 資料「修正箇所」で「全国学生 未来視察連盟」から変更（「街づくり」は漢字。本文の「まちづくり」はひらがなのまま）
-export const ORG = '未来 街づくり 視察連盟';
+// 団体名：「未来 まちづくり 視察連盟」。2026-12-08 に「全国学生 未来視察連盟」から変更し、2026-12-13 ユーザー指示で「街づくり」を「まちづくり」（ひらがな）に直した。漢字に戻さない
+export const ORG = '未来 まちづくり 視察連盟';
 export const EVENT = 'ミラノ建築短期留学ツアー';
 
 // ---- 未確定の値（原稿 0.3）。値が入ったら null を文字列に置き換える ----
@@ -58,7 +58,7 @@ export const VARS = {
 // 原稿の「仮の表示」
 export const SHOW = {
   TOUR_DATES: VARS.TOUR_DATES ?? '2027年3月（日程は決まり次第お知らせします）',
-  TOUR_PLACES: VARS.TOUR_PLACES ?? 'ミラノ市内の建築・街づくりの現場（詳細は決まり次第お知らせします）',
+  TOUR_PLACES: VARS.TOUR_PLACES ?? 'ミラノ市内の建築・まちづくりの現場（詳細は決まり次第お知らせします）',
   TOUR_COST: VARS.TOUR_COST ?? '決まり次第、このページでお知らせします',
   // 2026-11-30：業種セミナーは1回の可能性もあるので、回数は書かない
   SEMINAR_DATES: VARS.SEMINAR_DATES ?? '2027年1月〜3月（日程と会場は、応募された方にメールでお知らせします）',
@@ -293,7 +293,7 @@ export async function mailMilano(rec: MilanoRecord, origin: string): Promise<boo
   const link = refLink(origin, rec.myRef);
   const text = `${rec.name} 様
 
-未来 街づくり 視察連盟です。
+未来 まちづくり 視察連盟です。
 ミラノ建築短期留学ツアーにご応募いただき、ありがとうございます。
 下記の内容で受け付けました。
 
@@ -314,27 +314,27 @@ export async function mailMilano(rec: MilanoRecord, origin: string): Promise<boo
 下のリンクから、友達にもこのツアーを紹介できます。
 ${link}
 ${contactBlock()}${VARS.CONTACT_EMAIL ? '\n※このメールに心当たりがない場合は、お手数ですが上記までご連絡ください。\n' : ''}
-未来 街づくり 視察連盟
+未来 まちづくり 視察連盟
 ${origin}${BASE}/
 `;
-  const ok = await sendMail(rec.email, '【未来 街づくり 視察連盟】ミラノ建築短期留学ツアーの応募を受け付けました', text, { fromName: ORG, replyTo: VARS.CONTACT_EMAIL ?? undefined });
+  const ok = await sendMail(rec.email, '【未来 まちづくり 視察連盟】ミラノ建築短期留学ツアーの応募を受け付けました', text, { fromName: ORG, replyTo: VARS.CONTACT_EMAIL ?? undefined });
   // 運営への通知（個人情報はメール本文のみ。件名には出さない）
-  await sendMail(notifyEmail(), `【未来 街づくり 視察連盟】ミラノ応募 受付番号${rec.no}`, `受付番号：${rec.no}\n応募日時：${jstStamp(rec.createdAt)}\nお名前：${rec.name}（${rec.kana}）\n大学：${rec.univ} ${rec.faculty} ${rec.grade}\nメール：${rec.email}\n電話：${rec.tel || '—'}\n知った経路：${SOURCES.find((x) => x.key === rec.source)?.label ?? rec.source}\n紹介者：${rec.referrer || '—'}\n紹介コード：${rec.ref || '—'}\n賛同企業の案内：${rec.optin ? '受け取る' : '受け取らない'}\n応募の理由：\n${rec.reason || '—'}\n\n一覧：${origin}${BASE}/admin/`, { fromName: ORG }).catch(() => false);
+  await sendMail(notifyEmail(), `【未来 まちづくり 視察連盟】ミラノ応募 受付番号${rec.no}`, `受付番号：${rec.no}\n応募日時：${jstStamp(rec.createdAt)}\nお名前：${rec.name}（${rec.kana}）\n大学：${rec.univ} ${rec.faculty} ${rec.grade}\nメール：${rec.email}\n電話：${rec.tel || '—'}\n知った経路：${SOURCES.find((x) => x.key === rec.source)?.label ?? rec.source}\n紹介者：${rec.referrer || '—'}\n紹介コード：${rec.ref || '—'}\n賛同企業の案内：${rec.optin ? '受け取る' : '受け取らない'}\n応募の理由：\n${rec.reason || '—'}\n\n一覧：${origin}${BASE}/admin/`, { fromName: ORG }).catch(() => false);
   return ok;
 }
 export async function mailRep(rec: RepRecord, origin: string): Promise<boolean> {
   const text = `${rec.name} 様
 
-未来 街づくり 視察連盟です。
+未来 まちづくり 視察連盟です。
 学内代表にご応募いただき、ありがとうございます。
 
 内容を確認のうえ、運営メンバーからあらためてご連絡します。
 少しお時間をいただく場合があります。
 ${contactBlock()}
-未来 街づくり 視察連盟
+未来 まちづくり 視察連盟
 ${origin}${BASE}/
 `;
-  const ok = await sendMail(rec.email, '【未来 街づくり 視察連盟】学内代表への応募を受け付けました', text, { fromName: ORG, replyTo: VARS.CONTACT_EMAIL ?? undefined });
-  await sendMail(notifyEmail(), `【未来 街づくり 視察連盟】学内代表 応募 ${rec.no}`, `番号：${rec.no}\n応募日時：${jstStamp(rec.createdAt)}\nお名前：${rec.name}（${rec.kana}）\n大学：${rec.univ} ${rec.faculty} ${rec.grade}\nメール：${rec.email}\n所属団体：${rec.group || '—'}\nやってみたいこと：\n${rec.wish || '—'}\n\n一覧：${origin}${BASE}/admin/`, { fromName: ORG }).catch(() => false);
+  const ok = await sendMail(rec.email, '【未来 まちづくり 視察連盟】学内代表への応募を受け付けました', text, { fromName: ORG, replyTo: VARS.CONTACT_EMAIL ?? undefined });
+  await sendMail(notifyEmail(), `【未来 まちづくり 視察連盟】学内代表 応募 ${rec.no}`, `番号：${rec.no}\n応募日時：${jstStamp(rec.createdAt)}\nお名前：${rec.name}（${rec.kana}）\n大学：${rec.univ} ${rec.faculty} ${rec.grade}\nメール：${rec.email}\n所属団体：${rec.group || '—'}\nやってみたいこと：\n${rec.wish || '—'}\n\n一覧：${origin}${BASE}/admin/`, { fromName: ORG }).catch(() => false);
   return ok;
 }

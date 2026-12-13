@@ -1,5 +1,5 @@
 export const prerender = false;
-// 未来 街づくり 視察連盟「ミラノ建築短期留学ツアー」の応募受付（JSON）。画面は /milano/。
+// 未来 まちづくり 視察連盟「ミラノ建築短期留学ツアー」の応募受付（JSON）。画面は /milano/。
 // 締切後・入力不備・同じメールの2回目は保存しない。保存できたら自動返信を送り、完了ページ用のトークンを返す。
 import type { APIRoute } from 'astro';
 import { validateMilano, saveMilano, mailMilano, isClosed, tooManyRequests, MSG, NOINDEX_HEADERS } from '../../lib/site';
