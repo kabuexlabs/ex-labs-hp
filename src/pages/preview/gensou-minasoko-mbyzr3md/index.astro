@@ -85,7 +85,7 @@ const STORY = [
 let storyLine = 0;
 const storyParas = STORY.map((para) => para.map((l) => ({ l, i: storyLine++ })));
 const title = `${TITLE}｜サンシャイン水族館の夜のイマーシブ体験（関係者確認用）`;
-const description = '閉館後のサンシャイン水族館で、耳元の声に導かれて夜の水槽を巡る体験型イベント「午前零時の幻想集 第二夜『水底の夢』」。2027年2月14日〜3月19日の全10日間、各日18:50〜19:50の10分おきに集合、物語体験は約60分。参加費5,800円（税込・水族館の入館料込み）。';
+const description = '閉館後のサンシャイン水族館で、耳元の声に導かれて夜の水槽を巡る体験型イベント「午前零時の幻想集 第二夜『水底の夢』」。2027年2月14日〜3月19日の全10日間、各日18:50〜19:50の10分おきに集合、所要約70分。参加費5,800円（税込・水族館の入館料込み）。';
 
 // ---- 開催日（原稿「開催概要・日程」）。2026-11-19 ユーザーより本確定の連絡（2月：14・21・23日／3月：4・11・12・16・17・18・19日の全10日間。曜日は暦で照合済み） ----
 const months = [
@@ -103,7 +103,7 @@ const points = [
 ].map((p, i) => ({ ...p, no: String(i + 1).padStart(2, '0') }));
 
 // 体験の流れ（2026-12-13「体験の進め方」と「当日の流れ」を1本に。文は原稿のまま）。
-// 時刻は 18:50 集合の回の例（集合＋10分で出発、物語体験は約60分。2026-12-15 ユーザー指示で70分→60分）。時刻のない項目は体験中の順番
+// 時刻は 18:50 集合の回の例（集合＋10分で出発。所要時間＝集合から終了まで約70分、うち物語体験が約60分。2026-12-16 ユーザー指示）。時刻のない項目は体験中の順番
 const flow = [
   { t: '来場前', k: 'アプリの準備', s: '専用アプリを入れ、購入確認メールの事前コードで、**音声を保存**しておきます。' },
   { t: '18:50', k: '集合・受付', s: '**集合時刻に遅れると、参加できない場合があります**。' },
@@ -142,7 +142,7 @@ const notices: { t: string; rows: Row[] }[] = [
   { t: '参加条件', rows: [
     { k: '対象年齢', s: '🟥', todo: '対象年齢' },
     { k: '保護者同伴', s: '🟥' },
-    { k: '健康上の注意', s: '約60分、立ったまま歩いて参加します。体調に不安のある方はご相談ください。' },
+    { k: '健康上の注意', s: '約70分、立ったまま歩いて参加します。体調に不安のある方はご相談ください。' },
     { k: '設備', s: '🟥', todo: '館内の段差・階段・エレベーターの有無、車いすでの参加可否' },
     { k: '必要な端末', s: 'iPhone（iOS 16以降）またはAndroid（Android 10以降）のスマートフォンとイヤホンを、**お一人様1つずつ**🟥' },
     { k: '対応言語', s: '日本語のみ🟥' },
@@ -748,7 +748,7 @@ ul,ol{padding:0;list-style:none}
         {EXP.map((e, i) => <li style={`--i:${i}`}><svg class="ic" aria-hidden="true"><use href={`#${e.icon}`}/></svg><b class="ex-k">{e.k}</b><p class="ex-d"><Tx s={e.s} mark={MARK_TBD} /></p></li>)}
       </ul>
       <div class="tiles stg">
-        <div class="tile" style="--i:0"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>所要時間<br>約60分</span></div>
+        <div class="tile" style="--i:0"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>所要時間<br>約70分</span></div>
         <div class="tile" style="--i:1"><svg class="ic" aria-hidden="true"><use href="#i-solo"/></svg><span>1人でも<br>参加OK</span></div>
         <div class="tile" style="--i:2"><svg class="ic" aria-hidden="true"><use href="#i-newbie"/></svg><span>謎解き・演技の<br>経験不要</span></div>
       </div>
