@@ -303,9 +303,9 @@ ul,ol{padding:0;list-style:none}
 .ic{display:block;color:#fff;filter:var(--iglow)}
 
 /* ===== オープニング（2026-12-15 指示）：黒 → 支給のクラゲの動画がフェードイン → その上にコピー。明かりのちらつき・フラッシュは無し ===== */
-.op{display:none;position:fixed;inset:0;z-index:200;background:#000;overflow:hidden;transition:opacity 1s ease,filter 1s ease}
+.op{display:none;position:fixed;inset:0;z-index:200;background:#000;overflow:hidden;transition:opacity 2.8s ease,filter 2.8s ease}
 .op-on .op{display:block}
-.op.out{opacity:0;filter:blur(8px);pointer-events:none}
+.op.out{display:block;opacity:0;filter:blur(6px);pointer-events:none}
 .op-scene{position:absolute;inset:0;opacity:0;animation:fadeIn 2.4s ease .3s both}
 .op-v{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;background:#000 center / cover no-repeat;pointer-events:none}
 .op-v::-webkit-media-controls,.op-v::-webkit-media-controls-start-playback-button{display:none !important;-webkit-appearance:none}
@@ -364,11 +364,11 @@ ul,ol{padding:0;list-style:none}
 .js:not(.ready) .hero-in > *{opacity:0}
 /* キービジュアル（2026-12-16 支給。ロゴ・第二夜・題字・水族館のロゴ・クレジット入りの1枚絵なので、切らずに全体を見せる） */
 .hero-kv{display:block;width:100%;max-width:600px;height:auto}
-.ready .hero-kv{animation:kvIn 2s var(--ease) both}
+.ready .hero-kv{animation:kvIn 2.6s var(--ease) both}
 @keyframes kvIn{from{opacity:0;transform:scale(1.05);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
 .hero-d{margin-top:30px;font:400 clamp(19px,6.2vw,32px)/1.2 var(--min);letter-spacing:.06em;text-shadow:var(--glow-s);white-space:nowrap}
 .hero-d small{font-size:.5em;letter-spacing:.1em;margin-left:8px}
-.ready .hero-d{animation:up 1.4s var(--ease) .9s both}
+.ready .hero-d{animation:up 1.4s var(--ease) 1.6s both}
 .js:not(.ready) .hero .jelly{opacity:0 !important}
 .hero .jelly{transition:opacity 2s ease}
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -417,7 +417,7 @@ ul,ol{padding:0;list-style:none}
 .need.in .need-g .ic{animation:bob 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * .5s)}
 .need-t{padding:16px 12px 18px;background:linear-gradient(90deg,var(--pink0),var(--pink) 12%,var(--pink) 88%,var(--pink0));text-align:center;font-size:clamp(11.5px,3.4vw,13px);line-height:2.05}
 
-/* アプリの事前ダウンロードのお願い（AppNotice.astro）。二重の枠＋光るアイコン。見出しだけピンクの文字（2026-12-15 指示。帯にはしない） */
+/* アプリの事前ダウンロードのお願い（AppNotice.astro）。二重の枠＋光るアイコン。見出しだけピンクの文字（2026-12-15 指示）。読みにくかったので文字の下に白（80%）の帯を敷いた（同日の追加指示） */
 .app{position:relative;margin-top:28px;padding:30px 16px 24px;border:1px solid rgba(255,255,255,.85);background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));text-align:center;overflow:hidden;box-shadow:0 0 22px rgba(170,205,255,.35),inset 0 0 26px rgba(170,205,255,.16)}
 .app::before{content:"";position:absolute;inset:5px;border:1px solid var(--line2);pointer-events:none}
 .app::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-20deg);animation:shine 4.2s ease-in-out infinite;pointer-events:none}
@@ -430,8 +430,8 @@ ul,ol{padding:0;list-style:none}
 .app-dl svg{animation:dl 1.6s ease-in-out infinite}
 @keyframes dl{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
 .app-k{display:inline-block;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:12px;line-height:2;letter-spacing:.2em}
-.app-h{position:relative;margin-top:14px;color:var(--pink-t);font:600 clamp(18px,5.4vw,23px)/1.6 var(--min);letter-spacing:.12em;text-shadow:0 0 1px rgba(255,255,255,.55),0 0 12px rgba(255,255,255,.3)}
-.app-t{margin-top:14px;font-size:clamp(12.5px,3.6vw,14px);line-height:2}
+.app-h{position:relative;margin:18px -16px 0;padding:12px 16px;background:rgba(255,255,255,.8);color:var(--pink-t);font:600 clamp(18px,5.4vw,23px)/1.6 var(--min);letter-spacing:.12em}
+.app-t{margin-top:18px;font-size:clamp(12.5px,3.6vw,14px);line-height:2}
 .app-os{display:flex;justify-content:center;gap:8px;margin-top:14px}
 .app-os span{padding:0 14px;border:1px solid var(--line2);background:rgba(255,255,255,.06);font-size:12px;line-height:2.1;letter-spacing:.14em}
 
@@ -755,7 +755,7 @@ ul,ol{padding:0;list-style:none}
   <section class="sec story" id="story" aria-labelledby="h-story">
     <div class="wrap">
       <Head id="story" />
-      <figure class="ph fi a-b"><img src="/assets/gensou2/p-story.webp" alt="クラゲの水槽を見上げて手を伸ばす人と、となりで見上げる人" width="1200" height="1366" loading="lazy" decoding="async"></figure>
+      <figure class="ph fi a-b"><img src="/assets/gensou2/p-story.webp" alt="クラゲの水槽を見上げて手を伸ばす人と、となりで見上げる人" width="1200" height="1106" loading="lazy" decoding="async"></figure>
       <div class="glow lines st">{storyParas.map((para) => <p>{para.map((x) => <span class="ln" style={`--i:${x.i}`}>{x.l}</span>)}</p>)}</div>
     </div>
   </section>
@@ -902,7 +902,7 @@ ul,ol{padding:0;list-style:none}
   // オープニング：約7.5秒で自動的に消える。SKIP で即終了
   var op=document.getElementById('op'),done=false;
   function ready(){d.classList.add('ready')}
-  function end(){if(done)return;done=true;d.classList.remove('op-on');ready();if(op){op.classList.add('out');setTimeout(function(){op&&op.parentNode&&op.parentNode.removeChild(op)},1100)}}
+  function end(){if(done)return;done=true;d.classList.remove('op-on');ready();if(op){op.classList.add('out');setTimeout(function(){op&&op.parentNode&&op.parentNode.removeChild(op)},3000)}}
   if(d.classList.contains('op-on')){setTimeout(end,7500);var sk=document.getElementById('op-skip');sk&&sk.addEventListener('click',end)}else{ready();op&&op.parentNode&&op.parentNode.removeChild(op)}
 
   var fx=document.getElementById('fx'),hero=document.querySelector('.hero');
