@@ -76,9 +76,16 @@ const EXP = [
   { k: '歩く', icon: 'i-walk', s: '閉館後の水族館で、\n水槽を見ながら進みます。' },
   { k: '会う', icon: 'i-meet', s: '館内のスポットで、物語の登場人物があなたを待っています。' },
 ];
-const STORY = ['閉館した夜の', 'サンシャイン水族館。', '誰もいないはずの館内で、', 'イヤホンの向こうから', '「あなた」を呼ぶ声がします。'];
+const STORY = [
+  ['「──夜の水族館には、', '優しい幽霊が出るらしいよ」'],
+  ['そんな噂を聞いて、', 'あなたはサンシャイン水族館へと', '足を運んだ。'],
+  ['思い出を辿りながら', '館内を巡っていると、', '水槽を覗き込む不思議な人影に', '見覚えがあると気づく……'],
+  ['これは、', '"あなただけ"が見届ける、', '静かな物語。'],
+];
+let storyLine = 0;
+const storyParas = STORY.map((para) => para.map((l) => ({ l, i: storyLine++ })));
 const title = `${TITLE}｜サンシャイン水族館の夜のイマーシブ体験（関係者確認用）`;
-const description = '閉館後のサンシャイン水族館で、耳元の声に導かれて夜の水槽を巡る体験型イベント「午前零時の幻想集 第二夜『水底の夢』」。2027年2月14日〜3月19日の全10日間、各日18:50〜19:50の10分おきに集合、所要約70分。参加費5,800円（税込・水族館の入館料込み）。';
+const description = '閉館後のサンシャイン水族館で、耳元の声に導かれて夜の水槽を巡る体験型イベント「午前零時の幻想集 第二夜『水底の夢』」。2027年2月14日〜3月19日の全10日間、各日18:50〜19:50の10分おきに集合、物語体験は約60分。参加費5,800円（税込・水族館の入館料込み）。';
 
 // ---- 開催日（原稿「開催概要・日程」）。2026-11-19 ユーザーより本確定の連絡（2月：14・21・23日／3月：4・11・12・16・17・18・19日の全10日間。曜日は暦で照合済み） ----
 const months = [
@@ -96,7 +103,7 @@ const points = [
 ].map((p, i) => ({ ...p, no: String(i + 1).padStart(2, '0') }));
 
 // 体験の流れ（2026-12-13「体験の進め方」と「当日の流れ」を1本に。文は原稿のまま）。
-// 時刻は 18:50 集合の回の例（集合＋10分で出発、約70分で終了。原稿の数字から計算）。時刻のない項目は体験中の順番
+// 時刻は 18:50 集合の回の例（集合＋10分で出発、物語体験は約60分。2026-12-15 ユーザー指示で70分→60分）。時刻のない項目は体験中の順番
 const flow = [
   { t: '来場前', k: 'アプリの準備', s: '専用アプリを入れ、購入確認メールの事前コードで、**音声を保存**しておきます。' },
   { t: '18:50', k: '集合・受付', s: '**集合時刻に遅れると、参加できない場合があります**。' },
@@ -135,7 +142,7 @@ const notices: { t: string; rows: Row[] }[] = [
   { t: '参加条件', rows: [
     { k: '対象年齢', s: '🟥', todo: '対象年齢' },
     { k: '保護者同伴', s: '🟥' },
-    { k: '健康上の注意', s: '約70分、立ったまま歩いて参加します。体調に不安のある方はご相談ください。' },
+    { k: '健康上の注意', s: '約60分、立ったまま歩いて参加します。体調に不安のある方はご相談ください。' },
     { k: '設備', s: '🟥', todo: '館内の段差・階段・エレベーターの有無、車いすでの参加可否' },
     { k: '必要な端末', s: 'iPhone（iOS 16以降）またはAndroid（Android 10以降）のスマートフォンとイヤホンを、**お一人様1つずつ**🟥' },
     { k: '対応言語', s: '日本語のみ🟥' },
@@ -418,6 +425,7 @@ ul,ol{padding:0;list-style:none}
 
 /* 必ずお持ちください（MustBring.astro）。ピンクはここだけ */
 .need{margin:28px -24px 0}
+.times + .need{margin-top:calc(22px + 1.6 * clamp(16px,4.6vw,19px))}
 .need-h{padding:11px 24px;background:linear-gradient(90deg,var(--pink0),var(--pink) 16%,var(--pink) 84%,var(--pink0));text-align:center;font:600 clamp(16px,4.6vw,19px)/1.6 var(--min);letter-spacing:.14em;text-shadow:var(--glow-s)}
 .need-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:26px 24px 22px}
 .need-g li{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
@@ -440,8 +448,8 @@ ul,ol{padding:0;list-style:none}
 .app-dl svg{animation:dl 1.6s ease-in-out infinite}
 @keyframes dl{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
 .app-k{display:inline-block;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:12px;line-height:2;letter-spacing:.2em}
-.app-h{margin-top:10px;font:600 clamp(18px,5.4vw,23px)/1.6 var(--min);letter-spacing:.12em;text-shadow:var(--glow)}
-.app-t{margin-top:10px;font-size:clamp(12.5px,3.6vw,14px);line-height:2}
+.app-h{position:relative;margin:14px -16px 0;padding:12px 16px;background:linear-gradient(90deg,var(--pink0),var(--pink) 12%,var(--pink) 88%,var(--pink0));font:600 clamp(18px,5.4vw,23px)/1.6 var(--min);letter-spacing:.12em;text-shadow:var(--glow-s)}
+.app-t{margin-top:14px;font-size:clamp(12.5px,3.6vw,14px);line-height:2}
 .app-os{display:flex;justify-content:center;gap:8px;margin-top:14px}
 .app-os span{padding:0 14px;border:1px solid var(--line2);background:rgba(255,255,255,.06);font-size:12px;line-height:2.1;letter-spacing:.14em}
 
@@ -481,7 +489,7 @@ ul,ol{padding:0;list-style:none}
 
 /* シリーズ紹介 */
 .ser-b{font-size:15px;line-height:2.15;text-align:center}
-.ser-b .mk,.ser-n .mk{font-size:1.14em;text-shadow:var(--glow)}
+.ser-b .mk,.ser-n .mk{font-size:1.14em;text-shadow:0 0 6px rgba(255,255,255,.4),0 0 16px rgba(170,205,255,.28)}
 .ser-1{margin-top:26px;padding:18px 16px 16px;border:1px solid var(--line);text-align:center}
 .ser-k{display:inline-block;padding:0 12px;border:1px solid var(--line2);border-radius:999px;font-size:11.5px;line-height:1.9;letter-spacing:.2em}
 .ser-t{margin-top:10px;font:600 clamp(18px,5.2vw,21px)/1.6 var(--min);letter-spacing:.14em;text-shadow:var(--glow)}
@@ -514,7 +522,9 @@ ul,ol{padding:0;list-style:none}
 .ven-ph img{width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
 
 /* あらすじ */
-.story .glow{font-size:clamp(15px,4.6vw,24px);line-height:2.3}
+.story .glow{font-size:clamp(15px,4.5vw,23px);line-height:2.2}
+.st p + p{margin-top:1.5em}
+.js .st .ln{transition-delay:calc(var(--i,0) * 200ms)}
 .story{text-align:center}
 
 /* 体験のポイント */
@@ -549,11 +559,11 @@ ul,ol{padding:0;list-style:none}
 .tk-h{font:500 14px/1.6 var(--min);letter-spacing:.3em;padding-left:.3em}
 .tk-pr{display:inline-flex;align-items:baseline;gap:6px;margin-top:4px;font:400 clamp(46px,14vw,60px)/1.2 var(--min);letter-spacing:.04em;text-shadow:var(--glow)}
 .tk-pr small{font-size:14px;letter-spacing:.1em;text-shadow:var(--glow-s)}
-.tk-inc{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:9px 16px 10px 12px;background:#fff;color:var(--navy);font:600 clamp(15px,4.5vw,18px)/1.5 var(--min);letter-spacing:.1em;white-space:nowrap;overflow:hidden;animation:incGlow 2.8s ease-in-out infinite}
+.tk-inc{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:9px 16px 10px 12px;background:#fff;color:var(--navy);font:600 clamp(15px,4.5vw,18px)/1.5 var(--min);letter-spacing:.1em;white-space:nowrap;overflow:hidden;animation:incGlow 2.8s ease-in-out infinite}
 .tk-inc::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:36%;background:linear-gradient(90deg,transparent,rgba(0,87,160,.28),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
 .tk-inc svg{flex:none}
 @keyframes incGlow{0%,100%{box-shadow:0 0 12px rgba(255,255,255,.5),0 0 30px rgba(170,205,255,.35)}50%{box-shadow:0 0 24px rgba(255,255,255,.95),0 0 60px rgba(170,205,255,.7)}}
-.tk-sum{display:flex;align-items:stretch;justify-content:center;gap:8px;margin-top:16px}
+.tk-sum{display:flex;align-items:stretch;justify-content:center;gap:8px;margin-top:26px}
 .tk-sum li{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 12px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:13px;line-height:1.5;letter-spacing:.08em;white-space:nowrap}
 .tk-sum small{font-size:11px;letter-spacing:.06em}
 .tk-sum .pl{padding:0;border:0;background:none;font-size:18px;text-shadow:var(--glow-s)}
@@ -620,15 +630,16 @@ ul,ol{padding:0;list-style:none}
 .copy{margin-top:32px;font-size:12px;letter-spacing:.2em}
 
 /* 画面下いっぱいの固定ボタン（白地に紺） */
-.fxbar{position:fixed;left:0;right:0;bottom:0;z-index:50;transform:translateY(130%);transition:transform .5s var(--ease);filter:drop-shadow(0 -4px 14px rgba(170,205,255,.55))}
+.fxbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;max-width:520px;margin:0 auto;transform:translateY(200%);transition:transform .6s var(--ease)}
 .fxbar.on{transform:none}
-.fxbar::before{content:"";position:absolute;left:0;right:0;top:-9px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 10' preserveAspectRatio='none'%3E%3Cpath d='M0 6Q10 0 20 6T40 6T60 6T80 6V10H0Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 0 0/80px 10px;animation:wave 2.4s linear infinite}
-@keyframes wave{to{background-position-x:-80px}}
-.fxbar a{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 16px env(safe-area-inset-bottom);background:#fff;color:var(--navy);text-decoration:none;white-space:nowrap;font:600 16px/1 var(--min);letter-spacing:.18em;overflow:hidden}
+.fxbar::before{content:"";position:absolute;inset:0;border-radius:999px;border:2px solid rgba(255,255,255,.9);animation:fxring 2.2s ease-out infinite;pointer-events:none}
+@keyframes fxring{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.07,1.34);opacity:0}}
+.fxbar a{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;min-height:68px;padding:0 20px;border-radius:999px;background:#fff;color:var(--navy);text-decoration:none;white-space:nowrap;font:600 clamp(17px,4.8vw,19px)/1 var(--min);letter-spacing:.16em;overflow:hidden;box-shadow:0 0 0 1px rgba(3,0,76,.25),0 0 18px rgba(255,255,255,.75),0 0 44px rgba(170,205,255,.7),0 8px 22px rgba(1,0,31,.5)}
 .fxbar a > span{position:relative;z-index:1}
-.fxbar .fx-t{animation:fxt 2.8s ease-in-out infinite}
-@keyframes fxt{0%,100%{letter-spacing:.18em}50%{letter-spacing:.24em}}
-.fxbar .arw{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center}
+.fxbar .fx-t{display:inline-flex}
+.fxbar .fx-t i{display:inline-block;font-style:normal;animation:fxb 2.6s cubic-bezier(.3,.6,.4,1) infinite;animation-delay:calc(var(--i) * 70ms)}
+@keyframes fxb{0%,34%,100%{transform:none}10%{transform:translateY(-9px)}20%{transform:none}26%{transform:translateY(-3px)}}
+.fxbar .arw{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center}
 .fxbar .bb{z-index:0}
 
 @media (min-width:700px){
@@ -750,7 +761,7 @@ ul,ol{padding:0;list-style:none}
         {EXP.map((e, i) => <li style={`--i:${i}`}><svg class="ic" aria-hidden="true"><use href={`#${e.icon}`}/></svg><b class="ex-k">{e.k}</b><p class="ex-d"><Tx s={e.s} mark={MARK_TBD} /></p></li>)}
       </ul>
       <div class="tiles stg">
-        <div class="tile" style="--i:0"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>所要時間<br>約70分</span></div>
+        <div class="tile" style="--i:0"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>所要時間<br>約60分</span></div>
         <div class="tile" style="--i:1"><svg class="ic" aria-hidden="true"><use href="#i-solo"/></svg><span>1人でも<br>参加OK</span></div>
         <div class="tile" style="--i:2"><svg class="ic" aria-hidden="true"><use href="#i-newbie"/></svg><span>謎解き・演技の<br>経験不要</span></div>
       </div>
@@ -763,7 +774,7 @@ ul,ol{padding:0;list-style:none}
     <div class="wrap">
       <Head id="story" />
       <figure class="ph fi a-b"><img src="/assets/gensou2/p-story.webp" alt="クラゲの水槽を見上げて手を伸ばす人と、となりで見つめる人" width="1000" height="1250" loading="lazy" decoding="async"></figure>
-      <p class="glow lines">{STORY.map((l, i) => <span class="ln" style={`--i:${i}`}>{l}</span>)}</p>
+      <div class="glow lines st">{storyParas.map((para) => <p>{para.map((x) => <span class="ln" style={`--i:${x.i}`}>{x.l}</span>)}</p>)}</div>
     </div>
   </section>
 
@@ -798,7 +809,7 @@ ul,ol{padding:0;list-style:none}
         {/* 2026-12-13 ユーザー指示：入館料込みを金額のそばで強く見せる（白地の帯＋内訳） */}
         <p class="tk-inc"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>水族館の入館料を含みます</span></p>
         <ul class="tk-sum stg" aria-label="参加費に含まれるもの">
-          <li style="--i:1"><span>物語体験</span><small>約70分</small></li>
+          <li style="--i:1"><span>物語体験</span><small>約60分</small></li>
           <li class="pl" style="--i:2" aria-hidden="true">＋</li>
           <li style="--i:3"><span>水族館の入館料</span></li>
         </ul>
@@ -863,7 +874,7 @@ ul,ol{padding:0;list-style:none}
   <section class="sec" id="series" aria-labelledby="h-series">
     <div class="wrap">
       <Head id="series" />
-      <p class="ser-b fi"><Tx s={"『午前零時の幻想集』は、\n**閉館後の施設**を舞台に、\n物語の登場人物と出会いながら\n館内を巡る\n**体験型イベントのシリーズ**です。"} mark={MARK_TBD} /></p>
+      <p class="ser-b fi"><Tx s={"『午前零時の幻想集』は、\n**閉館後の施設など、**\n**夜の空間**を舞台に、\n物語の登場人物と出会いながら\n館内を巡る\n**体験型イベントのシリーズ**です。"} mark={MARK_TBD} /></p>
       <div class="ser-1 fi a-z">
         <p class="ser-k">これまでの開催</p>
         <p class="ser-t">第一夜「草陰の夢」</p>
@@ -901,7 +912,7 @@ ul,ol{padding:0;list-style:none}
 </main>
 
 <nav class="fxbar" id="fx" aria-label="予約">
-  <a href={reserveHref} data-place="minasoko-fixed" {...reserveAttrs}><span class="bb" aria-hidden="true">{btnBubbles.map((b) => <i style={`left:${b.x}%;width:${b.s}px;height:${b.s}px;animation-duration:${b.d}s;animation-delay:${b.dl}s`}></i>)}</span><span class="fx-t">チケットを予約する</span><span class="arw fly"><svg width="12" height="12" aria-hidden="true"><use href="#arw"/></svg></span></a>
+  <a href={reserveHref} data-place="minasoko-fixed" {...reserveAttrs}><span class="bb" aria-hidden="true">{btnBubbles.map((b) => <i style={`left:${b.x}%;width:${b.s}px;height:${b.s}px;animation-duration:${b.d}s;animation-delay:${b.dl}s`}></i>)}</span><span class="fx-t" aria-label="チケットを予約する">{[...'チケットを予約する'].map((c, i) => <i aria-hidden="true" style={`--i:${i}`}>{c}</i>)}</span><span class="arw fly"><svg width="12" height="12" aria-hidden="true"><use href="#arw"/></svg></span></a>
 </nav>
 
 <script is:inline>
