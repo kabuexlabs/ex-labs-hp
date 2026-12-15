@@ -4,9 +4,9 @@
 // 参考サイトのスマホ画面スクリーンショットの雰囲気で実装。参考サイトの画像・文言・ロゴは使っていない（装飾のクラゲ・泡・魚・水槽は自作の SVG／CSS）。
 // 同日の再構成（経緯は docs/gensou-minasoko-lp.md の変更履歴）：
 //  - 内容の重複は注意書き以外を削り、目立つ方を残す（FAQ・締めの予約欄・要点の重複行などを削除）。
-//  - オープニング：水族館の水槽の明かりが消えたあと「閉館後の水族館で／1夜きりの物語体験を」が浮かぶ（約6.5秒、SKIP あり。
-//    OS の「視差効果を減らす」設定では流さない）。アニメーションはスクロールで出る種類を増やした（上・左右・拡大・ぼかし・
-//    1行ずつ・順番に・線が引かれる・数字が増える・揺れる・光が走る・視差）。
+//  - オープニング：「閉館後の水族館で／1夜きりの物語体験を」が浮かぶ（SKIP あり。OS の「視差効果を減らす」設定では流さない）。
+//    2026-12-15 指示で、黒 → 支給のクラゲの動画（op.mp4／縦長の画面は op-m.mp4）がフェードイン → コピー、に変更（約7.5秒。明かりのちらつき・フラッシュは無し）。アニメーションはスクロールで出る種類を増やした（上・左右・拡大・ぼかし・
+//    1行ずつ・順番に・線が引かれる・揺れる・光が走る・視差）。
 // 2026-12-13 デザイン指示で全面的に作り直し：背景は #03004c〜#0057a0 の45度グラデーションの繰り返し、文字は明朝（白・字間100・線幅0.25）、
 //   見出しは支給の画像（Head.astro）、アイコンは白の光彩、ピンクは「必ずお持ちください」だけ。How to と Flow を1本に、
 //   旧 About の日時はチケット欄へ、会場と地図は集合案内へ。トップの演出は GIF が届いたら差し替える（それまで今の演出のまま）。
@@ -66,10 +66,10 @@ const reserveHref = RESERVE_URL ?? '#ticket';
 const reserveAttrs = RESERVE_URL ? { target: '_blank', rel: 'noopener', 'data-track': 'ticket', 'data-show': 'gensou-minasoko' } : {};
 
 const TITLE = '午前零時の幻想集 第二夜「水底の夢」';
-// オープニングのコピー（2026-11-15 ユーザー指定）
+// オープニングのコピー（2026-11-15 ユーザー指定。2026-12-15 の指示でも「今と同じように」）
 const OP_COPY = ['閉館後の水族館で', '1夜きりの物語体験を'];
 // キャッチ（2026-12-13 支給のモックの文言。1行ずつ浮かび上がる）
-const CATCH = ['閉館後の水族館。', '耳元で語られる言葉に導かれて、', 'あなたは物語へと入り込んでいく―'];
+const CATCH = ['閉館後のサンシャイン水族館。', '耳元で語られる言葉に導かれて、', 'あなたは物語へと入り込んでいく―'];
 // どんな体験か（2026-12-13 支給のモックの文言。「歩く」は原稿で未確定だった「夜の水槽の前を通ります」を含むため 🟥）
 const EXP = [
   { k: '聴く', icon: 'i-ear', s: 'イヤホンから流れる声が、あなたを館内へ案内します。' },
@@ -260,7 +260,6 @@ const eventLd = {
 <script type="application/ld+json" set:html={JSON.stringify(eventLd)} />
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/favicon-ex.png">
-<link rel="preload" as="image" href="/assets/gensou2/p-open.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
@@ -270,13 +269,13 @@ const eventLd = {
 (function(){var d=document.documentElement;d.classList.add('js');
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(rm){d.classList.add('ready')}else{d.classList.add('op-on')}
-setTimeout(function(){d.classList.add('ready');d.classList.remove('op-on')},9000);})();
+setTimeout(function(){d.classList.add('ready');d.classList.remove('op-on')},10500);})();
 </script>
 <style is:global>
 /* 2026-12-13 デザイン指示：背景 #03004c〜#0057a0 の45度グラデーションの繰り返し／文字は游明朝に近い明朝（白・字間100・線幅0.25）／
    見出しとアイコンは白の光彩／ピンク（#e01559 の78%）は「必ずお持ちください」だけ。ライム・黒・白いカードは使わない */
 :root{
-  --navy:#03004c; --blue:#0057a0; --pink:rgba(224,21,89,.78); --pink0:rgba(224,21,89,0);
+  --navy:#03004c; --blue:#0057a0; --pink:rgba(224,21,89,.78); --pink0:rgba(224,21,89,0); --pink-t:#e01559;
   --w:#fff; --w8:rgba(255,255,255,.9); --line:rgba(255,255,255,.5); --line2:rgba(255,255,255,.28); --tbd:#ffd54a;
   --min:"Shippori Mincho","Yu Mincho Pr6N","YuMincho","Yu Mincho","Hiragino Mincho ProN",serif;
   --glow:0 0 5px rgba(255,255,255,.9),0 0 14px rgba(255,255,255,.65),0 0 30px rgba(170,205,255,.55);
@@ -303,24 +302,19 @@ ul,ol{padding:0;list-style:none}
 .nw{white-space:nowrap}
 .ic{display:block;color:#fff;filter:var(--iglow)}
 
-/* ===== オープニング：水槽の明かりが消え、コピーが浮かぶ（トップの演出は GIF が届いたら差し替える） ===== */
-.op{display:none;position:fixed;inset:0;z-index:200;background:#01001f;overflow:hidden;transition:opacity 1s ease,filter 1s ease}
+/* ===== オープニング（2026-12-15 指示）：黒 → 支給のクラゲの動画がフェードイン → その上にコピー。明かりのちらつき・フラッシュは無し ===== */
+.op{display:none;position:fixed;inset:0;z-index:200;background:#000;overflow:hidden;transition:opacity 1s ease,filter 1s ease}
 .op-on .op{display:block}
 .op.out{opacity:0;filter:blur(8px);pointer-events:none}
-.op-scene{position:absolute;inset:0;animation:opIn .8s ease both}
-.op-ph{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;animation:off 1.1s linear 2.2s both}
-.op-scene::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 45%,transparent 40%,rgba(1,0,31,.7))}
-.op-flash{position:absolute;inset:0;background:#cfe6ff;opacity:0;animation:flash .5s ease 2.55s both;pointer-events:none}
-.op-p{position:absolute;inset:0;opacity:0;animation:fadeIn 1.6s ease 2.9s both}
-.op-p i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#bfe6ff;box-shadow:0 0 8px 2px rgba(150,210,255,.7);animation:rise linear infinite}
+.op-scene{position:absolute;inset:0;opacity:0;animation:fadeIn 2.4s ease .3s both}
+.op-v{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;background:#000 center / cover no-repeat;pointer-events:none}
+.op-v::-webkit-media-controls,.op-v::-webkit-media-controls-start-playback-button{display:none !important;-webkit-appearance:none}
+.op-scene::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 46% at 50% 50%,rgba(0,4,40,.5),rgba(0,4,40,.18) 70%,rgba(0,0,20,.45))}
 .op-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font:500 clamp(21px,6.6vw,44px)/1.8 var(--min);letter-spacing:.14em;color:#fff}
 .op-copy .l{display:block;white-space:nowrap}
-.op-copy .ch{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(10px);text-shadow:var(--glow);animation:ch 1.3s ease forwards;animation-delay:calc(3.1s + var(--i) * 75ms)}
-.op-line{position:absolute;left:50%;top:calc(50% + clamp(56px,15vw,96px));width:min(70vw,420px);height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:translateX(-50%) scaleX(0);animation:line 1.6s var(--ease) 4.4s both}
-.op-skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));padding:8px 16px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(255,255,255,.04);color:rgba(255,255,255,.85);font:400 12px/1 var(--min);letter-spacing:.24em;cursor:pointer}
-@keyframes opIn{from{opacity:0}to{opacity:1}}
-@keyframes off{0%{opacity:1}12%{opacity:.25}20%{opacity:1}34%{opacity:.1}44%{opacity:.85}60%{opacity:.05}100%{opacity:.03}}
-@keyframes flash{0%{opacity:0}30%{opacity:.18}100%{opacity:0}}
+.op-copy .ch{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(10px);text-shadow:var(--glow),0 0 22px rgba(0,10,60,.9);animation:ch 1.3s ease forwards;animation-delay:calc(2s + var(--i) * 75ms)}
+.op-line{position:absolute;left:50%;top:calc(50% + clamp(56px,15vw,96px));width:min(70vw,420px);height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:translateX(-50%) scaleX(0);animation:line 1.6s var(--ease) 3.3s both}
+.op-skip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));padding:8px 16px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(0,0,30,.3);color:rgba(255,255,255,.85);font:400 12px/1 var(--min);letter-spacing:.24em;cursor:pointer}
 @keyframes ch{to{opacity:1;filter:none;transform:none}}
 @keyframes line{to{transform:translateX(-50%) scaleX(1)}}
 @keyframes fadeIn{to{opacity:1}}
@@ -372,11 +366,9 @@ ul,ol{padding:0;list-style:none}
 .hero-kv{display:block;width:100%;max-width:600px;height:auto}
 .ready .hero-kv{animation:kvIn 2s var(--ease) both}
 @keyframes kvIn{from{opacity:0;transform:scale(1.05);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
-.hero-v{margin-top:30px;font:500 clamp(17px,5vw,22px)/1.5 var(--min);letter-spacing:.14em;padding-left:.14em;text-shadow:var(--glow-s)}
-.ready .hero-v{animation:up 1.4s var(--ease) .9s both}
-.hero-d{margin-top:16px;font:400 clamp(19px,6.2vw,32px)/1.2 var(--min);letter-spacing:.06em;text-shadow:var(--glow-s);white-space:nowrap}
+.hero-d{margin-top:30px;font:400 clamp(19px,6.2vw,32px)/1.2 var(--min);letter-spacing:.06em;text-shadow:var(--glow-s);white-space:nowrap}
 .hero-d small{font-size:.5em;letter-spacing:.1em;margin-left:8px}
-.ready .hero-d{animation:up 1.4s var(--ease) 1.2s both}
+.ready .hero-d{animation:up 1.4s var(--ease) .9s both}
 .js:not(.ready) .hero .jelly{opacity:0 !important}
 .hero .jelly{transition:opacity 2s ease}
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -425,7 +417,7 @@ ul,ol{padding:0;list-style:none}
 .need.in .need-g .ic{animation:bob 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * .5s)}
 .need-t{padding:16px 12px 18px;background:linear-gradient(90deg,var(--pink0),var(--pink) 12%,var(--pink) 88%,var(--pink0));text-align:center;font-size:clamp(11.5px,3.4vw,13px);line-height:2.05}
 
-/* アプリの事前ダウンロードのお願い（AppNotice.astro）。二重の枠＋光るアイコン。ピンクは使わない */
+/* アプリの事前ダウンロードのお願い（AppNotice.astro）。二重の枠＋光るアイコン。見出しだけピンクの文字（2026-12-15 指示。帯にはしない） */
 .app{position:relative;margin-top:28px;padding:30px 16px 24px;border:1px solid rgba(255,255,255,.85);background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));text-align:center;overflow:hidden;box-shadow:0 0 22px rgba(170,205,255,.35),inset 0 0 26px rgba(170,205,255,.16)}
 .app::before{content:"";position:absolute;inset:5px;border:1px solid var(--line2);pointer-events:none}
 .app::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-20deg);animation:shine 4.2s ease-in-out infinite;pointer-events:none}
@@ -438,7 +430,7 @@ ul,ol{padding:0;list-style:none}
 .app-dl svg{animation:dl 1.6s ease-in-out infinite}
 @keyframes dl{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
 .app-k{display:inline-block;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:12px;line-height:2;letter-spacing:.2em}
-.app-h{position:relative;margin:14px -16px 0;padding:12px 16px;background:linear-gradient(90deg,var(--pink0),var(--pink) 12%,var(--pink) 88%,var(--pink0));font:600 clamp(18px,5.4vw,23px)/1.6 var(--min);letter-spacing:.12em;text-shadow:var(--glow-s)}
+.app-h{position:relative;margin-top:14px;color:var(--pink-t);font:600 clamp(18px,5.4vw,23px)/1.6 var(--min);letter-spacing:.12em;text-shadow:0 0 1px rgba(255,255,255,.55),0 0 12px rgba(255,255,255,.3)}
 .app-t{margin-top:14px;font-size:clamp(12.5px,3.6vw,14px);line-height:2}
 .app-os{display:flex;justify-content:center;gap:8px;margin-top:14px}
 .app-os span{padding:0 14px;border:1px solid var(--line2);background:rgba(255,255,255,.06);font-size:12px;line-height:2.1;letter-spacing:.14em}
@@ -507,9 +499,9 @@ ul,ol{padding:0;list-style:none}
 
 /* 写真（端をぼかして背景になじませる）とギャラリー（横に流れる） */
 .ph{margin:0 -24px 22px}
-.ph img{width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 80%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 80%,transparent)}
-.ven-ph{margin:0 0 24px}
-.ven-ph img{width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+.ph img{width:100%;height:auto}
+/* 写真は上下が透ける加工済み（支給データ）。画面が広くて左右の端が見えるときだけ、左右もぼかす */
+@media (min-width:609px){.ph img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
 
 /* あらすじ */
 .story .glow{font-size:clamp(15px,4.5vw,23px);line-height:2.2}
@@ -640,9 +632,8 @@ ul,ol{padding:0;list-style:none}
 @media (min-width:900px){
   .hero{min-height:100svh;justify-content:center;padding:32px 24px}
   .hero-in{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:64px;width:auto}
-  .hero-kv{grid-row:1 / 3;width:auto;max-width:none;height:min(calc(100svh - 64px),900px)}
-  .hero-v{align-self:end;margin-top:0}
-  .hero-d{align-self:start}
+  .hero-kv{width:auto;max-width:none;height:min(calc(100svh - 64px),900px)}
+  .hero-d{margin-top:0}
 }
 @media (max-width:370px){
   .wrap{padding:0 18px}
@@ -714,12 +705,17 @@ ul,ol{padding:0;list-style:none}
 </svg>
 
 <div class="op" id="op">
-  <div class="op-scene" aria-hidden="true"><img class="op-ph" src="/assets/gensou2/p-open.webp" alt="" width="1080" height="1620" fetchpriority="high"></div>
-  <div class="op-flash" aria-hidden="true"></div>
-  <div class="op-p" aria-hidden="true">{bubbles.map((b) => <i style={`left:${b.x}%;animation-duration:${b.d + 6}s;animation-delay:${b.dl}s;opacity:${0.4 + (b.s % 6) / 10}`}></i>)}</div>
+  <div class="op-scene" aria-hidden="true"><video class="op-v" id="op-v" muted playsinline loop preload="auto" disablepictureinpicture disableremoteplayback tabindex="-1"></video></div>
   <p class="op-copy" aria-label={OP_COPY.join('')}>{opLines.map((line) => <span class="l" aria-hidden="true">{line.map((x) => <span class="ch" style={`--i:${x.i}`}>{x.c}</span>)}</span>)}</p>
   <div class="op-line" aria-hidden="true"></div>
   <button type="button" class="op-skip" id="op-skip">SKIP</button>
+  <script is:inline>
+  // 画面が縦長なら縦に切った動画、横長なら元の横長の動画。再生できない端末では同じ絵の静止画（poster）が出る
+  (function(){var v=document.getElementById('op-v');if(!v||!document.documentElement.classList.contains('op-on'))return;
+  var n=(window.innerWidth/Math.max(1,window.innerHeight))<0.72?'op-m':'op';
+  v.poster='/assets/gensou2/'+n+'.webp';v.style.backgroundImage='url(/assets/gensou2/'+n+'.webp)';v.muted=true;v.src='/assets/gensou2/'+n+'.mp4';
+  var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});})();
+  </script>
 </div>
 
 {MARK_TBD && <div class="preview-bar">関係者確認用の限定ページです（検索には出ません）。<b>要確認</b>・<b>未定</b>の印は原稿で未確定（🟥）の項目です。</div>}
@@ -730,7 +726,6 @@ ul,ol{padding:0;list-style:none}
     <div class="hero-in">
       <h1 class="sr">{TITLE}</h1>
       <img class="hero-kv" src="/assets/gensou2/kv.webp" alt="午前零時の幻想集 第二夜のキービジュアル。クラゲの水槽を見上げる2人の影と月、題字「水族館とさかさまの月」、サンシャイン水族館のロゴ" width="1280" height="1817" fetchpriority="high">
-      <p class="hero-v">閉館後のサンシャイン水族館</p>
       <p class="hero-d">2027.02.14 — 03.19<small>全10日間</small></p>
     </div>
   </section>
@@ -760,7 +755,7 @@ ul,ol{padding:0;list-style:none}
   <section class="sec story" id="story" aria-labelledby="h-story">
     <div class="wrap">
       <Head id="story" />
-      <figure class="ph fi a-b"><img src="/assets/gensou2/p-story.webp" alt="クラゲの水槽を見上げて手を伸ばす人と、となりで見つめる人" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+      <figure class="ph fi a-b"><img src="/assets/gensou2/p-story.webp" alt="クラゲの水槽を見上げて手を伸ばす人と、となりで見上げる人" width="1200" height="1366" loading="lazy" decoding="async"></figure>
       <div class="glow lines st">{storyParas.map((para) => <p>{para.map((x) => <span class="ln" style={`--i:${x.i}`}>{x.l}</span>)}</p>)}</div>
     </div>
   </section>
@@ -792,7 +787,7 @@ ul,ol{padding:0;list-style:none}
       <Head id="ticket" />
       <div class="tk fi a-z">
         <p class="tk-h">参加費</p>
-        <p class="tk-pr"><span class="count" data-to="5800">5,800</span><small>円（税込）／1名</small></p>
+        <p class="tk-pr">5,800<small>円（税込）／1名</small></p>
         {/* 2026-12-13 ユーザー指示：入館料込みを金額のそばで強く見せる（白地の帯＋内訳） */}
         <p class="tk-inc"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M5.5 10.4l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>水族館の入館料を含みます</span></p>
         <ul class="tk-sum stg" aria-label="参加費に含まれるもの">
@@ -829,7 +824,6 @@ ul,ol{padding:0;list-style:none}
   <section class="sec" id="access" aria-labelledby="h-access">
     <div class="wrap">
       <Head id="access" />
-      <figure class="ven-ph fi a-z"><img src="/assets/gensou2/p-access.webp" alt="サンシャイン水族館のクラゲの水槽" width="1400" height="696" loading="lazy" decoding="async"></figure>
       <p class="aq ven-aq fi a-z"><img src="/assets/gensou2/sunshine-logo-a.webp" alt="サンシャイン水族館 sunshine aquarium" width="1200" height="438" loading="lazy" decoding="async"></p>
       <p class="ven fi"><b>サンシャイン水族館</b><span>東京都豊島区東池袋3-1<br>サンシャインシティ ワールドインポートマートビル 屋上</span></p>
       <div class="fi a-z">
@@ -905,19 +899,16 @@ ul,ol{padding:0;list-style:none}
 <script is:inline>
 (function(){
   var d=document.documentElement;
-  // オープニング：約6.5秒で自動的に消える。SKIP で即終了
+  // オープニング：約7.5秒で自動的に消える。SKIP で即終了
   var op=document.getElementById('op'),done=false;
   function ready(){d.classList.add('ready')}
   function end(){if(done)return;done=true;d.classList.remove('op-on');ready();if(op){op.classList.add('out');setTimeout(function(){op&&op.parentNode&&op.parentNode.removeChild(op)},1100)}}
-  if(d.classList.contains('op-on')){setTimeout(end,6500);var sk=document.getElementById('op-skip');sk&&sk.addEventListener('click',end)}else{ready();op&&op.parentNode&&op.parentNode.removeChild(op)}
-
-  // 金額の数字が増える
-  function count(el){var to=+el.getAttribute('data-to'),t0=null;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400);p=1-Math.pow(1-p,3);el.textContent=Math.round(to*p).toLocaleString('ja-JP');if(p<1)requestAnimationFrame(f)}el.textContent='0';requestAnimationFrame(f)}
+  if(d.classList.contains('op-on')){setTimeout(end,7500);var sk=document.getElementById('op-skip');sk&&sk.addEventListener('click',end)}else{ready();op&&op.parentNode&&op.parentNode.removeChild(op)}
 
   var fx=document.getElementById('fx'),hero=document.querySelector('.hero');
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(e){fx.classList.toggle('on',!e[0].isIntersecting)}).observe(hero);
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');t.querySelectorAll('.count').forEach(count);io.unobserve(t)}})},{rootMargin:'0px 0px -12% 0px'});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t)}})},{rootMargin:'0px 0px -12% 0px'});
     document.querySelectorAll('.fi,.stg,.lines').forEach(function(el){io.observe(el)});
   }else{
     fx.classList.add('on');
