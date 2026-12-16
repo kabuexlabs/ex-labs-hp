@@ -159,8 +159,8 @@
 - ユーザー提供の完成済みLP（1ファイル完結）を `src/lp/jintori/index.html` に**そのまま**置き、index.astro は `?raw` で読んで加工せず返すだけ。**文言は変えない**（直すときは HTML ファイルを差し替え）。2026-11-08 ユーザー指示で改行を「、。」単位に（節を `.ph` で包み、入らないときだけ文節で折る。文字サイズの微調整は HTML 内の `.ph` の CSS ブロック）。
 - 環境変数 `JINTORI_PREVIEW_PASSWORD` を設定すると Basic 認証（未設定なら URL を知っていれば見られる）。
 
-## 「午前零時の幻想集 第二夜『水底の夢』× サンシャイン水族館」LP（2026-11-15 限定公開）
-- 関係者確認用の限定URL **/preview/gensou-minasoko-mbyzr3md/**（noindex＋`X-Robots-Tag`、sitemap・llms.txt・ナビ非掲載、`Cache-Control: private, no-store`）。正本メモは docs/gensou-minasoko-lp.md。本番URLは未定。
+## 「午前零時の幻想集 第二夜『水底の夢』× サンシャイン水族館」LP（2026-11-15 限定公開。2026-12-16 URL を /sunshine/ に確定）
+- URL は **/sunshine/**（2026-12-16 ユーザー指示で確定。`src/pages/sunshine/index.astro`）。旧 /preview/gensou-minasoko-mbyzr3md/ は同じ場所の index.astro が 301 で転送（vercel.json は触らない）。**URL は確定したが検索にはまだ出していない**（noindex＋`X-Robots-Tag`・`Cache-Control: private, no-store` はページ側で付ける。sitemap・llms.txt・ナビ非掲載。未確定の項目とチケット販売URLが残っているため。検索に出すのはユーザーの「公開して」の後）。正本メモは docs/gensou-minasoko-lp.md。
 - 文言はユーザーの Googleドキュメント原稿のまま。原稿の 🟥（未確定）は `MARK_TBD` が true の間「要確認」「未定」の印で表示（src/components/gensou/Tx.astro）。本公開前に false。
 - **デザインは 2026-12-13 の指示が正本**（それ以前の青×白×ライムの版には戻さない）：背景は #03004c〜#0057a0 の45度グラデーションの繰り返し、文字は明朝（Shippori Mincho）・白・字間 .1em・線幅 .25px、見出しは支給の画像（`public/assets/gensou2/h-*.webp`、Head.astro）、アイコンは白の光彩。**ピンク（#e01559 の78%）は「必ずお持ちください」の帯と「音声の事前ダウンロードのお願い」（旧「アプリの事前ダウンロードのお願い」）の見出しの文字だけ**（後者はピンクの帯ではなくピンクの文字で、読みやすいよう文字の下に白80%の帯を敷く。2026-12-15 指示。ほかの場所は指示待ち）。構成は About（どんな体験？）→ Story → Point → Flow（進め方と当日の流れを1本に）→ Ticket（料金・開催日・集合時刻）→ Access（会場・地図）→ Notice → Series → Voice（シリーズ紹介と前回の感想は下。2026-12-13 ユーザー指示）。**トップは支給のキービジュアル `public/assets/gensou2/kv.webp`（2026-12-16。題字「水族館とさかさまの月」入りの1枚絵。切らずに全体を見せ、上に文字やロゴを重ねない）**。ページの題（title・h1）は「水底の夢」のままで、変えるかはユーザーの返事待ち。写真はあらすじの1枚だけ（`p-story.webp`。上下が透ける加工済みの支給データ。集合案内のクラゲ写真・横に流れる写真の帯は削除済み、戻さない）。**サンシャイン水族館のロゴは積極的に使う**（ユーザー指示。`sunshine-logo-a/c.webp`。支給データの色・形は変えず白地の板に載せる。集合案内・会場協力。トップはキービジュアルの中に入っている）。
 - 環境変数 `GENSOU2_PREVIEW_PASSWORD` で Basic 認証。

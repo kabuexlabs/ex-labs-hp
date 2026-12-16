@@ -1,8 +1,8 @@
 # 午前零時の幻想集 第二夜「水底の夢」× サンシャイン水族館 LP（限定公開・関係者確認用）
 
-- URL（限定公開）：https://kabuexlabs.com/preview/gensou-minasoko-mbyzr3md/
+- URL：https://kabuexlabs.com/sunshine/ （2026-12-16 確定。検索にはまだ出していない＝noindex。旧 /preview/gensou-minasoko-mbyzr3md/ は 301 で転送）
 - 本番URL：未定（候補：シリーズ公式 /gensou/ の下。決まったらこのメモと CLAUDE.md に書く）
-- 実装：`src/pages/preview/gensou-minasoko-mbyzr3md/index.astro`（2026-11-15）
+- 実装：`src/pages/sunshine/index.astro`（2026-11-15 に /preview/gensou-minasoko-mbyzr3md/ で実装、2026-12-16 に移動）
   - 文言の正本：ユーザー提供の Googleドキュメント「サンシャイン水族館企画 LP原稿（仮組）」。原稿の文をそのまま使う（並びと見出しだけ LP 用に整理）。
   - デザイン：ユーザー提供の参考サイト（スマホ画面のスクリーンショット5枚）の雰囲気に合わせた。青地に白い装飾、明朝の光る見出し、白いカード（下端が波形）、英字の大見出し＋「+・」付き項目、開閉式カード、黒い予約ボタン、ライム色のクレジット欄と大きな漢字。**参考サイトの画像・文言・ロゴは使っていない**（クラゲ・泡・光の筋は自作の SVG／CSS。シリーズロゴは /assets/gensou/logo-light.webp）。
   - 原稿で 🟥 が付いた未確定の文は、`MARK_TBD = true` の間「要確認」（赤い印）、中身のないものは「未定」「未定：〜」（赤い点線）で出す。部品は `src/components/gensou/Tx.astro`。
@@ -151,3 +151,6 @@
   - 未確定：登録先（LINE の URL・メール登録のフォーム）、事前コードを使うかどうか、対応端末の条件（「iOS 16以降／Android 10以降」はストアのアプリ前提の数字で、要確認のまま残している）。
 - 2026-12-16 追加指示「またWebサイトがリリースされ次第 購入者様に告知させていただきます で」：案内の枠（2か所）と、ご参加にあたって「音声のダウンロード」に、この文を足した。こちらで補っていた「専用のアプリはウェブ上で開きます。登録の方法は…ご連絡いたします。」（要確認つき）は、この文に置き換えて削除。
 - 2026-12-16 さらに指示「ライン登録ーご依頼しております を削除してください」：案内の枠（2か所）と、ご参加にあたって「音声のダウンロード」から「LINE登録、もしくはメールアドレス登録を行っていただいた後、音声のダウンロードをご依頼しております。」を削除。残るのは「Webサイトがリリースされ次第、購入者様に告知させていただきます。」（前の文が無くなったので頭の「また、」は外した）。枠の下の札「LINE登録 または メールアドレス登録」も外し、体験の流れ「来場前」は「来場前に、音声をダウンロードしておきます。」に（登録方法に触れない形にそろえた）。
+- 2026-12-16 ユーザー指示「urlを確定させましょう /sunshineで進められますか？」：ページを `src/pages/sunshine/index.astro` に移し、URL を /sunshine/ に。旧 /preview/gensou-minasoko-mbyzr3md/ は同じ場所の index.astro が 301 で転送（vercel.json・middleware は触っていない）。
+  - 検索に出すかどうかの指示はまだないので、noindex（meta と `X-Robots-Tag`）・`Cache-Control: private, no-store`・sitemap／llms.txt 非掲載・合言葉（`GENSOU2_PREVIEW_PASSWORD`）は今までどおり。/preview/ の外に出たので vercel.json の一括 noindex は効かず、ページ側のヘッダーだけで付けている（開発サーバーで確認）。
+  - 検索に出すときにやること：noIndexHeaders と meta robots を外す、canonical・OGP を足す、sitemap・llms.txt に登録、`MARK_TBD` を false に、title の「（関係者確認用）」と上の帯を外す、/gensou/ などからリンク。
