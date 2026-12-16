@@ -105,7 +105,7 @@ const points = [
 // 体験の流れ（2026-12-13「体験の進め方」と「当日の流れ」を1本に。文は原稿のまま）。
 // 時刻は 18:50 集合の回の例（集合＋10分で出発。所要時間＝集合から終了まで約70分、うち物語体験が約60分。2026-12-16 ユーザー指示）。時刻のない項目は体験中の順番
 const flow = [
-  { t: '来場前', k: 'アプリの準備', s: '専用アプリを入れ、購入確認メールの事前コードで、**音声を保存**しておきます。' },
+  { t: '来場前', k: '音声の準備', s: 'LINE登録、もしくはメールアドレス登録のあと、**音声をダウンロード**しておきます。' },
   { t: '18:50', k: '集合・受付', s: '**集合時刻に遅れると、参加できない場合があります**。' },
   { t: '〜19:00', k: '準備・事前説明', s: '' },
   { t: '19:00', k: '出発', s: '音声の案内に従って、館内へ進みます。' },
@@ -148,7 +148,7 @@ const notices: { t: string; rows: Row[] }[] = [
     { k: '対応言語', s: '日本語のみ🟥' },
   ] },
   { t: '来場前の準備', rows: [
-    { k: '専用アプリ', s: '来場前に専用アプリを入れ、購入確認メールの事前コードを入れて、**音声を保存**してください。アプリがリリースされましたら、チケット購入者様にはご連絡いたします。' },
+    { k: '音声のダウンロード', s: 'LINE登録、もしくはメールアドレス登録を行っていただいた後、**音声のダウンロード**をご依頼しております。専用のアプリはウェブ上で開きます。登録の方法は、準備ができましたらチケット購入者様にご連絡いたします。🟥' },
     { k: '空き容量', s: 'スマートフォンの空き容量を200MBほど空けてお越しください。' },
     { k: '充電', s: 'スマートフォンは十分に充電してお越しください。' },
     { k: '着信と通知', s: '開始前に、機内モードかおやすみモードにしていただきます（Bluetoothイヤホンは機内モードでもつながります）。' },
@@ -417,7 +417,7 @@ ul,ol{padding:0;list-style:none}
 .need.in .need-g .ic{animation:bob 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * .5s)}
 .need-t{padding:16px 12px 18px;background:linear-gradient(90deg,var(--pink0),var(--pink) 12%,var(--pink) 88%,var(--pink0));text-align:center;font-size:clamp(11.5px,3.4vw,13px);line-height:2.05}
 
-/* アプリの事前ダウンロードのお願い（AppNotice.astro）。二重の枠＋光るアイコン。見出しだけピンクの文字（2026-12-15 指示）。読みにくかったので文字の下に白（80%）の帯を敷いた（同日の追加指示） */
+/* 音声の事前ダウンロードのお願い（AppNotice.astro。2026-12-16 アプリはウェブ上に変更）。二重の枠＋光るアイコン。見出しだけピンクの文字（2026-12-15 指示）。読みにくかったので文字の下に白（80%）の帯を敷いた（同日の追加指示） */
 .app{position:relative;margin-top:28px;padding:30px 16px 24px;border:1px solid rgba(255,255,255,.85);background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));text-align:center;overflow:hidden;box-shadow:0 0 22px rgba(170,205,255,.35),inset 0 0 26px rgba(170,205,255,.16)}
 .app::before{content:"";position:absolute;inset:5px;border:1px solid var(--line2);pointer-events:none}
 .app::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-20deg);animation:shine 4.2s ease-in-out infinite;pointer-events:none}
@@ -432,7 +432,8 @@ ul,ol{padding:0;list-style:none}
 .app-k{display:inline-block;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:12px;line-height:2;letter-spacing:.2em}
 .app-h{position:relative;margin:18px -16px 0;padding:12px 16px;background:rgba(255,255,255,.8);color:var(--pink-t);font:600 clamp(18px,5.4vw,23px)/1.6 var(--min);letter-spacing:.12em}
 .app-t{margin-top:18px;font-size:clamp(12.5px,3.6vw,14px);line-height:2}
-.app-os{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.app-os{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.app-os i{font-style:normal;font-size:11.5px;letter-spacing:.14em;opacity:.85}
 .app-os span{padding:0 14px;border:1px solid var(--line2);background:rgba(255,255,255,.06);font-size:12px;line-height:2.1;letter-spacing:.14em}
 
 /* ボタン（白地に紺の文字。光が走る） */
