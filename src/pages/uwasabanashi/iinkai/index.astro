@@ -5,6 +5,9 @@
 // コーポレートサイトとはデザイン系統が別物なので BaseLayout は使わず、このファイルだけで完結させている。
 import SiteGuard from '../../../components/SiteGuard.astro';
 
+// case2「言祝ぎの家」の最終開催日（2026-11-03）を過ぎたら、右下の「現在実施中のイベントへ」を出さない（2026-12-16。日本時間で判定）
+const KOTOHOGI_ENDED = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10) > '2026-11-03';
+
 // ---- 各ケースの評価（0〜10。0 は未設定扱いで「？」と斜線のゲージを出す） ----
 const cases = [
   {
@@ -208,11 +211,13 @@ const videoLd = {
     <small>© 2026 ウワサバナシ調査委員会</small>
   </footer>
 
+  {!KOTOHOGI_ENDED && (
   <a href="/uwasabanashi/kotohogi/" class="now-btn" data-track="show" data-show="kotohogi" data-place="iinkai-float" aria-label="現在実施中のイベントへ（case2『言祝ぎの家-呪われた花嫁-』）">
     <span class="now-en"><span class="now-dot"></span>NOW ON</span>
     <span class="now-ja">現在実施中の<br>イベントへ</span>
     <span class="now-arrow" aria-hidden="true">→</span>
   </a>
+  )}
 
 </div>
 

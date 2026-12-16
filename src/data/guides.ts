@@ -625,6 +625,22 @@ export const guideArticles: GuideArticle[] = [
     thumb: '/assets/guide/nazotoki-seisaku.webp',
   },
   {
+    href: '/guide/madamis-online/',
+    title: 'オンラインマダミスとは｜必要なもの・遊び方・店舗公演との違い',
+    desc: '自宅から通話で参加するマダミスの、必要なもの、当日の流れ、店舗公演との違い、初めての人の選び方、オンライン対応の作品を紹介。',
+    date: '2026-12-16',
+    category: 'murder',
+    thumb: '/assets/guide/madamis-online.webp',
+  },
+  {
+    href: '/guide/event/',
+    title: 'イベントとは？意味・種類の一覧と「行事」「催し」との違い',
+    desc: 'イベントの意味と日本語での言い方、行事・催し・フェア・キャンペーンとの違い、目的別のイベントの種類、費用と準備期間の目安を解説。',
+    date: '2026-12-16',
+    category: 'shisetsu',
+    thumb: '/assets/guide/event.webp',
+  },
+  {
     href: '/guide/madamis-shurui/',
     title: 'マダミスの種類｜遊ぶ場所・作風・人数と時間で選ぶ',
     desc: '店舗公演・オンライン・パッケージ、推理系・物語重視・人狼との融合、GMの有無、人数と時間、難しさの5つの軸で整理。初めての人の選び方も。',

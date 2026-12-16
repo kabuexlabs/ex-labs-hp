@@ -32,6 +32,8 @@ const CAST: { id: string; name: string; kana: string; photo?: string; bio: strin
 const CAST_TEXT = CAST.map((c) => c.name).join('／');
 
 const hasUrl = /^https?:\/\//.test(RESERVE_URL);
+// 最終開催日（2026-11-03）を過ぎたら、購入ボタンを「本公演は終了しました」に替える（2026-12-16。日本時間で判定）
+const ENDED = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10) > '2026-11-03';
 const ticketHref = hasUrl ? RESERVE_URL : '#tickets';
 const ticketAttrs = hasUrl ? { target: '_blank', rel: 'noopener', 'data-track': 'ticket', 'data-show': 'uwasabanashi-case2' } : {};
 const ticketArrow = hasUrl ? '→' : '↑';
@@ -68,7 +70,7 @@ const eventLd = {
     location: { '@type': 'Place', name: 'さいたま市内の一軒家（詳しい集合場所は購入者に案内）', address: { '@type': 'PostalAddress', addressLocality: 'さいたま市', addressRegion: '埼玉県', addressCountry: 'JP' } },
     organizer: { '@type': 'Organization', name: 'ウワサバナシ調査委員会（株式会社ex Labs）', url: 'https://kabuexlabs.com/' },
     performer: CAST.map((c) => ({ '@type': 'Person', name: c.name })),
-    offers: { '@type': 'Offer', price: 6500, priceCurrency: 'JPY', url: hasUrl ? RESERVE_URL : canonical },
+    offers: ENDED ? undefined : { '@type': 'Offer', price: 6500, priceCurrency: 'JPY', url: hasUrl ? RESERVE_URL : canonical },
   }))),
 };
 
@@ -263,7 +265,9 @@ const wood = 'repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1px,transparent 
           <p style="margin:0;font-family:'Bodoni Moda','Shippori Mincho','Yu Mincho',serif;font-size:17px;font-weight:700">1名6,500円</p>
         </div>
       </div>
+      {ENDED ? <p style="display:flex;justify-content:center;align-items:center;gap:14px;background:#1b1b1a;color:#f1f0ec;text-decoration:none;padding:0 20px;height:58px;font-size:15px;font-weight:700;letter-spacing:.1em;outline:1px solid #1b1b1a;outline-offset:3px;margin:0">本公演は終了しました</p> : (
       <a href={ticketHref} {...ticketAttrs} data-place="hero" style="display:flex;justify-content:center;align-items:center;gap:14px;background:#1b1b1a;color:#f1f0ec;text-decoration:none;padding:0 20px;height:58px;font-size:15px;font-weight:700;letter-spacing:.1em;outline:1px solid #1b1b1a;outline-offset:3px" class="kh1">開催日程・チケットを見る<span aria-hidden="true" style="font-weight:400">{ticketArrow}</span></a>
+      )}
     </div>
   </section>
 
@@ -485,7 +489,8 @@ const wood = 'repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1px,transparent 
       <p style="margin:6px 0 0;text-align:center;font-size:13px;line-height:1.8;color:#b3177a;font-weight:700">集合場所は駅から離れています。<br>ご購入前に<a href="#venue" style="color:#b3177a">「会場・集合案内」</a>をご確認ください。</p>
     </div>
 
-    {(hasUrl) && (<Fragment>
+    {ENDED && <p style="margin:32px 0 0;text-align:center;font-size:15px;font-weight:700;line-height:2;border:1px solid #1b1b1a;padding:16px 12px">本公演は、2026年11月3日に<br>全日程を終了しました。</p>}
+    {(hasUrl && !ENDED) && (<Fragment>
       <a href={RESERVE_URL} data-track="ticket" data-show="uwasabanashi-case2" data-place="tickets" target="_blank" rel="noopener" style="margin-top:32px;display:flex;justify-content:center;align-items:center;gap:14px;background:#1b1b1a;color:#f1f0ec;text-decoration:none;height:58px;font-size:15px;font-weight:700;letter-spacing:.1em" class="kh1">チケットを購入する<span aria-hidden="true" style="font-weight:400">→</span></a>
     </Fragment>)}
 
@@ -722,7 +727,9 @@ const wood = 'repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1px,transparent 
         <li>さいたま市内の一軒家</li>
         <li>1名6,500円</li>
       </ul>
+      {ENDED ? <p style="display:flex;justify-content:center;align-items:center;gap:14px;background:#1b1b1a;color:#fff;text-decoration:none;height:58px;width:100%;font-size:15px;font-weight:700;letter-spacing:.1em;outline:1px solid #1b1b1a;outline-offset:3px;margin:0">本公演は終了しました</p> : (
       <a href={ticketHref} {...ticketAttrs} data-place="final" style="display:flex;justify-content:center;align-items:center;gap:14px;background:#1b1b1a;color:#fff;text-decoration:none;height:58px;width:100%;font-size:15px;font-weight:700;letter-spacing:.1em;outline:1px solid #1b1b1a;outline-offset:3px" class="kh2">開催日程・チケットを見る<span aria-hidden="true" style="font-weight:400">{ticketArrow}</span></a>
+      )}
     </div>
   </section>
 
@@ -733,11 +740,13 @@ const wood = 'repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1px,transparent 
   </footer>
 </div>
 
+    {!ENDED && (
     <a href={ticketHref} {...ticketAttrs} data-place="float" aria-label="チケット購入" style="position:fixed;right:max(14px, calc(50vw - 220px + 14px));bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:88px;height:88px;border-radius:50%;background:#b3177a;color:#fff;text-decoration:none;display:grid;place-content:center;justify-items:center;gap:3px;box-shadow:0 6px 16px rgba(27,27,26,.35);outline:1px solid rgba(255,255,255,.75);outline-offset:-6px;opacity:1;pointer-events:auto;transition:opacity .25s ease,transform .2s ease" class="kh4 k-float">
       <span aria-hidden="true" style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:1px;background:#fff"></span><span style="width:4px;height:4px;transform:rotate(45deg);background:#fff"></span><span style="width:12px;height:1px;background:#fff"></span></span>
       <span style="font-family:'Bodoni Moda','Shippori Mincho','Yu Mincho',serif;font-size:15px;font-weight:800;letter-spacing:.06em;line-height:1.25;text-align:center">チケット<br>購入 →</span>
       <span aria-hidden="true" style="display:flex;align-items:center;gap:3px"><span style="width:12px;height:1px;background:#fff"></span><span style="width:4px;height:4px;transform:rotate(45deg);background:#fff"></span><span style="width:12px;height:1px;background:#fff"></span></span>
     </a>
+    )}
 </div>
 
 <style is:global>

@@ -161,11 +161,17 @@ const authorText = 'イマーシブ・マダミス（マーダーミステリー
   <div class="xe-in">
     <SecHead en="Schedule" size="m" />
     <p class="x-sh-ja is-b" style="font-size:clamp(19px,2.6vw,25px)">今週・来週の開催日</p>
+    {scheduleShows.length > 0 ? (
+    <>
     <p class="xe-lead"><Ph list={['◯の日付をタップで', '予約サイトへ']} /></p>
     <div class="x-rail is-bleed" style="--gtc:repeat(auto-fit,minmax(min(100%,420px),1fr));--gap:24px;--col:calc(100% - 40px);margin-top:40px">
       {scheduleShows.map((s) => <ScheduleCard show={s} place="events-cal" now={now} />)}
     </div>
     <p class="xe-note-c"><Ph list={['◯は開催日です。', '空席は予約サイトの表示が最新で、', '◯があっても満席の場合があります。']} /></p>
+    </>
+    ) : (
+    <p class="xe-pick"><Ph list={['現在、掲載している', '開催日はありません。', '次の公演が決まりましたら、', 'このページでお知らせします。']} /></p>
+    )}
   </div>
 </section>
 

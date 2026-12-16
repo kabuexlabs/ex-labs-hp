@@ -1,0 +1,266 @@
+---
+// イベントとは？意味・種類の一覧と「行事」「催し」との違い（2026-12-16 追加）
+// 「イベントとは」「イベント 意味」「イベント 日本語で」「イベントの種類」「行事とは」系の受け皿。
+// GSC（12/9〜12/15）でこれらの語が合計表示約300・6.7〜12.5位・クリック0（催し物・催事のページが代わりに出ていた）。前回の候補「イベントの種類」（18.6位）もここで受ける。
+// 言葉の説明は短くし、中心は「目的別のイベントの種類」と各解説記事への案内。催し物・催事の説明は /guide/moyooshimono/・/guide/saiji/ に任せ、ここでは繰り返さない。
+// 費用・準備期間・実績は、既存ページ（event-hiyou・nazotoki-company・works・media）に載せている内容だけを使う。
+export const prerender = false;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import LatestPosts from '../../components/LatestPosts.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import { jsonLd } from '../../lib/microcms';
+
+const site = Astro.site ?? new URL('https://kabuexlabs.com');
+const pageUrl = new URL('/guide/event/', site).toString();
+const TITLE = 'イベントとは？意味・種類の一覧と「行事」「催し」との違い';
+const DESC = 'イベント（event）とは、目的のために日時と場所を決め、人を集めて行う催しのこと。日本語での言い方、「行事」「催し」「フェア」「キャンペーン」との違い、目的別・形式別のイベントの種類、企画するときの費用と準備期間の目安を解説します。';
+
+const toc = [
+  { id: 'about', label: 'イベントとは' },
+  { id: 'chigai', label: '「行事」「催し」「フェア」「キャンペーン」との違い' },
+  { id: 'types', label: 'イベントの種類（目的別の一覧）' },
+  { id: 'form', label: '参加のしかた・開催の形で分ける' },
+  { id: 'choose', label: '目的から種類を選ぶ' },
+  { id: 'cost', label: '費用と準備期間の目安' },
+  { id: 'cases', label: 'イベントの例' },
+  { id: 'faq', label: 'よくある質問' },
+];
+
+// 言葉の違い：[言葉, 意味と使われ方, 例]
+const compare: [string, string, string][] = [
+  ['イベント', '目的のために企画し、日時と場所を決めて人を集める催し全般。広告や会話で広く使う', '週末のイベント／発売記念イベント'],
+  ['行事', '決まった時期に、決まった形で行うもの。学校・会社・地域で恒例になっているもの', '年中行事／学校行事'],
+  ['催し・催し物', 'イベントとほぼ同じ意味の和語。施設の案内や自治体のお知らせで使うことが多い', '今月の催し物／地域の催し'],
+  ['催事', '百貨店や商業施設の売場で、期間を決めて行う販売会・物産展・展示会', '催事場／催事に出店する'],
+  ['フェア', '見本市や展示即売会。テーマを決めた販売企画にも使う', '北海道フェア／ブックフェア'],
+  ['キャンペーン', '一定の期間、目的をもって続ける宣伝や販売促進の活動全体。その中でイベントを行うこともある', '春の入会キャンペーン'],
+];
+
+// 目的別の種類：[目的, 主な種類, 向いている場面, 解説記事 href, 解説記事の名前]
+const types: { purpose: string; kinds: string; fit: string; href: string; label: string }[] = [
+  { purpose: '施設・店舗に人を呼ぶ', kinds: '体験型イベント、季節のイベント、ポップアップ、催事', fit: '来館のきっかけをつくりたい、滞在時間を延ばしたい', href: '/guide/shogyoshisetsu-event/', label: '商業施設の集客イベントアイデア' },
+  { purpose: '商品やブランドを知ってもらう', kinds: '発表会、試食・試用の体験会、ポップアップ、展示会への出展', fit: '実際に触れてもらい、記憶に残したい', href: '/guide/taiken-marketing/', label: '体験型マーケティングとは' },
+  { purpose: '街や地域を巡ってもらう', kinds: '周遊イベント、スタンプラリー、祭り、マルシェ', fit: '普段立ち寄られにくい場所へ人を運びたい', href: '/guide/shuyu-event/', label: '周遊型イベントとは' },
+  { purpose: '社内の交流を深める', kinds: '懇親会、表彰式、全社会、研修、運動会', fit: '部署をまたいだ会話を増やしたい', href: '/guide/shanai-event/', label: '社内イベントの企画アイデア' },
+  { purpose: '学ぶ・文化にふれる', kinds: '展覧会、講演会、ワークショップ、夜間の特別公開', fit: '施設や作品の魅力を新しい来館者に伝えたい', href: '/guide/museum-event/', label: '美術館・博物館・水族館の集客イベント' },
+  { purpose: '作品そのものを楽しんでもらう', kinds: 'コンサート、演劇、イマーシブシアター、マーダーミステリー、大会', fit: 'チケットを買って参加する興行として行う', href: '/guide/immersive-theater/', label: 'イマーシブシアターとは' },
+];
+
+const faqs = [
+  {
+    q: 'イベントとは何ですか？',
+    a: 'イベント（event）とは、ある目的のために日時と場所を決め、人を集めて行う催しのことです。コンサート、展示会、祭り、発表会、社内の懇親会、体験型の企画などを広く指します。英語の event には「出来事」という意味もあり、ゲームや物語では「出来事が起きる」という意味でも使われます。',
+  },
+  {
+    q: 'イベントを日本語で言うと？',
+    a: '「催し」「催し物」「行事」が近い言葉です。施設の案内や公的な文書では「催し物」、学校や地域の恒例のものには「行事」、百貨店の売場の販売会には「催事」がよく使われます。',
+  },
+  {
+    q: 'イベントと行事の違いは？',
+    a: '行事は、入学式や年中行事のように、決まった時期に決まった形で行うものを指します。イベントは、集客や宣伝などの目的のために、その都度企画して行うものまで広く含みます。',
+  },
+  {
+    q: 'イベントにはどんな種類がありますか？',
+    a: '目的で分けると、施設や店舗に人を呼ぶ集客イベント、商品やブランドを知ってもらう販促・PRイベント、街や地域を巡ってもらう周遊イベント、社内イベント、展覧会や講演会などの文化・学びのイベント、コンサートや演劇などの興行があります。参加のしかたで分けると、見る・買う・参加する・巡るの4つに整理できます。',
+  },
+  {
+    q: 'イベントとキャンペーンの違いは？',
+    a: 'キャンペーンは、一定の期間、目的をもって続ける宣伝や販売促進の活動全体を指します。イベントは、日時と場所を決めて人を集める催しです。キャンペーンの期間中に、その一部としてイベントを行うこともあります。',
+  },
+  {
+    q: 'イベントを企画するとき、最初に決めることは？',
+    a: '目的、来てほしい人、成果を測る数字の3つです。たとえば「平日の来館者を増やす」「20〜30代に来てもらう」「参加者数と館内での買い物の件数を見る」のように決めると、合う種類と規模が選びやすくなります。',
+  },
+];
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const termLd = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTerm',
+  name: 'イベント',
+  alternateName: ['event', '催し', '催し物', '行事'],
+  description: 'イベント（event）とは、ある目的のために日時と場所を決め、人を集めて行う催しのこと。コンサート、展示会、祭り、発表会、社内の懇親会、体験型の企画などを広く指す。',
+  url: pageUrl,
+};
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: TITLE,
+  description: DESC,
+  about: 'イベントの意味と種類',
+  inLanguage: 'ja',
+  image: [new URL('/assets/guide/event.webp', site).toString()],
+  author: { '@type': 'Organization', '@id': new URL('/#organization', site).toString(), name: '株式会社ex Labs', url: site.toString() },
+  publisher: { '@type': 'Organization', '@id': new URL('/#organization', site).toString(), name: '株式会社ex Labs', url: site.toString(), logo: { '@type': 'ImageObject', url: new URL('/assets/logo.png', site).toString() } },
+  datePublished: '2026-12-16',
+  dateModified: '2026-12-16',
+  mainEntityOfPage: pageUrl,
+};
+---
+<BaseLayout
+  title="イベントとは？意味・種類の一覧と「行事」「催し」との違い - 株式会社ex Labs"
+  description="イベント（event）とは、目的のために日時と場所を決め、人を集めて行う催しのこと。日本語での言い方、「行事」「催し」「フェア」「キャンペーン」との違い、目的別・形式別のイベントの種類、企画するときの費用と準備期間の目安を解説します。"
+  ogImage="/assets/guide/event.webp"
+>
+<script type="application/ld+json" set:html={jsonLd(faqLd)} />
+<script type="application/ld+json" set:html={jsonLd(termLd)} />
+<script type="application/ld+json" set:html={jsonLd(articleLd)} />
+<Breadcrumb items={[
+  { name: 'ホーム', href: '/' },
+  { name: '解説記事', href: '/guide/' },
+  { name: 'イベントとは' },
+]} />
+
+<section class="section" style="padding-top:40px"><div class="wrap">
+<p class="eyebrow">EVENT</p>
+<h1 class="h2 serif"><span class="nobr">イベントとは？</span><br><span class="nobr">意味・種類の一覧と</span><span class="nobr">「行事」「催し」との違い</span></h1>
+<div class="def-box">
+<p class="def-word"><span class="serif">イベント</span><span class="def-en">event｜催し・行事</span></p>
+<p class="def-body">イベントとは、<strong>ある目的のために日時と場所を決め、人を集めて行う催し</strong>のことです。コンサート、展示会、祭り、発表会、社内の懇親会、体験型の企画などを広く指します。日本語では「<strong>催し</strong>」「<strong>催し物</strong>」「<strong>行事</strong>」が近い言葉です。</p>
+</div>
+<p class="lede">この記事では、イベントの意味と日本語での言い方、似た言葉との違い、イベントの種類を整理します。後半では、施設や企業のイベントを企画・制作している株式会社ex Labsの立場から、目的に合う種類の選び方と、費用・準備期間の目安を紹介します。</p>
+<p class="pub-date">公開日：2026年12月16日</p>
+<div class="key-points"><p class="key-points-h">この記事の要点</p><ul><li>イベントとは、目的のために日時と場所を決め、人を集めて行う催しのことです。日本語では「催し」「催し物」「行事」と言います。</li><li>種類は目的で分けると分かりやすく、集客、販促・PR、地域の周遊、社内、文化・学び、興行の6つに整理できます。</li><li>参加のしかたでは「見る」「買う」「参加する」「巡る」の4つに分かれます。滞在時間を延ばしたいときは、参加する・巡るイベントが向いています。</li></ul></div>
+<nav class="toc" aria-label="目次">
+<p class="toc-h">目次</p>
+<ol>
+{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+</ol>
+</nav>
+</div></section>
+
+<section class="section tinted" id="about"><div class="wrap narrow">
+<p class="eyebrow">ABOUT</p><h2 class="h2 serif">イベントとは</h2>
+<p class="lede">イベントは、英語の <strong>event</strong> から来た外来語です。event には「出来事」「行事・催し」「競技の種目」という意味があり、日本語の「イベント」は、主に<strong>人を集めて行う催し</strong>の意味で使われます。</p>
+<ul class="bullets">
+<li><strong>日本語で言うと</strong>：催し、催し物、行事。あらたまった文章では「催し物」、恒例のものには「行事」を使います。</li>
+<li><strong>言い換え</strong>：催し、催事、行事、式典、祭典、フェア、フェスティバル、興行。</li>
+<li><strong>「出来事」の意味</strong>：ゲームや物語では、「イベントが発生する」のように、話が進むきっかけになる出来事を指します。</li>
+<li><strong>「イベント事（ごと）」</strong>：誕生日や季節の行事、記念日の集まりなどをまとめて指す、話し言葉です。</li>
+</ul>
+<p class="lede">共通しているのは、<strong>日常とは違う、特別な時間</strong>を指していることです。企画する側から見ると、イベントは「いつ・どこで・誰に・何をしてもらうか」を決めてつくる場と言えます。</p>
+</div></section>
+
+<section class="section" id="chigai"><div class="wrap narrow">
+<p class="eyebrow">DIFFERENCE</p><h2 class="h2 serif">「行事」「催し」「フェア」「キャンペーン」との違い</h2>
+<p class="lede">似た言葉は、指すものが大きく重なります。違いは、どんな場面で使われやすいかにあります。</p>
+<div class="cmp-wrap"><table class="cmp-table cmp-stack"><thead><tr><th>言葉</th><th>意味と使われ方</th><th>例</th></tr></thead><tbody>
+{compare.map(([w, m, e]) => <tr><th scope="row">{w}</th><td data-label="意味と使われ方">{m}</td><td data-label="例">{e}</td></tr>)}
+</tbody></table></div>
+<p class="vc-line"><a href="/guide/moyooshimono/" style="color:var(--accent)">催し物とは（意味・読み方・「催し物名」の書き方）→</a>／<a href="/guide/saiji/" style="color:var(--accent)">催事とは（催事場・催事販売の意味）→</a></p>
+</div></section>
+
+<section class="section tinted" id="types"><div class="wrap narrow">
+<p class="eyebrow">TYPES</p><h2 class="h2 serif">イベントの種類（目的別の一覧）</h2>
+<p class="lede">イベントの種類は、<strong>何のために行うか</strong>で分けると整理しやすくなります。同じ形式でも、目的が変わると内容と成果の測り方が変わるためです。</p>
+<div class="cmp-wrap"><table class="cmp-table cmp-stack"><thead><tr><th>目的</th><th>主な種類</th><th>向いている場面</th><th>くわしい解説</th></tr></thead><tbody>
+{types.map((t) => (
+  <tr>
+    <th scope="row">{t.purpose}</th>
+    <td data-label="主な種類">{t.kinds}</td>
+    <td data-label="向いている場面">{t.fit}</td>
+    <td data-label="解説"><a href={t.href} style="color:var(--accent)">{t.label}</a></td>
+  </tr>
+))}
+</tbody></table></div>
+<p class="lede">1つのイベントが複数の目的を兼ねることもあります。たとえば、商業施設の館内を巡る物語の体験は、集客と周遊の両方を目的にできます。</p>
+</div></section>
+
+<section class="section" id="form"><div class="wrap narrow">
+<p class="eyebrow">FORMAT</p><h2 class="h2 serif">参加のしかた・開催の形で分ける</h2>
+<p class="lede">来た人が何をするかで分けると、次の4つになります。</p>
+<ul class="bullets">
+<li><strong>見る</strong>：展示、ステージ、上映、パレード。多くの人に一度に届けられます。</li>
+<li><strong>買う</strong>：物産展、フェア、ポップアップストア、マルシェ。売上を直接つくれます。（<a href="/guide/popup-event/" style="color:var(--accent)">ポップアップイベントとは</a>）</li>
+<li><strong>参加する</strong>：ワークショップ、謎解き、マーダーミステリー、物語に入り込むイマーシブ体験。自分で動くため、記憶に残りやすくなります。（<a href="/guide/taikengata-event/" style="color:var(--accent)">体験型イベントとは</a>／<a href="/guide/sankagata-event/" style="color:var(--accent)">参加型イベントとは</a>）</li>
+<li><strong>巡る</strong>：スタンプラリー、館内や街を歩いて物語を進める周遊イベント。会場の広い範囲に人が動きます。（<a href="/guide/kaiyu/" style="color:var(--accent)">回遊とは</a>）</li>
+</ul>
+<p class="lede">開催の形では、会場に集まる<strong>リアル開催</strong>、配信や通話で行う<strong>オンライン開催</strong>、両方を組み合わせる<strong>ハイブリッド開催</strong>に分かれます。</p>
+</div></section>
+
+<section class="section tinted" id="choose"><div class="wrap narrow">
+<p class="eyebrow">HOW TO CHOOSE</p><h2 class="h2 serif">目的から種類を選ぶ</h2>
+<p class="lede">種類を先に決めると、「何のためのイベントか」があいまいになりがちです。次の3つを先に決めると、合う種類が絞れます。</p>
+<ul class="bullets">
+<li><strong>目的</strong>：来館者を増やす、滞在時間を延ばす、商品を知ってもらう、社員の交流を深める、など。</li>
+<li><strong>来てほしい人</strong>：年代、誰と来るか、初めての人か常連か。</li>
+<li><strong>成果を測る数字</strong>：参加者数、滞在時間、館内での買い物、SNSでの投稿、アンケートの満足度。</li>
+</ul>
+<p class="lede">たとえば、平日の夜に人を呼びたい施設なら、営業時間のあとの空間を使う体験型のイベントが候補になります。館内の奥まで歩いてほしいなら、巡るイベントが向いています。</p>
+<p class="vc-line"><a href="/guide/event-kpi/" style="color:var(--accent)">体験型イベントの効果測定・KPI →</a>／<a href="/guide/event-kikakusho/" style="color:var(--accent)">体験型イベントの企画書の作り方 →</a>／<a href="/guide/taikengata-idea/" style="color:var(--accent)">体験型イベントの企画アイデア →</a></p>
+</div></section>
+
+<section class="section" id="cost"><div class="wrap narrow">
+<p class="eyebrow">COST &amp; SCHEDULE</p><h2 class="h2 serif">費用と準備期間の目安</h2>
+<p class="lede">費用と期間は、種類と規模で大きく変わります。ここでは、株式会社ex Labsが制作している<strong>体験型イベント</strong>の目安を紹介します。</p>
+<div class="cmp-wrap"><table class="cmp-table cmp-stack"><thead><tr><th>規模</th><th>費用の目安</th><th>準備期間の目安</th></tr></thead><tbody>
+<tr><th scope="row">小規模（既存の作品・1つの空間）</th><td data-label="費用">数十万円台〜</td><td data-label="準備期間">2〜4週間</td></tr>
+<tr><th scope="row">中規模（オリジナルの作品）</th><td data-label="費用">100万円前後〜</td><td data-label="準備期間">最短1ヶ月、標準で1〜3ヶ月</td></tr>
+<tr><th scope="row">大規模（施設全体・街全体）</th><td data-label="費用">数百万円規模</td><td data-label="準備期間">施設との調整を含めて2〜4ヶ月程度</td></tr>
+</tbody></table></div>
+<p class="lede">費用の内訳は、企画・シナリオ、制作物・美術、キャスト・運営スタッフ、告知・集客、会場費です。有料チケット型のイベントでは、初期費用0円のレベニューシェア型（成果報酬型）も選べます。</p>
+<p class="vc-line"><a href="/guide/event-hiyou/" style="color:var(--accent)">体験型イベントの費用相場（内訳と抑え方）→</a>／<a href="/guide/event-revenue-share/" style="color:var(--accent)">施設イベントのレベニューシェアとは →</a></p>
+</div></section>
+
+<section class="section tinted" id="cases"><div class="wrap narrow">
+<p class="eyebrow">CASES</p><h2 class="h2 serif">イベントの例</h2>
+<p class="lede">株式会社ex Labsが企画・制作したイベントから、種類の違う3つを紹介します。累計のコンテンツ体験者数は15,000人を超えています。</p>
+<ul class="bullets">
+<li><strong>巡るイベント（集客・周遊）</strong>：渋谷サクラステージの全体を歩いて巡る「ウワサバナシ調査委員会」。日本経済新聞に掲載されました。（<a href="/guide/case-uwasabanashi/" style="color:var(--accent)">事例の解説</a>）</li>
+<li><strong>参加するイベント（施設の夜間活用）</strong>：閉館後の夢の島熱帯植物館で行った物語体験「午前零時の幻想集」（2026年11月）。日本経済新聞に掲載されました。</li>
+<li><strong>大会（興行）</strong>：都内4会場・全10公演の「東京都頭脳王決定戦 2026」。全公演のチケットが完売しました。</li>
+</ul>
+<p class="vc-line"><a href="/works/" style="color:var(--accent)">制作実績を見る →</a>／<a href="/media/" style="color:var(--accent)">メディア掲載を見る →</a></p>
+</div></section>
+
+<section class="section" id="faq"><div class="wrap">
+<p class="eyebrow">FAQ</p><h2 class="h2 serif">よくある質問</h2>
+<div class="faq-list tag-shisetsu">
+{faqs.map((f) => (
+  <div class="faq-item">
+    <p class="faq-q">{f.q}</p>
+    <p class="faq-a">{f.a}</p>
+  </div>
+))}
+</div>
+</div></section>
+
+<section class="section tinted"><div class="wrap">
+<div class="cta-mini">
+<p class="cta-mini-title serif">目的に合うイベントを、企画から相談する</p>
+<a class="btn" href="/#contact">相談・見積もり（無料）</a>
+<p class="svc-cta-sub">施設を使ったイベントの制作は<a href="/services/shisetsu-event/" style="color:var(--accent)">施設活用イベントの制作サービス</a>へ。</p>
+</div>
+<p class="vc-line" style="margin-top:48px">関連ページ：<a href="/guide/taikengata-event/" style="color:var(--accent)">体験型イベントとは</a>／<a href="/guide/moyooshimono/" style="color:var(--accent)">催し物とは</a>／<a href="/guide/saiji/" style="color:var(--accent)">催事とは</a>／<a href="/guide/shuyu-event/" style="color:var(--accent)">周遊型イベントとは</a>／<a href="/guide/shanai-event/" style="color:var(--accent)">社内イベントの企画アイデア</a>／<a href="/guide/kisetsu-event/" style="color:var(--accent)">商業施設の季節イベント企画</a>／<a href="/guide/yougo/" style="color:var(--accent)">体験型イベント用語集</a></p>
+</div></section>
+
+<AuthorBox />
+
+<LatestPosts category="shisetsu" />
+
+</BaseLayout>
+
+<style>
+.wrap.narrow{max-width:820px}
+.pub-date{margin:18px auto 0;max-width:680px;font-size:12.5px;color:rgba(51,48,43,.55)}
+.wrap.narrow .lede{text-align:left}
+.wrap.narrow .cmp-wrap{margin-top:22px;margin-bottom:22px}
+.wrap.narrow .bullets{margin-top:18px;margin-bottom:22px}
+.def-box{max-width:680px;margin:40px auto 26px;background:#fff;border:1px solid rgba(51,48,43,.1);border-left:5px solid var(--accent);border-radius:14px;padding:26px 30px;text-align:left;box-shadow:0 6px 22px rgba(51,48,43,.06)}
+.def-word{margin:0 0 12px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;font-size:22px;font-weight:800;color:var(--ink)}
+.def-en{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.06em}
+.def-body{margin:0;font-size:14.5px;line-height:2;color:rgba(51,48,43,.82)}
+@media(max-width:640px){.def-box{padding:20px 20px}.def-word{font-size:19px;gap:10px}}
+.toc{max-width:520px;margin:28px auto 0;background:#fff;border:1px solid rgba(51,48,43,.08);border-radius:18px;padding:26px 30px;box-shadow:0 6px 22px rgba(51,48,43,.06)}
+.toc-h{margin:0 0 14px;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.toc ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px}
+.toc a{font-size:14.5px;font-weight:700;color:rgba(51,48,43,.8);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.toc a:hover{color:var(--accent);border-color:var(--accent)}
+#about,#chigai,#types,#form,#choose,#cost,#cases,#faq{scroll-margin-top:88px}
+@media(max-width:640px){.toc{padding:22px 22px}}
+</style>

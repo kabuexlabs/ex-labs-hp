@@ -38,6 +38,8 @@ const ogImage = 'https://kabuexlabs.com/assets/uwasabanashi/og.png';
 const lastDate = eventsData.occurrences.filter((o) => o.workId === 'uwasabanashi' && o.published && o.eventStatus !== 'cancelled').map((o) => o.date).sort().pop() ?? '2026-10-04';
 // 開発時のみ ?asof=YYYY-MM-DD で終了表示を確認できる（本番では無視）
 const todayJst = (import.meta.env.DEV && Astro.url.searchParams.get('asof')) || jstDateString(new Date());
+// case2「言祝ぎの家」の最終開催日（2026-11-03）を過ぎたら、案内を過去形にする（2026-12-16）
+const case2Ended = todayJst > '2026-11-03';
 const ended = todayJst > lastDate;
 const description =
   'イマーシブ公演「ウワサバナシ調査委員会」公式サイト。2026年9月19日・20日・26日・27日・10月3日・4日、渋谷サクラステージにて開催。ねぇ、知ってる？現実を変えることができるノートがあるって。';
@@ -249,8 +251,17 @@ const faqs = [
 {ended ? (
   <>
   <p class="pricenote" style="font-size:15px;color:#fff">本公演は全日程を終了しました。ご来場ありがとうございました。</p>
+  {case2Ended ? (
+  <>
+  <p class="pricenote" style="font-size:15px;color:#fff">シリーズの case2「言祝ぎの家」は、2026年10月23日〜11月3日に、さいたま市内の一軒家で開催しました。</p>
+  <a class="buy" href="/uwasabanashi/kotohogi/" data-track="show" data-show="uwasabanashi-case2" data-place="case1-ticket">case2「言祝ぎの家」を見る</a>
+  </>
+  ) : (
+  <>
   <p class="pricenote" style="font-size:15px;color:#fff">シリーズ新作 case2「言祝ぎの家」を、2026年10月23日〜11月3日の指定日にさいたま市内の一軒家で開催します。</p>
   <a class="buy" href="/uwasabanashi/kotohogi/" data-track="show" data-show="uwasabanashi-case2" data-place="case1-ticket">新作 case2「言祝ぎの家」の詳細・チケット</a>
+  </>
+  )}
   <p class="pricenote"><a href="https://kabuexlabs.com/guide/immersive-tokyo/" style="color:var(--accent)">東京のほかのイマーシブ公演を見る →</a></p>
   </>
 ) : (
