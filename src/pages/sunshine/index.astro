@@ -54,8 +54,8 @@ for (const [k, v] of Object.entries(noIndexHeaders)) Astro.response.headers.set(
 // ---- 確定したら埋める項目 ----
 // 原稿の 🟥（未確定）に「要確認」の印を付けるか。本公開の前に false にし、未定の項目が残っていないか確認する
 const MARK_TBD = true;
-// チケット販売ページの URL。null の間、予約ボタンはページ内のチケット欄（#ticket）へ移動するだけ
-const RESERVE_URL: string | null = null;
+// チケット販売ページの URL（2026-12-17 ユーザーが確定：ESCAPE.ID）。null にすると、予約ボタンはページ内のチケット欄（#ticket）へ移動するだけになる
+const RESERVE_URL: string | null = 'https://escape.id/gensou-org/e-sunshine/';
 const X_URL = 'https://x.com/Gennsousyuu';
 const X_ID = '@Gennsousyuu';
 const SERIES_URL = '/gensou/';
@@ -234,6 +234,8 @@ const venueLd = {
   address: { '@type': 'PostalAddress', streetAddress: '東池袋3-1 サンシャインシティ ワールドインポートマートビル 屋上', addressLocality: '豊島区', addressRegion: '東京都', addressCountry: 'JP' },
 };
 const eventDates = months.flatMap((mo) => mo.days.map((d) => `2027-${mo.m}-${String(d.d).padStart(2, '0')}`));
+// 最終開催日を過ぎたら、予約ボタンを「本公演は終了しました」に替え、画面下の予約ボタンと構造化データの offers を外す（日本時間で判定。手で書き換えない）
+const ENDED = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10) > eventDates[eventDates.length - 1];
 const eventLd = {
   '@context': 'https://schema.org',
   '@type': 'EventSeries',
@@ -245,6 +247,7 @@ const eventLd = {
   eventStatus: 'https://schema.org/EventScheduled',
   location: venueLd,
   organizer: { '@type': 'Organization', name: '株式会社ex Labs', url: 'https://kabuexlabs.com/' },
+  offers: RESERVE_URL && !ENDED ? { '@type': 'Offer', price: 5800, priceCurrency: 'JPY', url: RESERVE_URL } : undefined,
   subEvent: eventDates.map((d) => ({
     '@type': 'Event', name: TITLE, startDate: `${d}T18:50:00+09:00`, endDate: `${d}T21:00:00+09:00`,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: venueLd,
@@ -463,6 +466,7 @@ ul,ol{padding:0;list-style:none}
 .btn .arw{position:absolute;z-index:1;right:14px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center}
 @keyframes nudge{0%,70%,100%{transform:none}80%{transform:translate(3px,-3px)}}
 .btn-note{margin-top:14px;text-align:center}
+.btn-end{margin-top:36px;padding:20px 12px;border:1px solid var(--line);text-align:center;font:600 16px/1.6 var(--min);letter-spacing:.16em}
 .btn-o{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border:1px solid var(--line);border-top:0;text-decoration:none;font-size:13px;letter-spacing:.12em;transition:background .2s}
 .btn-o:hover{background:rgba(255,255,255,.08)}
 
@@ -827,8 +831,8 @@ ul,ol{padding:0;list-style:none}
 
       <MustBring />
       <AppNotice />
-      <div class="cta fi a-z"><a href={reserveHref} class="btn" data-place="minasoko-ticket" {...reserveAttrs}><span class="bb" aria-hidden="true">{btnBubbles.map((b) => <i style={`left:${b.x}%;width:${b.s}px;height:${b.s}px;animation-duration:${b.d}s;animation-delay:${b.dl}s`}></i>)}</span><span class="btn-t">日時を選んで予約する</span><span class="arw fly"><svg width="13" height="13" aria-hidden="true"><use href="#arw"/></svg></span></a></div>
-      {!RESERVE_URL && MARK_TBD && <p class="btn-note"><span class="tbd-empty">未定：チケット販売ページのURL</span></p>}
+      {ENDED ? <p class="btn-end fi">本公演は終了しました</p> : <div class="cta fi a-z"><a href={reserveHref} class="btn" data-place="minasoko-ticket" {...reserveAttrs}><span class="bb" aria-hidden="true">{btnBubbles.map((b) => <i style={`left:${b.x}%;width:${b.s}px;height:${b.s}px;animation-duration:${b.d}s;animation-delay:${b.dl}s`}></i>)}</span><span class="btn-t">日時を選んで予約する</span><span class="arw fly"><svg width="13" height="13" aria-hidden="true"><use href="#arw"/></svg></span></a></div>}
+      {!RESERVE_URL && !ENDED && MARK_TBD && <p class="btn-note"><span class="tbd-empty">未定：チケット販売ページのURL</span></p>}
       <ul class="rows tk-rows fi">
         {ticketRows.map((r) => <li><span class="rk">{r.k}</span><p class="rv">{r.todo && MARK_TBD && <><span class="tbd-empty">未定：{r.todo}</span><br></>}<Tx s={r.s} mark={MARK_TBD} /></p></li>)}
       </ul>
@@ -906,9 +910,9 @@ ul,ol{padding:0;list-style:none}
   </footer>
 </main>
 
-<nav class="fxbar" id="fx" aria-label="予約">
+{!ENDED && <nav class="fxbar" id="fx" aria-label="予約">
   <a href={reserveHref} data-place="minasoko-fixed" {...reserveAttrs}><span class="bb" aria-hidden="true">{btnBubbles.map((b) => <i style={`left:${b.x}%;width:${b.s}px;height:${b.s}px;animation-duration:${b.d}s;animation-delay:${b.dl}s`}></i>)}</span><span class="fx-t" aria-label="チケットを予約する">{[...'チケットを予約する'].map((c, i) => <i aria-hidden="true" style={`--i:${i}`}>{c}</i>)}</span><span class="arw fly"><svg width="12" height="12" aria-hidden="true"><use href="#arw"/></svg></span></a>
-</nav>
+</nav>}
 
 <script is:inline>
 (function(){
@@ -921,11 +925,11 @@ ul,ol{padding:0;list-style:none}
 
   var fx=document.getElementById('fx'),hero=document.querySelector('.hero');
   if('IntersectionObserver' in window){
-    new IntersectionObserver(function(e){fx.classList.toggle('on',!e[0].isIntersecting)}).observe(hero);
+    fx&&new IntersectionObserver(function(e){fx.classList.toggle('on',!e[0].isIntersecting)}).observe(hero);
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t)}})},{rootMargin:'0px 0px -12% 0px'});
     document.querySelectorAll('.fi,.stg,.lines').forEach(function(el){io.observe(el)});
   }else{
-    fx.classList.add('on');
+    fx&&fx.classList.add('on');
     document.querySelectorAll('.fi,.stg,.lines').forEach(function(el){el.classList.add('in')});
   }
 
