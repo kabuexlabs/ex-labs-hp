@@ -154,3 +154,6 @@
 - 2026-12-16 ユーザー指示「urlを確定させましょう /sunshineで進められますか？」：ページを `src/pages/sunshine/index.astro` に移し、URL を /sunshine/ に。旧 /preview/gensou-minasoko-mbyzr3md/ は同じ場所の index.astro が 301 で転送（vercel.json・middleware は触っていない）。
   - 検索に出すかどうかの指示はまだないので、noindex（meta と `X-Robots-Tag`）・`Cache-Control: private, no-store`・sitemap／llms.txt 非掲載・合言葉（`GENSOU2_PREVIEW_PASSWORD`）は今までどおり。/preview/ の外に出たので vercel.json の一括 noindex は効かず、ページ側のヘッダーだけで付けている（開発サーバーで確認）。
   - 検索に出すときにやること：noIndexHeaders と meta robots を外す、canonical・OGP を足す、sitemap・llms.txt に登録、`MARK_TBD` を false に、title の「（関係者確認用）」と上の帯を外す、/gensou/ などからリンク。
+- 2026-12-17 ユーザー指示「6名ずつのグループで巡る、全6パターンの物語 … を体験の強みとして混ぜ込みたい」：体験のポイント04（それまで「少人数のグループで巡る／グループに分かれ、若干異なる順路で巡ります。」）を支給の見出しと文に差し替え、白の薄い板と 1〜6 の丸（6 PATTERNS）で目立たせた（ピンクは使っていない）。
+  - 支給の文の「(最大36名)」は載せていない：チケット欄の定員は「各回34名様まで（1日最大238名）」（2026-12-13 確定）で、同じページに 34 と 36 が並ぶため。36 が正しければ定員と1日の最大（36×7＝252名）もそろえて直す。ユーザーに確認中。
+  - 2026-12-13 の「グループの人数（6名）は書かない」は、この指示で解除。

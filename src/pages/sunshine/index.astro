@@ -101,7 +101,9 @@ const points = [
   { t: '音声に導かれて、\n夜の水族館を巡る', s: 'スマートフォンとイヤホンで、音声を聞きながら進みます。' },
   { t: '館内のスポットで、\n物語の登場人物と出会う', s: '水槽の前やエリアの先で、演者が待っています。' },
   { t: '日によって、\n出演者と声が変わる', s: '別の日に参加すると、**違う出演者**に出会えます。' },
-  { t: '少人数のグループで巡る', s: 'グループに分かれ、若干異なる順路で巡ります。' },
+  // 04：2026-12-17 ユーザー支給の文（体験の強みとして載せる。それまでの「グループの人数は書かない」はこの指示で解除）。
+  // 支給の文にあった「(最大36名)」は、チケット欄の定員「各回34名様まで」（2026-12-13 確定）と数字が合わないので、どちらが正しいか返事をもらうまで載せていない。
+  { t: '6名ずつのグループで巡る、\n全6パターンの物語', s: '各回の参加者様を**6名ずつのグループ**に分け、グループごとに違う音声と順路で館内を巡ります。\nどこで立ち止まり、そこからどの登場人物を見るかがグループごとに異なるため、物語は**全6パターン**あります。', six: true },
 ].map((p, i) => ({ ...p, no: String(i + 1).padStart(2, '0') }));
 
 // 体験の流れ（2026-12-13「体験の進め方」と「当日の流れ」を1本に。文は原稿のまま）。
@@ -518,6 +520,14 @@ ul,ol{padding:0;list-style:none}
 .pt-no{font:400 30px/1.3 var(--min);letter-spacing:.02em;text-shadow:var(--glow)}
 .pt-t{font:600 clamp(16px,4.5vw,18px)/1.7 var(--min);letter-spacing:.12em;text-shadow:var(--glow-s)}
 .pt-s{margin-top:6px;font-size:14px;line-height:1.95;text-wrap:pretty}
+/* 04「全6パターン」：強みとして少し目立たせる（白の薄い板＋6つの丸。ピンクは使わない） */
+.pts li.pt-f{margin:14px -12px 0;padding:22px 12px;border:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.07)}
+.pt-six{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pt-six i{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.8);border-radius:50%;font:400 14px/1 var(--min);font-style:normal;letter-spacing:0;box-shadow:0 0 10px rgba(255,255,255,.35),inset 0 0 8px rgba(255,255,255,.18);animation:sixp 3.6s ease-in-out calc(var(--n) * .3s) infinite}
+.pt-six span{margin-left:4px;font:400 11px/1 var(--min);letter-spacing:.24em;opacity:.85}
+@media (max-width:359px){.pt-f .pt-t{font-size:15px;letter-spacing:.04em}}
+@keyframes sixp{0%,70%,100%{background:transparent}20%{background:rgba(255,255,255,.28)}}
+@media (prefers-reduced-motion:reduce){.pt-six i{animation:none}}
 
 /* 体験の流れ（進め方と当日の流れを1本に。線が上から引かれ、点が順に灯る） */
 .fl-note{margin-bottom:18px;text-align:center;font-size:12.5px}
@@ -769,7 +779,7 @@ ul,ol{padding:0;list-style:none}
       <Head id="point" />
       <ol class="pts">
         {points.map((p, i) => (
-          <li class={`fi ${i % 2 ? 'a-r' : 'a-l'}`}><span class="pt-no" aria-hidden="true">{p.no}</span><div><h3 class="pt-t"><J t={p.t} /></h3><p class="pt-s"><Tx s={p.s} mark={MARK_TBD} /></p></div></li>
+          <li class={`fi ${i % 2 ? 'a-r' : 'a-l'}${'six' in p ? ' pt-f' : ''}`}><span class="pt-no" aria-hidden="true">{p.no}</span><div><h3 class="pt-t"><J t={p.t} /></h3><p class="pt-s"><Tx s={p.s} mark={MARK_TBD} /></p>{'six' in p && <p class="pt-six" aria-hidden="true">{[1, 2, 3, 4, 5, 6].map((n) => <i style={`--n:${n}`}>{n}</i>)}<span>6 PATTERNS</span></p>}</div></li>
         ))}
       </ol>
     </div>
