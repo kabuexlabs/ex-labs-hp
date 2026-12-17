@@ -45,6 +45,22 @@ const personLd = {
   ],
 };
 
+// 2026-12-17 ユーザー提供の掲載先（2026年12月。記事の題名はこの環境から開けず確認できていないため書いていない）
+const alsoFeatured: [string, string][] = [
+  ['共同通信社 47NEWS', 'https://www.47news.jp/15386476.html'],
+  ['共同通信サイト', 'https://www.kyodo.co.jp/news/2026-12-16_4056834/'],
+  ['OVO', 'https://ovo.kyodo.co.jp/news/biz/a-2098825'],
+  ['b.dot', 'https://b.kyodo.co.jp/business/2026-12-16_8450722/'],
+  ['Yahoo!ニュース', 'https://news.yahoo.co.jp/articles/555631278770fe35f65d89ae287a431096a35ca4'],
+  ['ドコモ dメニューニュース', 'https://topics.smt.docomo.ne.jp/article/ovo/life/ovo-O2098825'],
+  ['楽天インフォシークニュース', 'https://news.infoseek.co.jp/article/ovo_O2098825/'],
+  ['mixiニュース', 'https://news.mixi.jp/view_news.pl?id=9070128&media_id=201'],
+  ['GIGAパーク', 'https://www.giga.co.jp/jsp/artist/news_gp.jsp?index=ovo_news&key=O2098825&aid='],
+  ['エキサイトニュース', 'https://www.excite.co.jp/news/article/Ovo_2098825/'],
+  ['千葉テレビプラス（web）', 'https://www.chiba-tv.com/plus/detail/2026122326211'],
+  ['ニコニコニュース', 'https://news.nicovideo.jp/watch/nw20133351'],
+];
+
 const faqs = [
   {
     q: '飯田雄貴とはどんな人物ですか？',
@@ -116,6 +132,7 @@ const profilePageLd = {
 <li><strong>2025年11月 株式会社ex Labs 設立</strong>：「その場所だからこそ体験できる物語」をコンセプトに、体験型エンターテインメントの企画・制作・集客・運営を一貫して手がける会社として創業。</li>
 <li><strong>2026年7月 資金調達</strong>：Skyland Ventures・株式会社真空管からの出資を受け、商業施設の共有区画・未活用時間を集客資産に変える「施設活用事業」を本格展開。</li>
 <li><strong>2026年11月 セガサミーホールディングスから出資</strong>：IPと場所をつなぐ体験型エンターテインメントの協業に向けた検討を開始（<a href="https://prtimes.jp/main/html/rd/p/000000009.000185770.html" target="_blank" rel="noopener" style="color:var(--accent)">プレスリリース</a>）。</li>
+<li><strong>2026年12月 メディア掲載</strong>：<span class="also-links">{alsoFeatured.map(([name, url], i) => <>{i > 0 && '／'}<a href={url} target="_blank" rel="noopener" style="color:var(--accent)" data-track="show" data-show="ceo-media" data-place="ceo-career">{name}</a></>)}</span>にも掲載されました（外部サイト）。</li>
 </ul>
 </div></section>
 
