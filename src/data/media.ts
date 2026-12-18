@@ -91,3 +91,20 @@ export const appearanceItems: AppearanceItem[] = [
   // 2026-12-02 ユーザー提供の配信ページ。番組名・回の題名はこの環境から確認できなかったため、まだ書いていない
   { title: '音声配信に出演しました', url: 'https://open.spotify.com/episode/5HYfw9rqqyJQ0nFXVJ9Dg5', linkLabel: '配信ページ（Spotify）' },
 ];
+
+// 「これらにも掲載されました」の欄（/media/ の下と、代表プロフィールの経歴で使う）。[媒体名, 記事のURL]
+// 2026-12-17 ユーザー提供（2026年12月の掲載）。記事の題名はこの環境から開けず確認できていないため書いていない
+export const alsoFeatured: [string, string][] = [
+  ['共同通信社 47NEWS', 'https://www.47news.jp/15386476.html'],
+  ['共同通信サイト', 'https://www.kyodo.co.jp/news/2026-12-16_4056834/'],
+  ['OVO', 'https://ovo.kyodo.co.jp/news/biz/a-2098825'],
+  ['b.dot', 'https://b.kyodo.co.jp/business/2026-12-16_8450722/'],
+  ['Yahoo!ニュース', 'https://news.yahoo.co.jp/articles/555631278770fe35f65d89ae287a431096a35ca4'],
+  ['ドコモ dメニューニュース', 'https://topics.smt.docomo.ne.jp/article/ovo/life/ovo-O2098825'],
+  ['楽天インフォシークニュース', 'https://news.infoseek.co.jp/article/ovo_O2098825/'],
+  ['mixiニュース', 'https://news.mixi.jp/view_news.pl?id=9070128&media_id=201'],
+  ['GIGAパーク', 'https://www.giga.co.jp/jsp/artist/news_gp.jsp?index=ovo_news&key=O2098825&aid='],
+  ['エキサイトニュース', 'https://www.excite.co.jp/news/article/Ovo_2098825/'],
+  ['千葉テレビプラス（web）', 'https://www.chiba-tv.com/plus/detail/2026122326211'],
+  ['ニコニコニュース', 'https://news.nicovideo.jp/watch/nw20133351'],
+];

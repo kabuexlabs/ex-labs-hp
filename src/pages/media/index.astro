@@ -6,7 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ListHero from '../../components/x/ListHero.astro';
 import Cls from '../../components/x/Cls.astro';
 import { jsonLd } from '../../lib/microcms';
-import { mediaItems, appearanceItems } from '../../data/media';
+import { mediaItems, appearanceItems, alsoFeatured } from '../../data/media';
 import { seg } from '../../lib/jpbreak';
 
 // 掲載実績をマシンリーダブルにする（AI検索が「ex Labsは日経に掲載された」
@@ -95,6 +95,20 @@ const brk = (t: string): string => {
       </article>
     ))}
   </div>
+  {alsoFeatured.length > 0 && (
+  <div class="xm-app">
+    <h2 class="xm-app-h">そのほかの掲載</h2>
+    <div class="xm-also">
+      <p class="xm-also-t">2026年12月、次の媒体にも掲載されました。</p>
+      <ul class="xm-also-l">
+        {alsoFeatured.map(([name, url]) => (
+          <li><a href={url} target="_blank" rel="noopener" data-track="show" data-show="media-also" data-place="media-list">{name}</a></li>
+        ))}
+      </ul>
+      <p class="xm-also-n">リンク先はすべて外部サイトです。</p>
+    </div>
+  </div>
+  )}
   {appearanceItems.length > 0 && (
   <div class="xm-app">
     <h2 class="xm-app-h">出演</h2>
@@ -151,6 +165,11 @@ const brk = (t: string): string => {
 .xm-app-t{font-weight:700}
 .xm-app-l a{display:inline-flex;align-items:baseline;gap:8px;color:var(--x-lime);font-weight:700;border-bottom:1px solid currentColor;padding-bottom:1px}
 @media(max-width:560px){.xm-app{grid-template-columns:minmax(0,1fr)}}
+.xm-also{display:grid;gap:10px;min-width:0}
+.xm-also-t{margin:0;font-size:14.5px;line-height:1.7;font-weight:700}
+.xm-also-l{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px}
+.xm-also-l a{color:var(--x-lime);font-weight:700;font-size:14.5px;line-height:1.7;border-bottom:1px solid currentColor;padding-bottom:1px}
+.xm-also-n{margin:0;font-size:12px;color:var(--x-pale2)}
 .xm-note{max-width:960px;margin:24px auto 0;font-size:12px;line-height:1.8;color:var(--x-pale2)}
 .xm-more{max-width:960px;margin:56px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .xm-more .x-btn{padding:14px 28px}

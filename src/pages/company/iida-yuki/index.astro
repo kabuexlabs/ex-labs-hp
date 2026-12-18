@@ -10,6 +10,7 @@ import LinkPreviewCard from '../../../components/LinkPreviewCard.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../../components/Breadcrumb.astro';
 import { jsonLd } from '../../../lib/microcms';
+import { alsoFeatured } from '../../../data/media';
 
 const site = Astro.site ?? new URL('https://kabuexlabs.com');
 const pageUrl = new URL('/company/iida-yuki/', site).toString();
@@ -44,22 +45,6 @@ const personLd = {
     'スタートアップ経営',
   ],
 };
-
-// 2026-12-17 ユーザー提供の掲載先（2026年12月。記事の題名はこの環境から開けず確認できていないため書いていない）
-const alsoFeatured: [string, string][] = [
-  ['共同通信社 47NEWS', 'https://www.47news.jp/15386476.html'],
-  ['共同通信サイト', 'https://www.kyodo.co.jp/news/2026-12-16_4056834/'],
-  ['OVO', 'https://ovo.kyodo.co.jp/news/biz/a-2098825'],
-  ['b.dot', 'https://b.kyodo.co.jp/business/2026-12-16_8450722/'],
-  ['Yahoo!ニュース', 'https://news.yahoo.co.jp/articles/555631278770fe35f65d89ae287a431096a35ca4'],
-  ['ドコモ dメニューニュース', 'https://topics.smt.docomo.ne.jp/article/ovo/life/ovo-O2098825'],
-  ['楽天インフォシークニュース', 'https://news.infoseek.co.jp/article/ovo_O2098825/'],
-  ['mixiニュース', 'https://news.mixi.jp/view_news.pl?id=9070128&media_id=201'],
-  ['GIGAパーク', 'https://www.giga.co.jp/jsp/artist/news_gp.jsp?index=ovo_news&key=O2098825&aid='],
-  ['エキサイトニュース', 'https://www.excite.co.jp/news/article/Ovo_2098825/'],
-  ['千葉テレビプラス（web）', 'https://www.chiba-tv.com/plus/detail/2026122326211'],
-  ['ニコニコニュース', 'https://news.nicovideo.jp/watch/nw20133351'],
-];
 
 const faqs = [
   {
