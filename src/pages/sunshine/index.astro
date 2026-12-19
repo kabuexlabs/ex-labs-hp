@@ -76,14 +76,14 @@ const CATCH = ['閉館後のサンシャイン水族館。', '耳元で語られ
 // どんな体験か（2026-12-13 支給のモックの文言。「歩く」は原稿で未確定だった「夜の水槽の前を通ります」を含むため 🟥）
 // どんな体験？の冒頭（2026-12-19 ユーザー支給の文。主人公は参加者自身で、チケットで「相手（彼か彼女）」と「関係（初恋・家族・親友）」を選ぶ）。
 // 文は変えない（強調の印 ** だけ付けている）。相手2通り×関係3通り＝ポイント04の「全6パターン」と同じ数。変えるときは両方そろえる
-const YOU_HEAD = ['この物語の主人公は、', 'あなた自身です。'];
+const YOU_HEAD = ['この物語の主人公は、', 'あなたです。'];
 const YOU = [
   { s: 'あなたは、夜の水族館に「優しい幽霊が出る」という噂を聞いて訪れたひとりとして、館内を歩きます。' },
   { s: 'チケットで選ぶのは、物語の中であなたと**y|記憶を分かち合う相手**（彼か彼女）と、**y|その人との関係**（初恋・家族・親友）です。', pick: true },
-  { s: 'イヤホンから聞こえる声は、あなたに向けて語りかけ、思い出の中へと導きます。' },
+  { s: 'イヤホンから聞こえる声は、あなたを思い出の中へと導きます。' },
   // one：この1文はスマホでも必ず1行に収める（2026-12-19 ユーザー指示。幅の狭い画面では文字を少し小さくする。CSS の .you-one）
-  { one: 'あなたは**話す必要も、演じる必要もありません**。', s: '声に耳を傾け、歩き、その人を見届けることが、この物語でのあなたの役目です。' },
-  { s: '同じ記憶を選んだ6人ほどの少人数で、同じ物語をたどります。' },
+  // 2026-12-19 夜、ユーザー支給の文に差し替え（見出しは「あなたです。」、この文は「何かを演じる必要はありません。」、末尾の「同じ記憶を選んだ6人ほど…」は支給の文に無いので外した）
+  { one: '**何かを演じる必要はありません**。', s: '声に耳を傾け、歩き、相手を見届けることが、この物語でのあなたの役目です。' },
 ];
 const PICK = [
   { k: '相手', v: ['彼', '彼女'] },
@@ -425,8 +425,8 @@ ul,ol{padding:0;list-style:none}
 .you{margin:6px 0 34px}
 .you-h{margin-bottom:18px;font-size:clamp(19px,6vw,28px);line-height:1.8;text-align:center}
 .you-p{margin-top:14px;font-size:14.5px;line-height:2.05;text-wrap:pretty}
-/* 1行に収める文（22字）。画面の幅から文字の大きさを決める（.wrap の左右の余白 24px×2 を引いた幅 ÷ 23.6） */
-.you-one{display:block;white-space:nowrap;letter-spacing:.04em;font-size:min(1em,calc((min(100vw,560px) - 48px) / 23.6))}
+/* 1行に収める文（いまは15字。字数を変えたら割る数も直す）。画面の幅から文字の大きさを決める（.wrap の左右の余白 24px×2 を引いた幅 ÷ 23.6） */
+.you-one{display:block;white-space:nowrap;letter-spacing:.04em;font-size:min(1em,calc((min(100vw,560px) - 48px) / 16))}
 .pick{display:grid;justify-items:center;gap:10px;margin:20px 0 22px;padding:20px 12px 18px;border:1px solid var(--line);background:rgba(255,255,255,.07)}
 .pick-g{display:grid;grid-template-columns:3.4em auto;align-items:center;gap:12px}
 .pick-k{font:400 12px/1 var(--min);letter-spacing:.3em;opacity:.85;white-space:nowrap}
