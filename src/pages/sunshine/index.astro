@@ -81,7 +81,8 @@ const YOU = [
   { s: 'あなたは、夜の水族館に「優しい幽霊が出る」という噂を聞いて訪れたひとりとして、館内を歩きます。' },
   { s: 'チケットで選ぶのは、物語の中であなたと**記憶を分かち合う相手**（彼か彼女）と、**その人との関係**（初恋・家族・親友）です。', pick: true },
   { s: 'イヤホンから聞こえる声は、あなたに向けて語りかけ、思い出の中へと導きます。' },
-  { s: 'あなたは**話す必要も、演じる必要もありません**。声に耳を傾け、歩き、その人を見届けることが、この物語でのあなたの役目です。' },
+  // one：この1文はスマホでも必ず1行に収める（2026-12-19 ユーザー指示。幅の狭い画面では文字を少し小さくする。CSS の .you-one）
+  { one: 'あなたは**話す必要も、演じる必要もありません**。', s: '声に耳を傾け、歩き、その人を見届けることが、この物語でのあなたの役目です。' },
   { s: '同じ記憶を選んだ6人ほどの少人数で、同じ物語をたどります。' },
 ];
 const PICK = [
@@ -118,7 +119,7 @@ const points = [
   { t: '日によって、\n出演者と声が変わる', s: '別の日に参加すると、**違う出演者**に出会えます。' },
   // 04：2026-12-17 ユーザー支給の文（体験の強みとして載せる。それまでの「グループの人数は書かない」はこの指示で解除）。
   // 分岐は6パターン＝6名×6グループ＝各回最大36名（2026-12-17 ユーザー。企画の PL と LP原稿も同日「6人×6組＝各回36名、1日最大252名」に更新済み）。チケット欄の定員と数字をそろえること。
-  { t: '6名ずつのグループで巡る、\n全6パターンの物語', s: '各回の参加者様（最大36名）を**6名ずつのグループ**に分け、グループごとに違う音声と順路で館内を巡ります。\nどこで立ち止まり、そこからどの登場人物を見るかがグループごとに異なるため、物語は**全6パターン**あります。', six: true },
+  { t: '6名ずつのグループで巡る、\n全6パターンの物語', s: '各回の参加者様（最大36名）を**6名ずつのグループ**に分け、グループごとに違う音声と順路で館内を巡ります。\nどこで立ち止まり、そこからどの登場人物を見るかがグループごとに異なるため、物語は**全6パターン**あります。\n**何度でもご参加いただけます**。\n別の相手や関係を選ぶと、違う物語をたどれます。', six: true },
 ].map((p, i) => ({ ...p, no: String(i + 1).padStart(2, '0') }));
 
 // 体験の流れ（2026-12-13「体験の進め方」と「当日の流れ」を1本に。文は原稿のまま）。
@@ -162,6 +163,7 @@ const notices: { t: string; rows: Row[] }[] = [
   { t: '参加条件', rows: [
     { k: '対象年齢', s: '18歳以上' },
     { k: '保護者同伴', s: '可能です。' },
+    { k: 'リピート参加', s: '何度でもご参加いただけます。' },
     { k: '健康上の注意', s: '約70分、立ったまま歩いて参加します。体調に不安のある方はご相談ください。' },
     { k: '設備', s: '順路に階段があるため、申し訳ございませんが、**車いすでのご参加はご遠慮いただいております**。' },
     { k: '必要な端末', s: 'iPhone（iOS 16以降）またはAndroid（Android 10以降）のスマートフォンとイヤホンを、**お一人様1つずつ**' },
@@ -414,6 +416,8 @@ ul,ol{padding:0;list-style:none}
 .you{margin:6px 0 34px}
 .you-h{margin-bottom:18px;font-size:clamp(19px,6vw,28px);line-height:1.8;text-align:center}
 .you-p{margin-top:14px;font-size:14.5px;line-height:2.05;text-wrap:pretty}
+/* 1行に収める文（22字）。画面の幅から文字の大きさを決める（.wrap の左右の余白 24px×2 を引いた幅 ÷ 23.6） */
+.you-one{display:block;white-space:nowrap;letter-spacing:.04em;font-size:min(1em,calc((min(100vw,560px) - 48px) / 23.6))}
 .pick{display:grid;justify-items:center;gap:10px;margin:20px 0 22px;padding:20px 12px 18px;border:1px solid var(--line);background:rgba(255,255,255,.07)}
 .pick-g{display:grid;grid-template-columns:3.4em auto;align-items:center;gap:12px}
 .pick-k{font:400 12px/1 var(--min);letter-spacing:.3em;opacity:.85;white-space:nowrap}
@@ -793,7 +797,7 @@ ul,ol{padding:0;list-style:none}
         <p class="you-h glow lines">{YOU_HEAD.map((l, i) => <span class="ln" style={`--i:${i}`}>{l}</span>)}</p>
         {YOU.map((y) => (
           <>
-            <p class="you-p fi"><Tx s={y.s} mark={MARK_TBD} /></p>
+            <p class="you-p fi">{'one' in y && <span class="you-one">{y.one.split('**').map((t, i) => (i % 2 ? <span class="mk">{t}</span> : t))}</span>}<Tx s={y.s} mark={MARK_TBD} /></p>
             {'pick' in y && (
               <div class="pick fi a-z" role="img" aria-label="相手は彼・彼女の2通り、関係は初恋・家族・親友の3通り。あわせて全6パターン">
                 {PICK.map((g, gi) => (
