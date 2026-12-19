@@ -73,6 +73,20 @@ const OP_COPY = ['閉館後の水族館で', '1夜きりの物語体験を'];
 // キャッチ（2026-12-13 支給のモックの文言。1行ずつ浮かび上がる）
 const CATCH = ['閉館後のサンシャイン水族館。', '耳元で語られる言葉に導かれて、', 'あなたは物語へと入り込んでいく―'];
 // どんな体験か（2026-12-13 支給のモックの文言。「歩く」は原稿で未確定だった「夜の水槽の前を通ります」を含むため 🟥）
+// どんな体験？の冒頭（2026-12-19 ユーザー支給の文。主人公は参加者自身で、チケットで「相手（彼か彼女）」と「関係（初恋・家族・親友）」を選ぶ）。
+// 文は変えない（強調の印 ** だけ付けている）。相手2通り×関係3通り＝ポイント04の「全6パターン」と同じ数。変えるときは両方そろえる
+const YOU_HEAD = ['この物語の主人公は、', 'あなた自身です。'];
+const YOU = [
+  { s: 'あなたは、夜の水族館に「優しい幽霊が出る」という噂を聞いて訪れたひとりとして、館内を歩きます。' },
+  { s: 'チケットで選ぶのは、物語の中であなたと**記憶を分かち合う相手**（彼か彼女）と、**その人との関係**（初恋・家族・親友）です。', pick: true },
+  { s: 'イヤホンから聞こえる声は、あなたに向けて語りかけ、思い出の中へと導きます。' },
+  { s: 'あなたは**話す必要も、演じる必要もありません**。声に耳を傾け、歩き、その人を見届けることが、この物語でのあなたの役目です。' },
+  { s: '同じ記憶を選んだ6人ほどの少人数で、同じ物語をたどります。' },
+];
+const PICK = [
+  { k: '相手', v: ['彼', '彼女'] },
+  { k: '関係', v: ['初恋', '家族', '親友'] },
+];
 const EXP = [
   { k: '聴く', icon: 'i-ear', s: 'イヤホンから流れる声が、あなたを館内へ案内します。' },
   { k: '歩く', icon: 'i-walk', s: '閉館後の水族館で、\n水槽を見ながら進みます。' },
@@ -394,6 +408,20 @@ ul,ol{padding:0;list-style:none}
 .js .sh.fi img{opacity:0;clip-path:inset(0 100% 0 0);transition:clip-path 1.5s cubic-bezier(.5,0,.2,1),opacity .6s ease}
 .js .sh.fi.in img{opacity:1;clip-path:inset(0 0 0 0);animation:neon 4.5s ease-in-out 1.6s infinite}
 @keyframes neon{0%,100%{opacity:1}50%{opacity:.8}}
+
+/* どんな体験？の冒頭：主人公はあなた（2026-12-19）。見出し→説明の文→チケットで選ぶもの（相手×関係）の図 */
+.you{margin:6px 0 34px}
+.you-h{margin-bottom:18px;font-size:clamp(19px,6vw,28px);line-height:1.8;text-align:center}
+.you-p{margin-top:14px;font-size:14.5px;line-height:2.05;text-wrap:pretty}
+.pick{display:grid;justify-items:center;gap:10px;margin:20px 0 22px;padding:20px 12px 18px;border:1px solid var(--line);background:rgba(255,255,255,.07)}
+.pick-g{display:grid;grid-template-columns:3.4em auto;align-items:center;gap:12px}
+.pick-k{font:400 12px/1 var(--min);letter-spacing:.3em;opacity:.85;white-space:nowrap}
+.pick-v{display:flex;gap:8px}
+.pick-v i{padding:8px 13px 8px 14px;border:1px solid rgba(255,255,255,.8);border-radius:999px;font:500 15px/1.2 var(--min);font-style:normal;letter-spacing:.1em;white-space:nowrap;box-shadow:0 0 10px rgba(255,255,255,.3),inset 0 0 8px rgba(255,255,255,.16);animation:sixp 3.6s ease-in-out calc(var(--n) * .3s) infinite}
+.pick-x{font:400 15px/1 var(--min);opacity:.8}
+.pick-eq{margin-top:4px;padding-top:12px;border-top:1px solid var(--line);width:100%;text-align:center;font:500 13px/1 var(--min);letter-spacing:.28em;text-shadow:var(--glow-s)}
+@media (max-width:359px){.pick-v i{padding:7px 9px 7px 10px;font-size:14px}.pick-g{gap:8px}}
+@media (prefers-reduced-motion:reduce){.pick-v i{animation:none}}
 
 /* どんな体験？：聴く・歩く・会う */
 .ex{border-top:1px solid var(--line)}
@@ -757,6 +785,25 @@ ul,ol{padding:0;list-style:none}
   <section class="sec" id="about" aria-labelledby="h-about">
     <div class="wrap">
       <Head id="about" />
+      <div class="you">
+        <p class="you-h glow lines">{YOU_HEAD.map((l, i) => <span class="ln" style={`--i:${i}`}>{l}</span>)}</p>
+        {YOU.map((y) => (
+          <>
+            <p class="you-p fi"><Tx s={y.s} mark={MARK_TBD} /></p>
+            {'pick' in y && (
+              <div class="pick fi a-z" role="img" aria-label="相手は彼・彼女の2通り、関係は初恋・家族・親友の3通り。あわせて全6パターン">
+                {PICK.map((g, gi) => (
+                  <>
+                    {gi > 0 && <span class="pick-x" aria-hidden="true">×</span>}
+                    <div class="pick-g" aria-hidden="true"><span class="pick-k">{g.k}</span><span class="pick-v">{g.v.map((v, vi) => <i style={`--n:${gi * 2 + vi}`}>{v}</i>)}</span></div>
+                  </>
+                ))}
+                <span class="pick-eq" aria-hidden="true">全6パターン</span>
+              </div>
+            )}
+          </>
+        ))}
+      </div>
       <ul class="ex stg">
         {EXP.map((e, i) => <li style={`--i:${i}`}><svg class="ic" aria-hidden="true"><use href={`#${e.icon}`}/></svg><b class="ex-k">{e.k}</b><p class="ex-d"><Tx s={e.s} mark={MARK_TBD} /></p></li>)}
       </ul>
