@@ -79,7 +79,7 @@ const CATCH = ['閉館後のサンシャイン水族館。', '耳元で語られ
 const YOU_HEAD = ['この物語の主人公は、', 'あなた自身です。'];
 const YOU = [
   { s: 'あなたは、夜の水族館に「優しい幽霊が出る」という噂を聞いて訪れたひとりとして、館内を歩きます。' },
-  { s: 'チケットで選ぶのは、物語の中であなたと**記憶を分かち合う相手**（彼か彼女）と、**その人との関係**（初恋・家族・親友）です。', pick: true },
+  { s: 'チケットで選ぶのは、物語の中であなたと**y|記憶を分かち合う相手**（彼か彼女）と、**y|その人との関係**（初恋・家族・親友）です。', pick: true },
   { s: 'イヤホンから聞こえる声は、あなたに向けて語りかけ、思い出の中へと導きます。' },
   // one：この1文はスマホでも必ず1行に収める（2026-12-19 ユーザー指示。幅の狭い画面では文字を少し小さくする。CSS の .you-one）
   { one: 'あなたは**話す必要も、演じる必要もありません**。', s: '声に耳を傾け、歩き、その人を見届けることが、この物語でのあなたの役目です。' },
@@ -116,17 +116,17 @@ const times = ['18:50', '19:00', '19:10', '19:20', '19:30', '19:40', '19:50'];
 const points = [
   { t: '音声に導かれて、\n夜の水族館を巡る', s: 'スマートフォンとイヤホンで、音声を聞きながら進みます。' },
   { t: '館内のスポットで、\n物語の登場人物と出会う', s: '水槽の前やエリアの先で、演者が待っています。' },
-  { t: '日によって、\n出演者と声が変わる', s: '別の日に参加すると、**違う出演者**に出会えます。' },
+  { t: '日によって、\n出演者と声が変わる', s: '別の日に参加すると、**b|違う出演者**に出会えます。' },
   // 04：2026-12-17 ユーザー支給の文（体験の強みとして載せる。それまでの「グループの人数は書かない」はこの指示で解除）。
   // 分岐は6パターン＝6名×6グループ＝各回最大36名（2026-12-17 ユーザー。企画の PL と LP原稿も同日「6人×6組＝各回36名、1日最大252名」に更新済み）。チケット欄の定員と数字をそろえること。
-  { t: '6名ずつのグループで巡る、\n全6パターンの物語', s: '各回の参加者様（最大36名）を**6名ずつのグループ**に分け、グループごとに違う音声と順路で館内を巡ります。\nどこで立ち止まり、そこからどの登場人物を見るかがグループごとに異なるため、物語は**全6パターン**あります。\n**何度でもご参加いただけます**。\n別の相手や関係を選ぶと、違う物語をたどれます。', six: true },
+  { t: '6名ずつのグループで巡る、\n全6パターンの物語', s: '各回の参加者様（最大36名）を**b|6名ずつのグループ**に分け、グループごとに違う音声と順路で館内を巡ります。\nどこで立ち止まり、そこからどの登場人物を見るかがグループごとに異なるため、物語は**k|全6パターン**あります。\n**y|何度でもご参加いただけます**。\n別の相手や関係を選ぶと、違う物語をたどれます。', six: true },
 ].map((p, i) => ({ ...p, no: String(i + 1).padStart(2, '0') }));
 
 // 体験の流れ（2026-12-13「体験の進め方」と「当日の流れ」を1本に。文は原稿のまま）。
 // 時刻は 18:50 集合の回の例（集合＋10分で出発。所要時間＝集合から終了まで約70分、うち物語体験が約60分。2026-12-16 ユーザー指示）。時刻のない項目は体験中の順番
 const flow = [
   { t: '来場前', k: '音声の準備', s: '来場前に、**音声をダウンロード**しておきます。' },
-  { t: '18:50', k: '集合・受付', s: '**集合時刻に遅れると、参加できない場合があります**。' },
+  { t: '18:50', k: '集合・受付', s: '**w|集合時刻に遅れると、参加できない場合があります**。' },
   { t: '〜19:00', k: '準備・事前説明', s: '' },
   { t: '19:00', k: '出発', s: '音声の案内に従って、館内へ進みます。' },
   { t: '', k: '聞き取り', s: 'スポットで登場人物と出会い、話を聞きます。' },
@@ -139,22 +139,22 @@ const ticketRows = [
   // 定員：6名×6グループ＝各回36名、36名×7回＝1日最大252名（2026-12-17。それまでは各回34名・1日最大238名）。ポイント04の「最大36名・6名ずつ・全6パターン」と必ずそろえる
   { k: '定員', s: '各回36名様まで（1日最大252名）' },
   { k: '最低催行人数', s: '各回1名から実施' },
-  { k: '販売期間', s: '**各回の集合時刻の3時間前まで**' },
+  { k: '販売期間', s: '**y|各回の集合時刻の3時間前まで**' },
   { k: '販売方法', s: 'チケットサイトでの日時指定・先着順' },
   // 2026-12-13 ユーザー指定の文（強調だけ付けた）
-  { k: 'グッズ', s: 'グッズは当日現地にて**PayPay**でのみご購入いただけます。' },
+  { k: 'グッズ', s: 'グッズは当日現地にて**k|PayPay**でのみご購入いただけます。' },
 ];
 
 const access = [
   { k: 'アクセス', s: '東京メトロ有楽町線「東池袋駅」6・7番出口、または各線「池袋駅」35番出口から地下通路でサンシャインシティへ。' },
   { k: '集合場所', s: 'サンシャイン水族館の通常の受付にお集まりください。' },
-  { k: '移動の注意', s: 'サンシャインシティ館内は広く、水族館までの移動に時間がかかります。**時間に余裕を持ってお越しください**。' },
+  { k: '移動の注意', s: 'サンシャインシティ館内は広く、水族館までの移動に時間がかかります。**w|時間に余裕を持ってお越しください**。' },
 ];
 
 type Row = { k?: string; s: string; todo?: string };
 const notices: { t: string; rows: Row[] }[] = [
   { t: '怖さ・演出について', rows: [
-    { k: '怖さの目安', s: '**ホラー作品ではありません**。' },
+    { k: '怖さの目安', s: '**b|ホラー作品ではありません**。' },
     { k: '暗所', s: '一部照明のついていない館内を進みます。足元に注意してお進みください。' },
     { k: '物音・驚かせる演出', s: 'ありません。' },
     { k: '追いかけられる演出', s: 'ありません。' },
@@ -165,7 +165,7 @@ const notices: { t: string; rows: Row[] }[] = [
     { k: '保護者同伴', s: '可能です。' },
     { k: 'リピート参加', s: '何度でもご参加いただけます。' },
     { k: '健康上の注意', s: '約70分、立ったまま歩いて参加します。体調に不安のある方はご相談ください。' },
-    { k: '設備', s: '順路に階段があるため、申し訳ございませんが、**車いすでのご参加はご遠慮いただいております**。' },
+    { k: '設備', s: '順路に階段があるため、申し訳ございませんが、**w|車いすでのご参加はご遠慮いただいております**。' },
     { k: '必要な端末', s: 'iPhone（iOS 16以降）またはAndroid（Android 10以降）のスマートフォンとイヤホンを、**お一人様1つずつ**' },
     { k: '対応言語', s: '日本語のみ' },
   ] },
@@ -176,17 +176,17 @@ const notices: { t: string; rows: Row[] }[] = [
     { k: '着信と通知', s: '開始前に、機内モードかおやすみモードにしていただきます（Bluetoothイヤホンは機内モードでもつながります）。' },
   ] },
   { t: '持ち物・服装・荷物', rows: [
-    { k: '必ずお持ちください', s: '充電されたスマートフォンとイヤホン（有線・Bluetoothどちらでも可）を、お一人様1つずつ。**ない場合は体験に参加できません**。スマートフォンの貸し出しはありません。' },
+    { k: '必ずお持ちください', s: '充電されたスマートフォンとイヤホン（有線・Bluetoothどちらでも可）を、お一人様1つずつ。**w|ない場合は体験に参加できません**。スマートフォンの貸し出しはありません。' },
     { k: '服装・靴', s: '歩きやすい靴でお越しください。2〜3月の夜は冷えるため、屋外エリアを通る場合に備えて上着をお持ちください。' },
     { k: '荷物', s: '会場ではお荷物をお預かりできません。大きな荷物はお控えいただきますようお願いいたします。' },
   ] },
   { t: '途中退場・お手洗い', rows: [
-    { k: '途中退場', s: '**体験の途中での退場はできません**。' },
-    { k: 'お手洗い', s: '体験中はお手洗いをご利用いただけません。**受付前にお済ませください**。' },
+    { k: '途中退場', s: '**w|体験の途中での退場はできません**。' },
+    { k: 'お手洗い', s: '体験中はお手洗いをご利用いただけません。**y|受付前にお済ませください**。' },
     { k: '体調が悪くなったとき', s: '近くのスタッフにお声がけください。' },
   ] },
   { t: '参加時のお願い', rows: [
-    { s: '体験中は、**参加者の皆様からの会話を禁止**しています。演者やほかの参加者への声かけ、お連れ様同士の会話もお控えください。' },
+    { s: '体験中は、**w|参加者の皆様からの会話を禁止**しています。演者やほかの参加者への声かけ、お連れ様同士の会話もお控えください。' },
     { s: '飲酒した状態でのご参加はお断りします。' },
     { s: '館内への飲食物の持ち込みはできません。' },
     { s: '音声は一度だけ流れます。途中で止めたり聞き直したりはできません。困ったときは近くのスタッフにお声がけください。' },
@@ -196,15 +196,15 @@ const notices: { t: string; rows: Row[] }[] = [
     { s: 'ほかの参加者の体験を妨げる行為があった場合、退場をお願いすることがあります。参加費の返金はありません。' },
   ] },
   { t: '撮影・録音・SNS', rows: [
-    { k: '撮影・録音', s: '体験中の撮影は、**フラッシュを使わなければ可能**です。録音はご遠慮ください。' },
+    { k: '撮影・録音', s: '体験中の撮影は、**y|フラッシュを使わなければ可能**です。録音はご遠慮ください。' },
     { k: 'ネタバレの範囲', s: 'このページの「あらすじ」に書かれている内容までは投稿できます。' },
-    { k: '感想の投稿', s: '歓迎します。公式ハッシュタグは\n**#水族館とさかさまの月** です。' },
+    { k: '感想の投稿', s: '歓迎します。公式ハッシュタグは\n**k|#水族館とさかさまの月** です。' },
   ] },
   { t: '中止・返金・振替', rows: [
-    { k: '雨天', s: '館内での開催のため、**雨天でも実施します**。' },
+    { k: '雨天', s: '館内での開催のため、**b|雨天でも実施します**。' },
     { k: '中止の判断', s: '気象警報の発令、交通機関の計画運休、災害などの場合は中止します。' },
     { k: '連絡方法', s: 'ご登録のメールアドレスと公式Xでお知らせします。' },
-    { k: '主催者都合で中止した場合', s: '**参加費を全額返金します**。' },
+    { k: '主催者都合で中止した場合', s: '**b|参加費を全額返金します**。' },
     { k: 'お客様都合のキャンセル', s: '返金・振替はできません。' },
   ] },
 ].map((g) => ({ ...g, rows: g.rows.filter((r) => MARK_TBD || r.s.replace(/🟥/g, '').trim()) }));
@@ -367,6 +367,15 @@ ul,ol{padding:0;list-style:none}
 .mk{padding-bottom:2px;background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.9)) no-repeat 0 100%/100% 1px;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .js .fi .mk,.js .stg .mk,.js .lines .mk{background-size:0 1px;transition:background-size 1.1s cubic-bezier(.6,0,.2,1) .6s}
 .js .fi.in .mk,.js .stg.in .mk,.js .lines.in .mk{background-size:100% 1px}
+/* 強調の種類（2026-12-19 ユーザー指示：下線ばかりで単調なので種類を増やす）。書き方は「**y|語句**」。印なしは上の白い細線。
+   y：淡い金色のマーカー（売りになる点）／b：太字＋光彩（下線なし）／w：淡い金色の文字（注意してほしい点）／k：枠で囲む（短い語・数字）／d：傍点（1か所だけ） */
+.mk-y{padding-bottom:0;background:linear-gradient(rgba(255,206,64,.62),rgba(255,206,64,.62)) no-repeat 0 90%/100% .42em}
+.js .fi .mk-y,.js .stg .mk-y,.js .lines .mk-y{background-size:0 .42em}
+.js .fi.in .mk-y,.js .stg.in .mk-y,.js .lines.in .mk-y{background-size:100% .42em}
+.mk-b{padding-bottom:0;background:none;font-size:1.08em;text-shadow:var(--glow-s)}
+.mk-w{padding-bottom:0;background:none;color:#ffe7a0}
+.mk-k{display:inline-block;margin:0 .3em;padding:0 .75em;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(255,255,255,.1);line-height:1.7;letter-spacing:.08em;white-space:nowrap;box-shadow:0 0 9px rgba(255,255,255,.28),inset 0 0 7px rgba(255,255,255,.14)}
+.mk-d{padding-bottom:0;background:none;-webkit-text-emphasis:filled dot #ffe08a;text-emphasis:filled dot #ffe08a;-webkit-text-emphasis-position:over right;text-emphasis-position:over right}
 
 /* 未確定（原稿の🟥）の印。本公開前に MARK_TBD=false で消える。ピンクは使わない */
 .tbd{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--tbd);color:#231a00;font:600 10px/1.6 var(--min);letter-spacing:.06em;vertical-align:2px;white-space:nowrap;text-shadow:none;-webkit-text-stroke:0}
@@ -710,6 +719,7 @@ ul,ol{padding:0;list-style:none}
   .js .fi,.js .stg > *,.js .lines .ln,.js .fl .fl-d,.js .fl .fl-t,.js .fl li > div{opacity:1 !important;transform:none !important;filter:none !important}
   .js .fl li::before{transform:none !important}
   .js .fi .mk,.js .stg .mk,.js .lines .mk{background-size:100% 1px !important}
+  .js .fi .mk-y,.js .stg .mk-y,.js .lines .mk-y{background-size:100% .42em !important}
   .js .sh.fi img{opacity:1 !important;clip-path:none !important}
 }
 </style>
@@ -797,7 +807,7 @@ ul,ol{padding:0;list-style:none}
         <p class="you-h glow lines">{YOU_HEAD.map((l, i) => <span class="ln" style={`--i:${i}`}>{l}</span>)}</p>
         {YOU.map((y) => (
           <>
-            <p class="you-p fi">{'one' in y && <span class="you-one">{y.one.split('**').map((t, i) => (i % 2 ? <span class="mk">{t}</span> : t))}</span>}<Tx s={y.s} mark={MARK_TBD} /></p>
+            <p class="you-p fi">{'one' in y && <span class="you-one">{y.one.split('**').map((t, i) => (i % 2 ? <span class="mk mk-d">{t}</span> : t))}</span>}<Tx s={y.s} mark={MARK_TBD} /></p>
             {'pick' in y && (
               <div class="pick fi a-z" role="img" aria-label="相手は彼・彼女の2通り、関係は初恋・家族・親友の3通り。あわせて全6パターン">
                 {PICK.map((g, gi) => (
@@ -929,12 +939,12 @@ ul,ol{padding:0;list-style:none}
     <div class="wrap">
       <Head id="series" />
       <p class="ser-logo fi a-z"><img src="/assets/gensou/logo-light.webp" alt="午前零時の幻想集 Midnight Tales" width="720" height="711" loading="lazy" decoding="async"></p>
-      <p class="ser-b fi"><Tx s={"『午前零時の幻想集』は、\n**閉館後の施設など、**\n**夜の空間**を舞台に、\n物語の登場人物と出会いながら\n館内を巡る\n**体験型イベントのシリーズ**です。"} mark={MARK_TBD} /></p>
+      <p class="ser-b fi"><Tx s={"『午前零時の幻想集』は、\n**b|閉館後の施設など、**\n**b|夜の空間**を舞台に、\n物語の登場人物と出会いながら\n館内を巡る\n**y|体験型イベントのシリーズ**です。"} mark={MARK_TBD} /></p>
       <div class="ser-1 fi a-z">
         <p class="ser-k">これまでの開催</p>
         <p class="ser-t">第一夜「草陰の夢」</p>
         <p class="ser-d">2026年11月／夢の島熱帯植物館</p>
-        <p class="ser-n"><Tx s="**日本経済新聞にも取り上げられました**。" mark={MARK_TBD} /></p>
+        <p class="ser-n"><Tx s="**y|日本経済新聞にも取り上げられました**。" mark={MARK_TBD} /></p>
       </div>
       {NIKKEI && <a class="nk fi a-z" href={NIKKEI.url} target="_blank" rel="noopener" data-track="show" data-show="media-nikkei" data-place="minasoko-series"><span class="nk-k">MEDIA</span><span class="nk-o">{NIKKEI.outlet}</span><span class="nk-h">「<J t={NIKKEI_HEAD ?? ''} />」</span><span class="nk-x">記事を読む（外部サイト）<svg width="11" height="11" aria-hidden="true"><use href="#arw"/></svg></span></a>}
       <a class="ser-l fi" href={SERIES_URL}>第一夜「草陰の夢」の公式サイト<svg width="11" height="11" aria-hidden="true"><use href="#arw"/></svg></a>
