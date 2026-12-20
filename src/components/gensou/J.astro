@@ -4,8 +4,10 @@
 // t の中の「\n」は <br> になり、「**語句**」は強調（.mk：色付きの下線）になる。
 // 「**y|語句**」のように英小文字1字＋「|」を頭に付けると、強調の種類を選べる（class に mk-y が付く。見た目は各ページの CSS で決める）。
 // 種類 k（枠で囲む短い語）は途中で改行しない。
+// nowrap に渡した語は <span class="nw"> で包む（「有線・Bluetooth」のように「・」の後ろでブラウザが勝手に折るのを止める。
+// <wbr> を消すだけでは止まらない）。強調の範囲と半端に重なる語は包まない（強調の内側に入る語と、強調をまるごと含む語は包む）。渡さなければ出力は変わらない。
 import { loadDefaultJapaneseParser } from 'budoux';
-interface Props { t: string; keep?: string[]; markMax?: number }
+interface Props { t: string; keep?: string[]; markMax?: number; nowrap?: string[] }
 const parser = loadDefaultJapaneseParser();
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // 途中で切りたくない語（固有名詞・慣用句）
@@ -39,12 +41,26 @@ const line = (raw: string) => {
   const breaks = new Set<number>();
   let pos = 0;
   out.forEach((c, i) => { if (i > 0 && !keep.has(pos)) breaks.add(pos); pos += c.length; });
+  // 折り返さない語：どの強調にも触れない／強調の内側にすっぽり入る（inner）／強調をまるごと含む（outer）ものだけ
+  const nws: [number, number, boolean][] = [];
+  for (const w of Astro.props.nowrap ?? []) for (let i = s.indexOf(w); i >= 0; i = s.indexOf(w, i + 1)) {
+    const a = i, b = i + w.length;
+    const inside = (ma: number, mb: number) => a >= ma && b <= mb;
+    const around = (ma: number, mb: number) => ma >= a && mb <= b;
+    if (!marks.every(([ma, mb]) => b <= ma || a >= mb || inside(ma, mb) || around(ma, mb))) continue;
+    if (!nws.every(([na, nb]) => b <= na || a >= nb)) continue;
+    nws.push([a, b, marks.some(([ma, mb]) => around(ma, mb) && !inside(ma, mb))]);
+  }
   let html = '';
   for (let k = 0; k <= s.length; k++) {
+    if (nws.some(([, b, outer]) => b === k && !outer)) html += '</span>';
     if (marks.some(([, b]) => b === k)) html += '</span>';
-    if (breaks.has(k)) html += '<wbr>';
+    if (nws.some(([, b, outer]) => b === k && outer)) html += '</span>';
+    if (breaks.has(k) && !nws.some(([a, b]) => k > a && k < b)) html += '<wbr>';
+    if (nws.some(([a, , outer]) => a === k && outer)) html += '<span class="nw">';
     const mk = marks.find(([a]) => a === k);
     if (mk) html += `<span class="mk${mk[2] ? ' mk-' + mk[2] : ''}">`;
+    if (nws.some(([a, , outer]) => a === k && !outer)) html += '<span class="nw">';
     if (k < s.length) html += esc(s[k]);
   }
   return html;

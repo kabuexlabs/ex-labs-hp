@@ -82,7 +82,7 @@ const YOU = [
   { s: 'チケットで選ぶのは、物語の中であなたと**y|記憶を分かち合う相手**（彼か彼女）と、**y|その人との関係**（初恋・家族・親友）です。', pick: true },
   // one：この1文はスマホでも必ず1行に収める（2026-12-19 ユーザー指示。幅の狭い画面では文字を少し小さくする。CSS の .you-one）
   // 支給の文のとおり「イヤホンから…導きます。」のすぐ下の行に続ける（同じ段落）
-  { s: 'イヤホンから聞こえる声は、物語の主人公である「あなた」を思い出の中へと導きます。', one: '**何かを演じる必要はありません**。', after: '声に耳を傾け、歩き、相手を見届けることが、この物語でのあなたの役目です。' },
+  { s: 'イヤホンから聞こえる声は、物語の主人公である「あなた」を思い出の中へと導きます。', one: '何かを演じる必要はありません。', after: '声に耳を傾け、歩き、相手を見届けることが、この物語でのあなたの役目です。' },
 ];
 const PICK = [
   { k: '相手', v: ['彼', '彼女'] },
@@ -118,7 +118,7 @@ const points = [
   { t: '日によって、\n出演者と声が変わる', s: '別の日に参加すると、**b|違う出演者**に出会えます。' },
   // 04：2026-12-17 ユーザー支給の文（体験の強みとして載せる。それまでの「グループの人数は書かない」はこの指示で解除）。
   // 分岐は6パターン＝6名×6グループ＝各回最大36名（2026-12-17 ユーザー。企画の PL と LP原稿も同日「6人×6組＝各回36名、1日最大252名」に更新済み）。チケット欄の定員と数字をそろえること。
-  { t: '6名ずつのグループで巡る、\n全6パターンの物語', s: '各回の参加者様（最大36名）を**b|6名ずつのグループ**に分け、グループごとに違う音声と順路で館内を巡ります。\nどこで立ち止まり、そこからどの登場人物を見るかがグループごとに異なるため、物語は**k|全6パターン**あります。\n**y|何度でもご参加いただけます**。\n別の相手や関係を選ぶと、違う物語をたどれます。', six: true },
+  { t: '6名ずつのグループで巡る、\n全6パターンの物語', s: '各回の参加者様（最大36名）を**b|6名ずつのグループ**に分け、グループごとに違う音声と順路で館内を巡ります。\nどこで立ち止まり、そこからどの登場人物を見るかがグループごとに異なるため、\n物語は**k|全6パターン**あります。\n**y|何度でもご参加いただけます**。\n別の相手や関係を選ぶと、違う物語をたどれます。', frame: true },
 ].map((p, i) => ({ ...p, no: String(i + 1).padStart(2, '0') }));
 
 // 体験の流れ（2026-12-13「体験の進め方」と「当日の流れ」を1本に。文は原稿のまま）。
@@ -141,13 +141,13 @@ const ticketRows = [
   { k: '販売期間', s: '**y|各回の集合時刻の3時間前まで**' },
   { k: '販売方法', s: 'チケットサイトでの日時指定・先着順' },
   // 2026-12-13 ユーザー指定の文（強調だけ付けた）
-  { k: 'グッズ', s: 'グッズは当日現地にて**k|PayPay**でのみご購入いただけます。' },
+  { k: 'グッズ', s: 'グッズは当日現地にて**k|PayPay**でのみ\nご購入いただけます。' },
 ];
 
 const access = [
-  { k: 'アクセス', s: '東京メトロ有楽町線「東池袋駅」6・7番出口、または各線「池袋駅」35番出口から地下通路でサンシャインシティへ。' },
-  { k: '集合場所', s: 'サンシャイン水族館の通常の受付にお集まりください。' },
-  { k: '移動の注意', s: 'サンシャインシティ館内は広く、水族館までの移動に時間がかかります。**w|時間に余裕を持ってお越しください**。' },
+  { k: 'アクセス', s: '東京メトロ有楽町線「東池袋駅」6・7番出口、\nまたは各線「池袋駅」35番出口から地下通路でサンシャインシティへ。' },
+  { k: '集合場所', s: 'サンシャイン水族館の\n通常の受付にお集まりください。' },
+  { k: '移動の注意', s: 'サンシャインシティ館内は広く、\n水族館までの移動に時間がかかります。\n**w|時間に余裕を持ってお越しください**。' },
 ];
 
 type Row = { k?: string; s: string; todo?: string };
@@ -175,7 +175,7 @@ const notices: { t: string; rows: Row[] }[] = [
     { k: '着信と通知', s: '開始前に、機内モードかおやすみモードにしていただきます（Bluetoothイヤホンは機内モードでもつながります）。' },
   ] },
   { t: '持ち物・服装・荷物', rows: [
-    { k: '必ずお持ちください', s: '充電されたスマートフォンとイヤホン（有線・Bluetoothどちらでも可）を、お一人様1つずつ。**w|ない場合は体験に参加できません**。スマートフォンの貸し出しはありません。' },
+    { k: '必ずお持ちください', s: '充電されたスマートフォンとイヤホン\n（有線・Bluetoothどちらでも可）を、\nお一人様1つずつ。\n**w|ない場合は体験に参加できません**。\nスマートフォンの貸し出しはありません。' },
     { k: '服装・靴', s: '歩きやすい靴でお越しください。2〜3月の夜は冷えるため、屋外エリアを通る場合に備えて上着をお持ちください。' },
     { k: '荷物', s: '会場ではお荷物をお預かりできません。大きな荷物はお控えいただきますようお願いいたします。' },
   ] },
@@ -195,7 +195,7 @@ const notices: { t: string; rows: Row[] }[] = [
     { s: 'ほかの参加者の体験を妨げる行為があった場合、退場をお願いすることがあります。参加費の返金はありません。' },
   ] },
   { t: '撮影・録音・SNS', rows: [
-    { k: '撮影・録音', s: '体験中の撮影は、**y|フラッシュを使わなければ可能**です。録音はご遠慮ください。' },
+    { k: '撮影・録音', s: '**w|体験中の撮影は禁止です**。\n録音はご遠慮ください。' },
     { k: 'ネタバレの範囲', s: 'このページの「あらすじ」に書かれている内容までは投稿できます。' },
     { k: '感想の投稿', s: '歓迎します。公式ハッシュタグは\n**k|#水族館とさかさまの月** です。' },
   ] },
@@ -389,7 +389,6 @@ ul,ol{padding:0;list-style:none}
 .mk-b{padding-bottom:0;background:none;font-size:1.08em;text-shadow:var(--glow-s)}
 .mk-w{padding-bottom:0;background:none;color:#ffe7a0}
 .mk-k{display:inline-block;margin:0 .3em;padding:0 .75em;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(255,255,255,.1);line-height:1.7;letter-spacing:.08em;white-space:nowrap;box-shadow:0 0 9px rgba(255,255,255,.28),inset 0 0 7px rgba(255,255,255,.14)}
-.mk-d{padding-bottom:0;background:none;-webkit-text-emphasis:filled dot #ffe08a;text-emphasis:filled dot #ffe08a;-webkit-text-emphasis-position:over right;text-emphasis-position:over right}
 
 /* 未確定（原稿の🟥）の印。本公開前に MARK_TBD=false で消える。ピンクは使わない */
 .tbd{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--tbd);color:#231a00;font:600 10px/1.6 var(--min);letter-spacing:.06em;vertical-align:2px;white-space:nowrap;text-shadow:none;-webkit-text-stroke:0}
@@ -439,15 +438,15 @@ ul,ol{padding:0;list-style:none}
 .you{margin:0 0 34px}
 .you-p{margin-top:14px;font-size:14.5px;line-height:2.05;text-wrap:pretty}
 /* 1行に収める文（いまは15字。字数を変えたら割る数も直す）。画面の幅から文字の大きさを決める（.wrap の左右の余白 24px×2 を引いた幅 ÷ 23.6） */
-.you-one{display:block;white-space:nowrap;letter-spacing:.04em;font-size:min(1em,calc((min(100vw,560px) - 48px) / 16))}
-.pick{display:grid;justify-items:center;gap:10px;margin:20px 0 22px;padding:20px 12px 18px;border:1px solid var(--line);background:rgba(255,255,255,.07)}
-.pick-g{display:grid;grid-template-columns:3.4em auto;align-items:center;gap:12px}
-.pick-k{font:400 12px/1 var(--min);letter-spacing:.3em;opacity:.85;white-space:nowrap}
-.pick-v{display:flex;gap:8px}
+.you-one{display:block;margin-top:2.05em;white-space:nowrap;letter-spacing:.04em;font-weight:600;font-size:min(1em,calc((min(100vw,560px) - 48px) / 16))}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);align-items:center;gap:10px 12px;margin:20px 0 22px;padding:20px 12px 18px;border:1px solid var(--line);background:rgba(255,255,255,.07)}
+.pick-g{display:contents}
+.pick-k{grid-column:2;font:400 12px/1 var(--min);letter-spacing:.3em;opacity:.85;white-space:nowrap}
+.pick-v{grid-column:3;justify-self:center;display:flex;gap:8px}
 .pick-v i{padding:8px 13px 8px 14px;border:1px solid rgba(255,255,255,.8);border-radius:999px;font:500 15px/1.2 var(--min);font-style:normal;letter-spacing:.1em;white-space:nowrap;box-shadow:0 0 10px rgba(255,255,255,.3),inset 0 0 8px rgba(255,255,255,.16);animation:sixp 3.6s ease-in-out calc(var(--n) * .3s) infinite}
-.pick-x{font:400 15px/1 var(--min);opacity:.8}
-.pick-eq{margin-top:4px;padding-top:12px;border-top:1px solid var(--line);width:100%;text-align:center;font:500 13px/1 var(--min);letter-spacing:.28em;text-shadow:var(--glow-s)}
-@media (max-width:359px){.pick-v i{padding:7px 9px 7px 10px;font-size:14px}.pick-g{gap:8px}}
+.pick-x{grid-column:3;justify-self:center;font:400 15px/1 var(--min);opacity:.8}
+.pick-eq{grid-column:1/-1;margin-top:4px;padding-top:12px;border-top:1px solid var(--line);width:100%;text-align:center;font:500 13px/1 var(--min);letter-spacing:.28em;text-shadow:var(--glow-s)}
+@media (max-width:359px){.pick-v i{padding:7px 9px 7px 10px;font-size:14px}.pick{column-gap:8px}}
 @media (prefers-reduced-motion:reduce){.pick-v i{animation:none}}
 
 /* どんな体験？：聴く・歩く・会う */
@@ -493,7 +492,7 @@ ul,ol{padding:0;list-style:none}
 .app-dl svg{animation:dl 1.6s ease-in-out infinite}
 @keyframes dl{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
 .app-k{display:inline-block;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:12px;line-height:2;letter-spacing:.2em}
-.app-h{position:relative;margin:18px -16px 0;padding:12px 16px;background:rgba(255,255,255,.8);color:var(--pink-t);font:600 clamp(18px,5.4vw,23px)/1.6 var(--min);letter-spacing:.12em}
+.app-h{position:relative;margin:18px -16px 0;padding:15px 16px;background:rgba(255,255,255,.8);color:var(--pink-t);font:600 clamp(18px,5.4vw,23px)/1.32 var(--min);letter-spacing:.12em}
 .app-t{margin-top:18px;font-size:clamp(12.5px,3.6vw,14px);line-height:2}
 .app-os{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}
 .app-os i{font-style:normal;font-size:11.5px;letter-spacing:.14em;opacity:.85}
@@ -585,12 +584,8 @@ ul,ol{padding:0;list-style:none}
 .pt-s{margin-top:6px;font-size:14px;line-height:1.95;text-wrap:pretty}
 /* 04「全6パターン」：強みとして少し目立たせる（白の薄い板＋6つの丸。ピンクは使わない） */
 .pts li.pt-f{margin:14px -12px 0;padding:22px 12px;border:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.07)}
-.pt-six{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px}
-.pt-six i{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(255,255,255,.8);border-radius:50%;font:400 14px/1 var(--min);font-style:normal;letter-spacing:0;box-shadow:0 0 10px rgba(255,255,255,.35),inset 0 0 8px rgba(255,255,255,.18);animation:sixp 3.6s ease-in-out calc(var(--n) * .3s) infinite}
-.pt-six span{margin-left:4px;font:400 11px/1 var(--min);letter-spacing:.24em;opacity:.85}
 @media (max-width:359px){.pt-f .pt-t{font-size:15px;letter-spacing:.04em}}
 @keyframes sixp{0%,70%,100%{background:transparent}20%{background:rgba(255,255,255,.28)}}
-@media (prefers-reduced-motion:reduce){.pt-six i{animation:none}}
 
 /* 体験の流れ（進め方と当日の流れを1本に。線が上から引かれ、点が順に灯る） */
 .fl-note{margin-bottom:18px;text-align:center;font-size:12.5px}
@@ -819,7 +814,7 @@ ul,ol{padding:0;list-style:none}
       <div class="you">
         {YOU.map((y) => (
           <>
-            <p class="you-p fi"><Tx s={y.s} mark={MARK_TBD} />{'one' in y && <span class="you-one">{y.one.split('**').map((t, i) => (i % 2 ? <span class="mk mk-d">{t}</span> : t))}</span>}{'after' in y && <Tx s={y.after} mark={MARK_TBD} />}</p>
+            <p class="you-p fi"><Tx s={y.s} mark={MARK_TBD} />{'one' in y && <span class="you-one">{y.one}</span>}{'after' in y && <Tx s={y.after} mark={MARK_TBD} />}</p>
             {'pick' in y && (
               <div class="pick fi a-z" role="img" aria-label="相手は彼・彼女の2通り、関係は初恋・家族・親友の3通り。あわせて全6パターン">
                 {PICK.map((g, gi) => (
@@ -861,7 +856,7 @@ ul,ol{padding:0;list-style:none}
       <Head id="point" />
       <ol class="pts">
         {points.map((p, i) => (
-          <li class={`fi ${i % 2 ? 'a-r' : 'a-l'}${'six' in p ? ' pt-f' : ''}`}><span class="pt-no" aria-hidden="true">{p.no}</span><div><h3 class="pt-t"><J t={p.t} /></h3><p class="pt-s"><Tx s={p.s} mark={MARK_TBD} /></p>{'six' in p && <p class="pt-six" aria-hidden="true">{[1, 2, 3, 4, 5, 6].map((n) => <i style={`--n:${n}`}>{n}</i>)}<span>6 PATTERNS</span></p>}</div></li>
+          <li class={`fi ${i % 2 ? 'a-r' : 'a-l'}${'frame' in p ? ' pt-f' : ''}`}><span class="pt-no" aria-hidden="true">{p.no}</span><div><h3 class="pt-t"><J t={p.t} /></h3><p class="pt-s"><Tx s={p.s} mark={MARK_TBD} /></p></div></li>
         ))}
       </ol>
     </div>
