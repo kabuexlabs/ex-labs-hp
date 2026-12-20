@@ -222,7 +222,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/guide/shinrisen-game/': '2026-09-08',
     '/guide/madamis-nazotoki-chigai/': '2026-09-15',
     '/guide/yougo/': '2026-09-05',
-    '/works/': '2026-10-29',
+    '/works/': '2026-12-20',
     '/guide/shuyu-event/': '2026-11-27',
     '/guide/shinrisen/': '2026-11-03',
     '/guide/sankagata-event/': '2026-11-03',

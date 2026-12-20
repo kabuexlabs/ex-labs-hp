@@ -30,8 +30,25 @@ const lastDateOf = (workId: string, fallback?: string) => eventsData.occurrences
 // soldout: true で「完売」を表示（主催からの連絡で設定。公演データ src/data/events/occurrences.ts の空席状態も同じにする）
 const firstDateOf = (workId: string, fallback: string) => eventsData.occurrences.filter((o) => o.workId === workId && o.published && o.eventStatus !== 'cancelled').map((o) => o.date).sort()[0] ?? fallback;
 // region：東京・埼玉・京都など（2026-10-22 予約促進：トップで地域を明記し、「公演詳細」と「日程・空席」のリンクを分ける）。ticketUrl は予約サイト（空席はそこで確認）
-const allEvents: { title: string; host: string; place: string; desc: string; url: string; img: string; w: number; h: number; until?: string; soldout?: boolean; from?: string; period?: string; venueTag?: string; region?: string; ticketUrl?: string }[] = [
+const allEvents: { title: string; host: string; place: string; desc: string; url: string; img: string; w: number; h: number; until?: string; soldout?: boolean; from?: string; period?: string; venueTag?: string; region?: string; ticketUrl?: string; saleUnconfirmed?: boolean }[] = [
   // from（初日）が未来のものは「近日公開」枠に出し、初日になったら自動で「現在実施中」へ移る
+  {
+    // 2026-12-20 ユーザー指示でトップに掲載（実績にも載せる）。日付・会場・題名は公式ページ /sunshine/ と同じ（変えるときは両方）
+    title: '午前零時の幻想集 第二夜「水族館とさかさまの月」',
+    host: 'ex Labs企画',
+    region: '東京',
+    ticketUrl: 'https://escape.id/gensou-org/e-sunshine/',
+    // 販売が始まっているかをこの環境から確認できていないので、「予約受付中」の表示は出さない（確認できたら外す）
+    saleUnconfirmed: true,
+    place: 'サンシャイン水族館（東京・池袋）',
+    desc: '閉館後の\u200bサンシャイン水族館で、\u200b耳元で語られる言葉に導かれて\u200b館内を巡る\u200b物語体験。',
+    url: 'https://kabuexlabs.com/sunshine/',
+    img: '/assets/events/gensou2-kv.webp',
+    w: 880, h: 1249,
+    from: '2027-02-14',
+    until: '2027-03-19',
+    period: '2027年2月14日〜3月19日の全10日間',
+  },
   {
     title: '午前零時の幻想集 第一夜「草陰の夢」',
     host: 'ex Labs企画',
@@ -105,6 +122,8 @@ const liveEvents = allEvents.filter((e) => (!e.until || e.until >= todayJst) && 
 // marquee. 1段構成（8社）。
 const partnersRow1: { name: string; logo: string; h?: number }[] = [
   { name: 'セガサミーホールディングス', logo: '/assets/partners/segasammy.webp', h: 40 },
+  // 2026-12-20 ユーザー指示で追加。Drive「サンシャイン水族館 ロゴ」の aqua_logo_a（支給データの色・形・余白は変えない）
+  { name: 'サンシャイン水族館', logo: '/assets/partners/sunshine-aquarium.webp', h: 52 },
   { name: 'Skyland Ventures', logo: '/assets/partners/skylandventures.webp', h: 64 },
   { name: 'COEN', logo: '/assets/partners/coen.webp', h: 40 },
   { name: 'MAISON MARC', logo: '/assets/partners/maisonmarc.webp', h: 46 },
@@ -145,6 +164,8 @@ const liveCards = liveEvents.map((e) => ({ ...e, desc: e.desc.replace(/​/g, ''
 // img が空の実績（テレビ番組など、使える画像がないもの）は文字だけのパネルで出す。外部サイトへのリンクは linkLabel を付けて別タブで開く
 const works: { img: string; cat: string; client: string; title: string; desc: string; tag?: string; href?: string; linkLabel?: string }[] = [
   { img: '', cat: 'ミステリー企画', client: '日本テレビ', title: '金曜ミステリークラブ!!!', desc: '日本テレビの番組『金曜ミステリークラブ!!!』（毎週金曜19時）に、ミステリー企画で参画しました。', tag: 'テレビ番組', href: 'https://www.ntv.co.jp/friday-mystery/', linkLabel: '番組公式サイト' },
+  // 2026-12-20 ユーザー指示で実績にも掲載。最終日（2027-03-19）を過ぎたら、文を過去形に自動で切り替える
+  { img: '/assets/events/gensou2-kv.webp', cat: '企画', client: 'サンシャイン水族館（東京・池袋）', title: '午前零時の幻想集 第二夜「水族館とさかさまの月」', desc: `閉館後のサンシャイン水族館で、耳元で語られる言葉に導かれて館内を巡る物語体験。2027年2月14日〜3月19日の全10日間${todayJst > '2027-03-19' ? 'に開催しました。' : 'に開催します。'}`, tag: todayJst > '2027-03-19' ? '水族館で開催' : '2027年2月〜3月に開催', href: '/sunshine/' },
   { img: '/assets/events/gensou-kv.webp', cat: '企画・主催', client: '夢の島熱帯植物館（東京都）', title: '午前零時の幻想集 第一夜「草陰の夢」', desc: '東京都の夢の島熱帯植物館で、夜の館内を巡りながら物語を体験するイマーシブ公演を開催。2026年11月5日〜22日。', tag: '公共施設で開催｜東京都の熱帯植物館', href: '/gensou/' },
   { img: '/assets/events/7th-composition-kv.webp', cat: '企画・主催', client: '京都市京セラ美術館（京都市）', title: '7枚目のコンポジション', desc: '京都市京セラ美術館で、絵画を鑑賞しながら物語に巻き込まれていく60分の絵画×イマーシブ体験を開催。2026年11月21日〜23日。', tag: '公共施設で開催｜京都市の美術館', href: '/taikenbizyutu/7th-composition/' },
   { img: '/assets/events/uwasabanashi-case2-kv.webp', cat: '企画・主催', client: '埼玉県さいたま市の一軒家', title: 'ウワサバナシ調査委員会 case2「言祝ぎの家」', desc: '実際の一軒家を探索し、住人との会話や調査報告を通じて真相に迫るイマーシブホラー・ミステリー。2026年10月23日〜11月3日の公演。', tag: '全公演完売', href: '/uwasabanashi/kotohogi/' },
@@ -274,7 +295,7 @@ const railStyle = (gtc: string, gap: string, col: string, mt?: string) => `--gtc
           </a>
           <div>
             <p class="xt-ev-org"><span class="x-bl">{e.region && <strong class="xt-ev-rg">{e.region}</strong>}{e.host}</span><span class="x-bl">開催地：{e.place}{e.until === todayJst && '｜本日最終日'}</span></p>
-            {e.soldout ? <p class="xt-ev-so is-big">完売</p> : e.ticketUrl && <p class="xt-ev-so">開催中・予約受付中<span class="xt-ev-so-n">空席は予約サイトで確認</span></p>}
+            {e.soldout ? <p class="xt-ev-so is-big">完売</p> : e.ticketUrl && !e.saleUnconfirmed && <p class="xt-ev-so">開催中・予約受付中<span class="xt-ev-so-n">空席は予約サイトで確認</span></p>}
             {e.venueTag && <p class="xt-ev-pub"><span class="k">公共施設で開催</span><span class="v">{e.venueTag}</span></p>}
             <h3 class="xt-ev-t"><a href={e.url} data-track="show" data-show={e.id} data-place="home-now">{e.title}</a></h3>
             <p class="xt-ev-d"><Cls text={e.desc} emph={false} /></p>
@@ -300,7 +321,7 @@ const railStyle = (gtc: string, gap: string, col: string, mt?: string) => `--gtc
                 <p class="xt-ev-org"><span class="x-bl">{e.region && <strong class="xt-ev-rg">{e.region}</strong>}{e.host}</span><span class="x-bl">開催地：{e.place}</span></p>
                 {e.soldout && <p class="xt-ev-so is-big">完売</p>}
                 {e.venueTag && <p class="xt-ev-pub"><span class="k">公共施設で開催</span><span class="v">{e.venueTag}</span></p>}
-                <p class="xt-ev-so is-soon">開催｜{e.period}{!e.soldout && e.ticketUrl && '｜予約受付中'}</p>
+                <p class="xt-ev-so is-soon">開催｜{e.period}{!e.soldout && e.ticketUrl && !e.saleUnconfirmed && '｜予約受付中'}</p>
                 <h3 class="xt-ev-t"><a href={e.url} data-track="show" data-show={id} data-place="home-soon">{e.title}</a></h3>
                 <p class="xt-ev-d"><Cls text={e.desc.replace(/\u200b/g, '')} emph={false} /></p>
                 <p class="xt-ev-links"><a href={e.url} class="xt-ev-link" data-track="show" data-show={id} data-place="home-soon">公演詳細 →</a>{!e.soldout && e.ticketUrl && <a href={e.ticketUrl} class="xt-ev-link is-ticket" target="_blank" rel="noopener" data-track="ticket" data-show={id} data-place="home-body">日程・空席を見る ↗</a>}</p>
