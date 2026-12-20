@@ -13,6 +13,7 @@ import { jstDateString } from '../lib/thisWeek';
 import { mediaItems } from '../data/media';
 import { findLinkPreviewTarget } from '../lib/linkPreview';
 import LinkPreviewScript from '../components/LinkPreviewScript.astro';
+import { jsonLd } from '../lib/microcms';
 
 // メディア掲載の告知（ヒーロー下）と会社欄の掲載一覧。最優先の掲載は src/data/media.ts の先頭
 const topMedia = mediaItems[0];
@@ -119,53 +120,42 @@ const upcomingEvents = allEvents.filter((e) => e.from && e.from > todayJst).sort
 const liveEvents = allEvents.filter((e) => (!e.until || e.until >= todayJst) && !upcomingEvents.includes(e));
 
 // お取引先、ご協力企業様 — client/partner company logos shown above the 展開団体
-// marquee. 1段構成（8社）。
+// marquee. 1段構成（5社）。2026-12-20 ユーザー指示で SHINKUKAN・Thermal Climb Studio Fuji・COEN・Party を外した（戻さない）。
 const partnersRow1: { name: string; logo: string; h?: number }[] = [
   { name: 'セガサミーホールディングス', logo: '/assets/partners/segasammy.webp', h: 40 },
   // 2026-12-20 ユーザー指示で追加。Drive「サンシャイン水族館 ロゴ」の aqua_logo_a（支給データの色・形・余白は変えない）
   { name: 'サンシャイン水族館', logo: '/assets/partners/sunshine-aquarium.webp', h: 52 },
   { name: 'Skyland Ventures', logo: '/assets/partners/skylandventures.webp', h: 64 },
-  { name: 'COEN', logo: '/assets/partners/coen.webp', h: 40 },
   { name: 'MAISON MARC', logo: '/assets/partners/maisonmarc.webp', h: 46 },
-  { name: 'Party', logo: '/assets/partners/party.webp', h: 50 },
   { name: 'Sally', logo: '/assets/partners/sally.webp', h: 44 },
-  { name: 'Thermal Climb Studio Fuji', logo: '/assets/partners/thermalclimb.webp', h: 60 },
-  { name: 'SHINKUKAN', logo: '/assets/partners/shinkukan.webp', h: 70 },
 ];
 // -50% で1周するよう2つ並べる。マーキーは白いカードの中（表示幅は最大でも約800px）で、1組の幅がそれより広いため2つで足りる。
 // 4つ並べていた頃は帯の幅が5,000px超になり、iPhone の Safari で帯ごと描画されないことがあった。
 const partnerRow1Items = Array(2).fill(partnersRow1).flat();
 
-// 展開団体 — self-run labels/communities shown in the About marquee.
-// Add `logo: '/assets/groups/xxx.png'` to an entry to show an image
-// instead of the text name; `h` tunes the display height (px) since
-// the logos have very different aspect ratios.
-const groups: { name: string; logo?: string; h?: number }[] = [
-  { name: 'ANAVKEY（アナアキー）', logo: '/assets/groups/anavkey.webp', h: 44 },
-  { name: 'HACKTALE', logo: '/assets/groups/hacktale.png', h: 34 },
-  { name: 'UNLIMITED MYSTERY（東大マーダーミステリーサークル）', logo: '/assets/groups/unlimited-mystery.webp', h: 48 },
-  { name: '体験する美術館', logo: '/assets/groups/taiken-bijutsukan.png', h: 72 },
-  { name: '午前零時の幻想集', logo: '/assets/groups/gozen-reiji-gensou.webp', h: 76 },
-  { name: 'ウワサバナシ調査委員会', logo: '/assets/groups/uwasabanashi.webp', h: 62 },
-  { name: 'IMMERSIVE ILLUSION（イマーシブイリュージョン）', logo: '/assets/groups/immersive-illusion.webp', h: 58 },
-  { name: 'myagare（舞やがれ）', logo: '/assets/groups/myagare.webp', h: 60 },
-  { name: 'ANATOR', logo: '/assets/groups/anator.webp', h: 40 },
-  { name: '体験型取調室 FACTROOM', logo: '/assets/groups/factroom.webp', h: 74 },
-];
-// お取引先と同じく2つ並べる（1組の幅が表示幅より広いので、つなぎ目は見えない）
-const marqueeItems = Array(2).fill(groups).flat();
 
 // ---- 2026-09 リニューアル：表示用の整形 ----
 const liveCards = liveEvents.map((e) => ({ ...e, desc: e.desc.replace(/​/g, ''), id: e.url.split('/').filter(Boolean).pop() ?? 'event' }));
 
+// トップの「よくある質問」（2026-12-20 追加。AI 検索と、読み方での検索〈イーエックスラボ／いーえっくすらぼ〉への答え）。
+// 内容は public/llms.txt の「よくある質問」と同じ事実だけを使う。数字を変えるときは両方そろえる
+const homeFaqs = [
+  { q: '株式会社ex Labsは何をしている会社ですか？', a: '謎解き・マーダーミステリー（マダミス）・頭脳戦・イマーシブなど、体験型エンターテインメントの企画・制作・集客・運営を一貫して行う制作会社です。自社主催の公演と、商業施設・店舗・ブランド・企業など法人向けの制作の両方を行っています。' },
+  { q: '「ex Labs」は何と読みますか？', a: '「イーエックスラボ」と読みます。ひらがなでは「いーえっくすらぼ」です。「exラボ」「exLabs」と書かれることもありますが、いずれも株式会社ex Labsのことです。' },
+  { q: 'どんな実績がありますか？', a: '累計コンテンツ体験者数は15,000人を超えています。渋谷サクラステージ全体を周遊する「ウワサバナシ調査委員会」と、閉館後の夢の島熱帯植物館で行った「午前零時の幻想集」は日本経済新聞に掲載されました。都内4会場・全10公演の「東京都頭脳王決定戦 2026」は全公演のチケットが完売しました。' },
+  { q: '制作を依頼すると、費用と準備期間はどのくらいですか？', a: '費用の目安は、マダミス制作がシナリオのみで数十万円台から、イマーシブ制作が1空間型で数十万円台から、施設や街の周遊型で数百万円規模です。有料チケット型のイベントでは、初期費用0円のレベニューシェア型も選べます。準備期間は、既存コンテンツの導入で2〜4週間、オリジナル制作で1〜3ヶ月が目安です。相談と見積もりは無料です。' },
+  { q: '東京以外でも依頼できますか？', a: 'できます。企画・制作はリモートで進められ、当日の運営も全国の会場に対応しています。2026年には京都市やさいたま市でも公演を行いました。' },
+];
+const homeFaqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+
 // 主な実績（トップはデザイン確定版の7件）
-// 先頭（いちばん左）は日本テレビ『金曜ミステリークラブ!!!』（画像は番組公式サイトのリンクプレビュー）。続けて2026年秋の公演（幻想集・7枚目のコンポジション・ウワサバナシcase2）を実績として強めに出す。
+// 先頭（いちばん左）はサンシャイン水族館の公演（2026-12-20 ユーザー指示）、次が日本テレビ『金曜ミステリークラブ!!!』（画像は番組公式サイトのリンクプレビュー）。続けて2026年秋の公演（幻想集・7枚目のコンポジション・ウワサバナシcase2）を実績として強めに出す。
 // tag：公共施設での開催・完売など、ひと目で伝えたい事実（夢の島熱帯植物館は東京都、京都市京セラ美術館は京都市の施設）
 // img が空の実績（テレビ番組など、使える画像がないもの）は文字だけのパネルで出す。外部サイトへのリンクは linkLabel を付けて別タブで開く
 const works: { img: string; cat: string; client: string; title: string; desc: string; tag?: string; href?: string; linkLabel?: string }[] = [
-  { img: '', cat: 'ミステリー企画', client: '日本テレビ', title: '金曜ミステリークラブ!!!', desc: '日本テレビの番組『金曜ミステリークラブ!!!』（毎週金曜19時）に、ミステリー企画で参画しました。', tag: 'テレビ番組', href: 'https://www.ntv.co.jp/friday-mystery/', linkLabel: '番組公式サイト' },
-  // 2026-12-20 ユーザー指示で実績にも掲載。最終日（2027-03-19）を過ぎたら、文を過去形に自動で切り替える
+  // 2026-12-20 ユーザー指示で実績にも掲載し、いちばん左（先頭）に置く。最終日（2027-03-19）を過ぎたら、文を過去形に自動で切り替える
   { img: '/assets/events/gensou2-kv.webp', cat: '企画', client: 'サンシャイン水族館（東京・池袋）', title: '午前零時の幻想集 第二夜「水族館とさかさまの月」', desc: `閉館後のサンシャイン水族館で、耳元で語られる言葉に導かれて館内を巡る物語体験。2027年2月14日〜3月19日の全10日間${todayJst > '2027-03-19' ? 'に開催しました。' : 'に開催します。'}`, tag: todayJst > '2027-03-19' ? '水族館で開催' : '2027年2月〜3月に開催', href: '/sunshine/' },
+  { img: '', cat: 'ミステリー企画', client: '日本テレビ', title: '金曜ミステリークラブ!!!', desc: '日本テレビの番組『金曜ミステリークラブ!!!』（毎週金曜19時）に、ミステリー企画で参画しました。', tag: 'テレビ番組', href: 'https://www.ntv.co.jp/friday-mystery/', linkLabel: '番組公式サイト' },
   { img: '/assets/events/gensou-kv.webp', cat: '企画・主催', client: '夢の島熱帯植物館（東京都）', title: '午前零時の幻想集 第一夜「草陰の夢」', desc: '東京都の夢の島熱帯植物館で、夜の館内を巡りながら物語を体験するイマーシブ公演を開催。2026年11月5日〜22日。', tag: '公共施設で開催｜東京都の熱帯植物館', href: '/gensou/' },
   { img: '/assets/events/7th-composition-kv.webp', cat: '企画・主催', client: '京都市京セラ美術館（京都市）', title: '7枚目のコンポジション', desc: '京都市京セラ美術館で、絵画を鑑賞しながら物語に巻き込まれていく60分の絵画×イマーシブ体験を開催。2026年11月21日〜23日。', tag: '公共施設で開催｜京都市の美術館', href: '/taikenbizyutu/7th-composition/' },
   { img: '/assets/events/uwasabanashi-case2-kv.webp', cat: '企画・主催', client: '埼玉県さいたま市の一軒家', title: 'ウワサバナシ調査委員会 case2「言祝ぎの家」', desc: '実際の一軒家を探索し、住人との会話や調査報告を通じて真相に迫るイマーシブホラー・ミステリー。2026年10月23日〜11月3日の公演。', tag: '全公演完売', href: '/uwasabanashi/kotohogi/' },
@@ -269,13 +259,10 @@ const railStyle = (gtc: string, gap: string, col: string, mt?: string) => `--gtc
     <p class="xt-about-note"><Cls text="設立からの期間はまだ長くありませんが、複数の上場企業様とのお取引実績を有しており、セガサミーホールディングス様からのご出資もいただいております。" emph={false} /></p>
 
     <p class="xt-mq-label" style="margin-top:56px"><Ph list={['お取引先、', 'ご協力企業様']} /></p>
-    <div class="xt-mq-wrap"><div class="x-mq" style="--dur:20s">
+    <div class="xt-mq-wrap"><div class="x-mq" style="--dur:13s">
       {partnerRow1Items.map((p, i) => <div class="xt-mq-cell"><img src={p.logo} alt={i < partnersRow1.length ? p.name : ''} loading="eager"></div>)}
     </div></div>
-    <p class="xt-mq-label" style="margin-top:36px">展開団体</p>
-    <div class="xt-mq-wrap"><div class="x-mq is-rev" style="--dur:30s">
-      {marqueeItems.map((g, i) => <div class="xt-mq-cell is-round"><img src={g.logo} alt={i < groups.length ? g.name : ''} loading="eager"></div>)}
-    </div></div>
+    {/* 「展開団体」のロゴの帯は 2026-12-20 のユーザー指示で削除（会社概要ページの「展開レーベル」には残っている） */}
   </div>
 </section>
 
@@ -515,11 +502,26 @@ const railStyle = (gtc: string, gap: string, col: string, mt?: string) => `--gtc
   </div>
 </section>
 
+<section id="faq" class="xt-pad16">
+  <div style="max-width:880px;margin:0 auto">
+    <SecHead en="FAQ" size="top" ja="よくある質問" />
+    <script type="application/ld+json" set:html={jsonLd(homeFaqLd)} />
+    <div class="xt-faq">
+      {homeFaqs.map((f) => (
+        <details>
+          <summary><span class="xt-faq-k">Q</span><span class="xt-faq-q"><Cls text={f.q} emph={false} /></span><span class="x-faq-plus" aria-hidden="true">+</span></summary>
+          <div class="xt-faq-a"><span class="xt-faq-k is-a">A</span><p><Cls text={f.a} emph={false} /></p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
 <section class="xt-pad16">
   <div style="max-width:880px;margin:0 auto">
     <SecHead en="Company" size="top" />
     <div class="xt-co">
-      <div class="xt-co-r"><p class="xt-co-k">法人名</p><p class="xt-co-v">株式会社ex Labs</p></div>
+      <div class="xt-co-r"><p class="xt-co-k">法人名</p><p class="xt-co-v">株式会社ex Labs<span class="xt-co-yomi">読み：イーエックスラボ（いーえっくすらぼ）</span></p></div>
       <div class="xt-co-r"><p class="xt-co-k">代表者</p><p class="xt-co-v"><a href="/company/iida-yuki/" style="border-bottom:1px solid">飯田 雄貴</a></p></div>
       <div class="xt-co-r"><p class="xt-co-k">所在地</p><p class="xt-co-v" style="line-height:1.7"><span class="x-c">東京都新宿区西新宿3-3-13</span> <span class="x-c">西新宿水間ビル2F</span></p></div>
       <div class="xt-co-r is-last"><p class="xt-co-k">メディア掲載</p>
@@ -700,6 +702,18 @@ const railStyle = (gtc: string, gap: string, col: string, mt?: string) => `--gtc
 .xt-co-r.is-last{border-bottom:0;padding-bottom:0}
 .xt-co-k{margin:0;font-weight:700;font-size:17px}
 .xt-co-v{margin:14px 0 0;font-size:19px}
+.xt-co-yomi{display:block;margin-top:6px;font-size:13px;letter-spacing:.06em;opacity:.85}
+.xt-faq{margin-top:44px;display:grid;gap:10px}
+.xt-faq details{background:var(--x-panel)}
+.xt-faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:22px clamp(18px,3vw,28px)}
+.xt-faq summary::-webkit-details-marker{display:none}
+.xt-faq-k{white-space:nowrap;font-family:var(--x-en);font-size:24px;line-height:1;color:var(--x-lime)}
+.xt-faq-k.is-a{color:#fff}
+.xt-faq-q{font-family:var(--x-min);font-weight:700;font-size:clamp(15px,2vw,17px);line-height:1.7}
+.xt-faq .x-faq-plus{font-size:18px;line-height:1}
+.xt-faq-a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:20px clamp(18px,3vw,28px) 26px;border-top:1px solid rgba(255,255,255,.2)}
+.xt-faq-a p{margin:0;font-size:15px;line-height:1.95}
+@media(max-width:360px){.xt-faq summary{gap:12px;padding:20px 14px}.xt-faq-a{gap:12px;padding:18px 14px 24px}}
 .xt-co-media{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:16px;line-height:1.7}
 @media(max-width:360px){.xt-perf-pills span{padding:9px 14px;font-size:13px}.xt-card{padding-left:16px;padding-right:16px}.xt-model-c{padding:24px 16px}.xt-model{padding:24px 18px}}
 @media(max-width:400px){.xt-biz-c{padding:24px 18px}.xt-biz-c p{font-size:16px}}
