@@ -29,3 +29,41 @@
   fit();
   if (document.fonts) document.fonts.ready.then(fit);
 })();
+
+// キャスト一覧の名前を押すと、下のスケジュールがその人の出演回だけになる（元の schedule.js の動き）。
+// 2026-12-21 ユーザー指示を受けて、絞り込んでいることが分かるようにした：
+//  - スケジュールの上に「◯◯さんの出演回（N公演）」と「全員の日程に戻す」を出す
+//  - キャスト一覧の押した名前と、表の中のその人の名前に色を付ける
+(() => {
+  const person = document.querySelector('#person');
+  const dates = document.querySelector('#dates');
+  if (!person || !dates) return;
+  const bar = document.createElement('div');
+  bar.className = 'cast-filter';
+  bar.hidden = true;
+  bar.innerHTML = '<p><b></b>さんの出演回<span></span></p><button type="button">全員の日程に戻す</button>';
+  dates.before(bar);
+  bar.querySelector('button').addEventListener('click', () => {
+    person.value = '';
+    person.dispatchEvent(new Event('change'));
+  });
+  function mark() {
+    const name = person.value;
+    const shown = dates.querySelectorAll('.casting').length;
+    bar.hidden = !name;
+    if (name) {
+      bar.querySelector('b').textContent = name;
+      bar.querySelector('span').textContent = shown ? `（${shown}公演）` : '';
+    }
+    for (const a of document.querySelectorAll('#people a')) {
+      if (a.textContent === name) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+    for (const role of dates.querySelectorAll('.role')) {
+      role.classList.toggle('is-picked', !!name && role.lastChild && role.lastChild.textContent.trim() === name);
+    }
+  }
+  new MutationObserver(mark).observe(dates, { childList: true });
+  person.addEventListener('change', mark);
+  mark();
+})();
