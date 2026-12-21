@@ -76,9 +76,10 @@ summary,dt,.staff-paper dd{font-weight:700}
   background:linear-gradient(100deg,transparent,#ffffffe6,transparent);transform:skewX(-20deg);
   animation:buy-shine 3.2s ease-in-out infinite;
 }
-.buy-float:hover{transform:translateY(-2px);background:#ff79b2}
+/* スマホでは押したあとに :hover が残ってピンクのままになるので、マウスのある端末だけ */
+@media(hover:hover){.buy-float:hover{transform:translateY(-2px);background:#ff79b2}}
 .buy-float:focus-visible{outline:3px solid #ff498d;outline-offset:4px}
-.buy-float-arrow{font-family:var(--ff-en);font-weight:700}
+.buy-float-arrow{flex:none;width:.95em;height:.95em}
 @keyframes buy-glow{
   0%,100%{box-shadow:0 0 0 0 #ed287e66,0 0 16px 2px #d1ff4299,4px 4px 0 var(--ink)}
   50%{box-shadow:0 0 0 10px #ed287e00,0 0 34px 10px #d1ff42dd,4px 4px 0 var(--ink)}
@@ -106,4 +107,17 @@ body:has(dialog.entrance[open]) .buy-float{visibility:hidden}
 .role.is-picked{color:#c4126a}
 .role.is-picked small{color:inherit}
 #cast{scroll-margin-top:80px}
-@media(max-width:720px){#cast{scroll-margin-top:112px}}
+
+
+/* 見出し（ヘッダー）：2026-12-21 ユーザー指示
+   - 「チケット情報」ボタンは右下の「チケットを購入する」と重なるので外した（HTML から削除）
+   - スマホ：メニューの上の白い線（区切り線）をやめ、ロゴの右にメニューを1列で縦の中央にそろえる。
+     2段（ボタン＋線＋メニュー）で 106px あった高さを 64px にして、本文が見える範囲を広げる */
+@media(max-width:720px){
+  header{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:6px 4%}
+  header .brand{flex:none;width:auto;margin:0}
+  .mobile-title{width:clamp(56px,16vw,66px);height:auto;transform:none}
+  header nav{order:0;width:auto;margin:0;padding:0;border-top:0;display:flex;justify-content:flex-end;gap:clamp(10px,3.8vw,22px)}
+  header nav a{font-size:clamp(12.5px,3.6vw,14.5px);min-height:44px;white-space:nowrap}
+  :where(section[id]),#cast{scroll-margin-top:76px}
+}
