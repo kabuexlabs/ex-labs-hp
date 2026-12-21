@@ -27,6 +27,13 @@
       door.close();
       return;
     }
+    // 2026-12-21 ex Labs：押したら、ブラウン管のノイズが一瞬強く入ってからシールが剥がれる（house.css の .burst）。
+    // 文字とシールがまだ出そろっていなければ、先に全部出す（.shown）。
+    door.classList.add('shown', 'burst');
+    setTimeout(peel, 460);
+  }
+  function peel() {
+    door.classList.remove('burst');
     const began = performance.now();
     const duration = 780;
     const stagger = 140;
@@ -56,4 +63,6 @@
   door.addEventListener('cancel', event => { event.preventDefault(); enter(false); });
   seals.forEach(seal => draw(seal, resting));
   door.showModal();
+  // 文字とシールが順に出そろったら .shown（3.6秒後）
+  setTimeout(() => door.classList.add('shown'), 3600);
 })();
