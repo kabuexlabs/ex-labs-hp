@@ -57,3 +57,39 @@ summary,dt,.staff-paper dd{font-weight:700}
 @media(min-width:721px) and (max-width:1023px){
   .sect,.dossier-wall .sect,.dossier-wall #story{grid-template-columns:1fr;gap:2rem}
 }
+
+/* 画面右下の「チケットを購入する」（2026-12-21 ユーザー指示：光らせる形で右下に）。
+   リンク先はページ内のボタンと同じ ESCAPE.ID の主催者ページ（別タブ）。黄緑の地に、ピンクと黄緑の光が呼吸するように広がり、斜めの光が走る。
+   「視差効果を減らす」設定では光らせない。フッターの最後の行が隠れないよう、ページの下に余白を足す。 */
+.buy-float{
+  position:fixed;z-index:50;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
+  display:inline-flex;align-items:center;gap:.55em;overflow:hidden;isolation:isolate;
+  padding:.95em 1.5em;border:2px solid var(--ink);border-radius:999px;
+  background:var(--lime);color:var(--ink);text-decoration:none;
+  font:900 1.05rem/1.2 var(--ff-go);letter-spacing:.05em;white-space:nowrap;
+  box-shadow:0 0 0 0 #ed287e00,0 0 18px 2px #d1ff42aa,4px 4px 0 var(--ink);
+  animation:buy-glow 2.4s ease-in-out infinite;
+  transition:transform .2s ease,background-color .2s ease;
+}
+.buy-float:before{
+  content:"";position:absolute;z-index:-1;top:-20%;bottom:-20%;left:-60%;width:40%;
+  background:linear-gradient(100deg,transparent,#ffffffe6,transparent);transform:skewX(-20deg);
+  animation:buy-shine 3.2s ease-in-out infinite;
+}
+.buy-float:hover{transform:translateY(-2px);background:#ff79b2}
+.buy-float:focus-visible{outline:3px solid #ff498d;outline-offset:4px}
+.buy-float-arrow{font-family:var(--ff-en);font-weight:700}
+@keyframes buy-glow{
+  0%,100%{box-shadow:0 0 0 0 #ed287e66,0 0 16px 2px #d1ff4299,4px 4px 0 var(--ink)}
+  50%{box-shadow:0 0 0 10px #ed287e00,0 0 34px 10px #d1ff42dd,4px 4px 0 var(--ink)}
+}
+@keyframes buy-shine{0%,55%{left:-60%}85%,100%{left:130%}}
+footer{padding-bottom:96px}
+@media(max-width:720px){
+  .buy-float{font-size:.98rem;padding:.85em 1.3em;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+  .buy-float{animation:none}.buy-float:before{display:none}
+}
+/* 冒頭のシールを剥がす画面（モーダル）が開いている間は出さない */
+body:has(dialog.entrance[open]) .buy-float{visibility:hidden}
