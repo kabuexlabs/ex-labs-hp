@@ -148,6 +148,7 @@ const STATIC_PATHS = [
   '/gensou/',
   ...htPaths,
   '/hacktale-award/',
+  '/factroom-nextopia/',
 ];
 
 export const GET: APIRoute = async ({ site }) => {
@@ -289,6 +290,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/uwasabanashi/kotohogi/': '2026-10-06',
     '/gensou/': '2026-11-06',
     '/uwasabanashi/iinkai/': '2026-10-06',
+    '/factroom-nextopia/': '2026-12-21',
     '/hacktale-award/': '2026-11-21',
   };
   // 公演検索サービスの作品詳細（公開作品のみ。テストデータ・非公開は src/data/events/index が除外済み）。

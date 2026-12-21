@@ -1,0 +1,23 @@
+.entrance:not([open]){display:none}
+.entrance[open]{position:fixed;inset:0;margin:0;border:0;padding:24px;width:100%;height:100%;max-width:none;max-height:none;overflow:auto;background:radial-gradient(ellipse at 48% 42%,#393149 0%,#211d34 38%,#101125 78%);color:#fff9eb;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate;text-align:center}
+.entrance:before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#e3cdeb22 .8px,transparent 1px);background-size:5px 5px}
+.entrance::backdrop{background:transparent}
+html:has(.entrance[open]){overflow:hidden}
+.entry-action{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(4rem,9vw,10rem);width:100%;min-height:100%;padding:2rem 0;background:transparent;border:none;color:inherit;cursor:pointer;touch-action:manipulation}
+.era-seal{display:grid;justify-items:center;gap:clamp(1rem,3vh,2rem);--tilt:-8deg;--accent:#ff81b4;animation:seal-appear .48s ease-out both}
+.era-seal.neo{--tilt:7deg;--accent:#d2ff51;animation-delay:.16s}
+.era-question{font:700 clamp(1.55rem,4.2vw,3.7rem)/1.25 "Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.035em;color:var(--accent);white-space:nowrap}
+.peel{position:relative;display:block;width:min(24vw,34vh,255px);aspect-ratio:1;transform:rotate(var(--tilt));filter:drop-shadow(0 7px 5px #100b2170);user-select:none;-webkit-user-select:none}
+.peel img{width:100%;height:100%;clip-path:var(--face)}
+.fold{pointer-events:none;position:absolute;inset:0;filter:drop-shadow(5px 8px 5px #130e235e)}
+.fold:before{content:"";position:absolute;inset:-100% 0 0 -100%;clip-path:var(--back);background:linear-gradient(135deg,#c2bac0 calc(var(--crease) - 28%),#f9f4e9 calc(var(--crease) - 10%),#fffdf4 calc(var(--crease) - 3%),#ded5cc calc(var(--crease) - 1%),#9f9398 var(--crease),#b8aeb0)}
+
+.entrance.leaving{opacity:0;transition:opacity .28s ease-out}
+@keyframes seal-appear{from{opacity:0;transform:translateY(.6rem)}to{opacity:1;transform:none}}
+@media(max-width:600px) and (orientation:portrait){
+.entry-action{flex-direction:column;gap:clamp(1.6rem,4vh,3rem);padding:8px 0}
+.era-seal{align-self:flex-start;margin-left:8%;gap:.8rem}
+.era-seal.neo{align-self:flex-end;margin-right:8%}
+.peel{width:min(42vw,24svh,190px)}
+}
+@media(prefers-reduced-motion:reduce){.era-seal,.era-seal.neo{animation:none}.entrance.leaving{transition:none}}

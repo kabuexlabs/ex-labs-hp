@@ -1,0 +1,13 @@
+---
+// FACT ROOM「ネクストピアシール」公演サイト（2026-12-21 公開）。
+// ユーザー指示「このサイトをそのままコピーして」で、元サイト（factroom-nextopia-seal.pasohige613.chatgpt.site）を
+// そのまま移した。HTML は src/lp/factroom-nextopia/index.html に置き、加工せずに返す（BaseLayout は入れない）。
+// CSS・JS・画像は public/assets/factroom-nextopia/。元サイトとの違いは docs/factroom-nextopia-lp.md。
+export const prerender = false;
+import html from '../../lp/factroom-nextopia/index.html?raw';
+
+return new Response(html, {
+  status: 200,
+  headers: { 'Content-Type': 'text/html; charset=utf-8' },
+});
+---

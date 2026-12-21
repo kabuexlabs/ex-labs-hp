@@ -1,0 +1,54 @@
+/* The poster provides the photographic evidence used in the story spread. */
+.dossier-wall,.credit-wall{--wall:#101329;--sheet:#f7f2e5;--print:#1a1930}
+.dossier-wall{padding-top:clamp(42px,7vw,108px)}
+.dossier-wall #story{align-items:center;grid-template-columns:1.04fr 1fr;padding:clamp(26px,5vw,75px);gap:7%}
+.dossier-wall #story .sectionTitle h2{font-size:clamp(1.9rem,3.35vw,3.2rem);line-height:1.42;letter-spacing:-.04em}
+.story-prints{position:relative;margin:1.7rem 0 .6rem;padding:0 12% 4% 1%}
+.story-prints div{background:url('keyvisual.webp') 4% 74% / 248% auto;aspect-ratio:1.68;border:6px solid #fffaf1;box-shadow:0 5px 12px #251e3430;transform:rotate(-4deg)}
+.story-prints div+div{position:absolute;bottom:0;right:0;width:39%;aspect-ratio:.95;background-position:77% 83%;background-size:345% auto;transform:rotate(8deg)}
+.storyBody{padding:0;border:0;font-size:clamp(1rem,1.32vw,1.2rem);line-break:strict}
+.storyBody .question{display:flex;gap:.6em;flex-wrap:wrap;margin:1.15em 0 .55em;font:bold clamp(1.45rem,2.5vw,2.35rem)/1.45 "Hiragino Mincho ProN","Yu Mincho",serif}
+.question span{background:linear-gradient(transparent 78%,#ff9ecb 78%)}.question span+span{background:linear-gradient(transparent 78%,#cbe958 78%)}
+.file-mount .pair{gap:clamp(12px,2vw,28px)}
+.era .pair article{align-items:end;justify-content:space-between;gap:12px;padding:clamp(20px,3vw,42px);background-color:#f7b1cc;background-image:radial-gradient(#4619343d .8px,transparent 1px);background-size:5px 5px;box-shadow:0 2px 0 #24172f40}
+.era .pair article+article{background-color:#d9ed83}
+.era .pair img{width:47%;border:3px solid #fff9f2;box-shadow:3px 7px 10px #25172c49}
+.era .pair article div{writing-mode:vertical-rl;display:flex;align-items:baseline;gap:.4rem}
+.era .pair h3{font-size:clamp(1.5rem,3vw,2.8rem);letter-spacing:.08em}
+.era .pair small{font-size:.67rem;letter-spacing:.12em}
+.era p{margin-inline:auto;line-height:1.95}
+header{position:sticky;top:0;z-index:6;box-shadow:0 1px 0 #ffffff27}
+header nav a{display:inline-flex;align-items:center;min-height:44px}
+:where(section[id]){scroll-margin-top:90px}
+.fare{background:#e5edbc;padding:clamp(18px,2.8vw,36px);border:1px solid #777b59;margin-top:1.35rem;background-image:repeating-linear-gradient(100deg,transparent 0 5px,#202a1808 5px 6px)}
+.fare .price{font-size:clamp(2.4rem,5.4vw,5.2rem);margin:0 0 1rem;padding-bottom:.55rem;border-bottom:2px dashed #798153;letter-spacing:-.045em}
+.fare .price span{letter-spacing:0;margin-left:.4em}.fare .button{background:#242139;color:white;min-height:48px;font-size:.93rem}
+.fare .button:hover{background:#503352}
+.dossier-wall .tickets dl{border-top:3px solid #242139;background:transparent;align-self:center}
+
+.faq summary,#castList summary{list-style:none;position:relative;padding-right:2.1rem}
+:is(.faq,#castList) summary::-webkit-details-marker{display:none}
+:is(.faq,#castList) summary:after{content:"+";position:absolute;right:.5rem;top:50%;transform:translateY(-50%);font:1.3rem monospace}
+:is(.faq,#castList) details[open]>summary:after{content:"−"}
+#castList summary{padding-left:.85rem}
+#castList caption{padding:.7rem;text-align:left;background:#e8e4d8;font-weight:bold}
+#castList details[open]{background:#fffdf7}.filters button[aria-pressed=true]{box-shadow:inset 0 -3px #cde75b}
+@media(max-width:720px){
+header{flex-wrap:wrap;gap:0 .75rem;padding:.4rem 5% .1rem}header nav{order:3;display:flex;width:100%;justify-content:space-between;border-top:1px solid #ffffff38;margin-top:.35rem}header nav a{min-height:44px;font-size:.8rem}header .ticketlink{min-height:44px}
+:where(section[id]){scroll-margin-top:118px}
+.dossier-wall #story{display:block;padding:24px 20px}.dossier-wall #story .sectionTitle{display:block}.dossier-wall #story .sectionTitle h2{font-size:clamp(1.55rem,6.9vw,2.4rem)}
+.story-prints{width:min(100%,360px);margin:1.3rem auto 1.8rem}
+.storyBody{border-top:1px solid #ada596;padding-top:1.1rem}
+.era .pair{grid-template-columns:1fr 1fr}.era .pair article{flex-direction:column;align-items:center;gap:12px;padding:18px 6px 14px}.era .pair img{width:69%}.era .pair article div{writing-mode:horizontal-tb;flex-direction:column;align-items:center;gap:.2rem}.era .pair h3{font-size:clamp(1rem,4.5vw,1.5rem);letter-spacing:0}
+.fare .button{width:100%}.dossier-wall .faq{row-gap:1.3rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#access {grid-template-columns:1.25fr 1fr;gap:4%;align-items:center}
+#access .sectionTitle {display:block}
+.venue-map {display:block;margin-top:1rem;text-align:right;font-size:.9rem;font-weight:700;cursor:zoom-in}
+.venue-map img {width:100%;height:auto;margin-bottom:.35rem}
+@media(max-width:720px){
+  #access {grid-template-columns:minmax(0,1fr);gap:1rem}
+  #access>.sectionTitle+div {padding:1rem}
+}
