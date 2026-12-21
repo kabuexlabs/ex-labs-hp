@@ -1,0 +1,59 @@
+/* ネクストピアシール LP：ex Labs のルールに合わせた調整（2026-12-21）。元の CSS の後に読み込む。
+   ① 改行：src/lib/jpBreak.ts が本文に入れた節（.ph）と文節の <wbr> でだけ折り返す。
+   ② フォント：和文ゴシック＝Zen Kaku Gothic New、和文明朝＝Shippori Mincho B1、英数字・ラベル＝Space Grotesk（Google Fonts）。
+      端末の標準フォント（ヒラギノ・游・Arial・monospace）任せだと Android／Windows で見た目が変わるため。
+      和文の字間は 50（0.05em）にそろえ、マイナスの字間（詰め）はやめる。本文はスマホでも 15px 以上。
+   ③ スマホ／PC の崩れの修正（下の各節）。 */
+
+:root{
+  --ff-go:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  --ff-mi:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --ff-en:"Space Grotesk","Zen Kaku Gothic New",Arial,sans-serif;
+  font-family:var(--ff-go);
+  font-weight:500;
+}
+
+/* ① 改行 */
+.jt{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+.ph{display:inline-block}
+.nw{white-space:nowrap}
+
+/* ② フォント */
+.storyBody,.storyBody .question,.era-question,.pair h3,#story .sectionTitle h2,.dossier-wall #story .sectionTitle h2{font-family:var(--ff-mi)}
+.storyBody{font-weight:700}
+.credit,.date em,.date small,.sectionTitle small,.pair small,#castList summary,.wall-tag span,.staff-paper small,.run-date i,
+:is(.faq,#castList) summary:after,.run-date p,.open-date strong,.tickets .price,.fare .price,.strip b{font-family:var(--ff-en)}
+.date-panel em{font-family:var(--ff-go)}
+.run-date p{font-weight:700}
+.open-date strong,.tickets .price{font-weight:700}
+.fare .price span,.price span{font-family:var(--ff-go)}
+/* 和文の字間をそろえる（見出しのマイナス字間をやめる） */
+.sectionTitle h2,.dossier-wall #story .sectionTitle h2,.dossier-wall .sectionTitle h2,.names h2,.bill h2,.staff-paper h2,#roster h2,#cast h2{letter-spacing:.05em}
+.jt{letter-spacing:.05em}
+h2,h3{font-weight:900}
+.storyBody .question,#story .sectionTitle h2,.dossier-wall #story .sectionTitle h2,.pair h3{font-weight:800}
+summary,dt,.staff-paper dd{font-weight:700}
+
+/* ③ PC：ABOUT の縦書きの札が箱からはみ出して切れていた（「ネオ令和」の下が欠ける・「平成ロスト」が2列に割れる） */
+@media(min-width:721px){
+  .era .pair h3{white-space:nowrap;font-size:clamp(1.3rem,2.3vw,2.3rem);letter-spacing:.08em}
+}
+
+/* ③ スマホ：本文を 15px 以上に */
+@media(max-width:720px){
+  .storyBody{font-size:1rem}
+  .era p,.faq details p,#access p,.tickets dd,#schedule>p{font-size:15px}
+}
+
+/* ① ボタン・リンクの文字も単語の途中で折らない（「主催者ペー｜ジ」になっていた） */
+.button,.outline,.ticketlink,.filters button,#people a{word-break:keep-all;overflow-wrap:break-word}
+
+/* ③ スマホ：説明文を 15px に（14px 以下になっていた） */
+@media(max-width:720px){
+  .names>p,.bill>p,.filters button{font-size:15px}
+}
+
+/* ③ タブレット（721〜1023px）：2列だと本文の列が細く、1行が数文字で折れていた（物語・チケット情報・会場・FAQ）→ 1列に */
+@media(min-width:721px) and (max-width:1023px){
+  .sect,.dossier-wall .sect,.dossier-wall #story{grid-template-columns:1fr;gap:2rem}
+}

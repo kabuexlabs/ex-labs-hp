@@ -1,10 +1,14 @@
 ---
 // FACT ROOM「ネクストピアシール」公演サイト（2026-12-21 公開）。
 // ユーザー指示「このサイトをそのままコピーして」で、元サイト（factroom-nextopia-seal.pasohige613.chatgpt.site）を
-// そのまま移した。HTML は src/lp/factroom-nextopia/index.html に置き、加工せずに返す（BaseLayout は入れない）。
-// CSS・JS・画像は public/assets/factroom-nextopia/。元サイトとの違いは docs/factroom-nextopia-lp.md。
+// そのまま移した。HTML は src/lp/factroom-nextopia/index.html に置き、改行位置だけ足して返す（BaseLayout は入れない）。
+// CSS・JS・画像は public/assets/factroom-nextopia/。改行・フォント・スマホ/PCの調整は public/assets/factroom-nextopia/house.css。元サイトとの違いは docs/factroom-nextopia-lp.md。
 export const prerender = false;
-import html from '../../lp/factroom-nextopia/index.html?raw';
+import raw from '../../lp/factroom-nextopia/index.html?raw';
+import { addJapaneseBreaks } from '../../lib/jpBreak';
+
+// 改行位置（「、。」の節＋文節）を入れる。文言は変えない（タグを除いた文字列が元と同じことを jpBreak.ts の textOnly() で照合済み）。
+const html = addJapaneseBreaks(raw);
 
 return new Response(html, {
   status: 200,
