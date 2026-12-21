@@ -19,9 +19,11 @@
     seal.style.setProperty('--crease', (50+25*c)+'%');
   }
   const resting = .075;
+  let timer;
   function enter(animate) {
     if (leaving) return;
     leaving = true;
+    clearTimeout(timer);
     try { sessionStorage.setItem(key, '1'); } catch {}
     if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       door.close();
@@ -63,6 +65,13 @@
   door.addEventListener('cancel', event => { event.preventDefault(); enter(false); });
   seals.forEach(seal => draw(seal, resting));
   door.showModal();
-  // 文字とシールが順に出そろったら .shown（3.6秒後）
-  setTimeout(() => door.classList.add('shown'), 3600);
+  // 文字とシールが順に出そろったら .shown（3.6秒後）、そのまま 0.7 秒おいて自動でシールを剥がす
+  // （2026-12-21 ユーザー：出そろったあと動画が続くのかと待ってしまう → 剥がれるまで続ける）
+  timer = setTimeout(() => {
+    door.classList.add('shown');
+    timer = setTimeout(() => enter(true), 700);
+  }, 3600);
+  // 右下の SKIP：すぐに本編へ
+  const skip = door.querySelector('.entry-skip');
+  if (skip) skip.addEventListener('click', event => { event.stopPropagation(); enter(false); });
 })();

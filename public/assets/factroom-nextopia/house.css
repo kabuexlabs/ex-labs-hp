@@ -134,8 +134,8 @@ body:has(dialog.entrance[open]) .buy-float{visibility:hidden}
 .era-question{font-size:clamp(1.9rem,min(7.8vw,6.4vh),4.2rem);letter-spacing:.06em;font-weight:800}
 @media(max-width:600px) and (orientation:portrait){
   .entry-action{gap:clamp(2rem,6svh,4rem)}
-  .era-seal{gap:.6rem}
-  .peel{width:min(44vw,24svh,190px)}
+  .era-seal{gap:1.3rem}
+  .peel{width:min(44vw,23svh,185px)}
 }
 /* 順に現れる（元の「2つ同時にふわっと」を置き換え） */
 .era-seal,.era-seal.neo{animation:none}
@@ -202,3 +202,11 @@ body:has(dialog.entrance[open]) .buy-float{visibility:hidden}
   .entry-action:before,.entry-action:after{animation:none}
   .entry-action:after{display:none}
 }
+
+/* 2026-12-21：文字とシールの間をあける（シールが傾いているので角が文字に近づいていた）。右下に小さく SKIP */
+.era-seal{gap:clamp(1.5rem,4.5vh,2.8rem)}
+.entry-skip{position:fixed;z-index:4;right:calc(max(14px,3.2vw) + 14px);bottom:calc(max(14px,3.2vw) + 12px);
+  padding:.5em 1em;min-height:40px;border:1px solid #fff9eb66;border-radius:999px;background:#10112599;color:#fff9ebcc;
+  font:700 .78rem/1 var(--ff-en);letter-spacing:.18em;cursor:pointer}
+.entry-skip:hover{color:#fff;border-color:#fff}
+.entry-skip:focus-visible{outline:2px solid #ff4f8f;outline-offset:3px}
