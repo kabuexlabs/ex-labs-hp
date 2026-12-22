@@ -1,6 +1,6 @@
 ---
 // 東大マダミスの「活用実績」欄（トップとサークル紹介で使う）。中身は src/data/streamCases.ts
-import { streamCases, streamCaseTitle, streamCaseDesc } from '../../data/streamCases';
+import { streamCases, streamCaseClient, streamCaseWork, streamCaseDesc } from '../../data/streamCases';
 ---
 {streamCases.length > 0 && (
 <section class="wrap bt" id="cases">
@@ -10,7 +10,8 @@ import { streamCases, streamCaseTitle, streamCaseDesc } from '../../data/streamC
       <li>
         <p class="sc-k en">{c.platform}</p>
         <div>
-          <h3 class="sc-t"><a href={c.url} target="_blank" rel="noopener">{streamCaseTitle(c)}</a></h3>
+          <p class="sc-c">{streamCaseClient(c)}</p>
+          <h3 class="sc-t"><a href={c.url} target="_blank" rel="noopener">{streamCaseWork(c)}</a></h3>
           <p class="sc-d">{streamCaseDesc(c)}</p>
           <p class="sc-l"><a href={c.url} target="_blank" rel="noopener" class="acc">配信を見る（外部サイト）↗</a>{c.work?.slug && <a href={`/toudaimurder/works/${c.work.slug}/`} class="acc">作品ページを見る</a>}</p>
         </div>
@@ -26,6 +27,7 @@ import { streamCases, streamCaseTitle, streamCaseDesc } from '../../data/streamC
 .sc li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:12px 32px;align-items:start;border:1px solid var(--ln);background:#0e0c0f;padding:36px 40px}
 .sc-k{margin:0;font-size:24px;line-height:1.4;color:var(--acc)}
 .sc-t{margin:0 0 10px;font-size:18px;font-weight:800;line-height:1.7}
+.sc-c{margin:0 0 6px;font-size:14px;line-height:1.7}
 .sc-d{margin:0;font-size:14px;line-height:1.9;color:var(--dim)}
 .sc-l{margin:16px 0 0;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px}
 @media (max-width:900px){.sc{padding-bottom:64px}.sc li{grid-template-columns:minmax(0,1fr);padding:28px 24px}}

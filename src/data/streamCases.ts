@@ -9,15 +9,24 @@ export interface StreamCase {
   channel?: string;
   /** 配信の題名 */
   videoTitle?: string;
-  /** 使われた作品。slug は src/data/toudaimurderWorks.ts の作品 */
-  work?: { title: string; slug?: string };
+  /** 使われた作品。slug は src/data/toudaimurderWorks.ts の作品。image は自社作品のキービジュアル（配信のサムネイルは先方の著作物なので、許可なく使わない） */
+  work?: { title: string; slug?: string; image?: string };
 }
 
 export const streamCases: StreamCase[] = [
-  // 2026-12-22 ユーザー提供。題名・配信者名・作品名はこの環境から動画を開けず確認できていないため、まだ入れていない
-  { url: 'https://www.youtube.com/watch?v=tQnPsz86rbM', platform: 'YouTube' },
+  // 2026-12-22 ユーザー提供（チャンネル名と題名は、共有された画面の表記のまま）
+  {
+    url: 'https://www.youtube.com/watch?v=tQnPsz86rbM',
+    platform: 'YouTube',
+    channel: 'すとぷりちゃんねる',
+    videoTitle: '【緊急】国民的アイドルが行方不明になりました...',
+    work: { title: 'あるマーダーミステリーについて', slug: 'arumadamisu', image: '/assets/toudaimurder/arumadamisu.webp' },
+  },
 ];
 
-export const streamCaseTitle = (c: StreamCase) => `${c.channel ? `${c.channel}様の` : ''}${c.platform}の配信でコンテンツが活用されました`;
+const place = (c: StreamCase) => (c.channel ? `${c.platform}「${c.channel}」` : c.platform);
+// 見出しは、ほかの実績と同じ「相手名」と「作品名」の形
+export const streamCaseClient = (c: StreamCase) => c.channel ?? `${c.platform}の配信`;
+export const streamCaseWork = (c: StreamCase) => c.work?.title ?? '東大マーダーミステリーサークルのコンテンツ';
 export const streamCaseDesc = (c: StreamCase) =>
-  `東大マーダーミステリーサークルの${c.work ? `マーダーミステリー『${c.work.title}』` : 'コンテンツ'}が、${c.platform}の配信${c.videoTitle ? `「${c.videoTitle}」` : ''}で活用されました。`;
+  `東大マーダーミステリーサークルの${c.work ? `マーダーミステリー『${c.work.title}』` : 'コンテンツ'}が、${place(c)}の配信${c.videoTitle ? `「${c.videoTitle}」` : ''}で活用されました。`;

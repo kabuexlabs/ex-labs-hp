@@ -11,7 +11,7 @@ import { findLinkPreviewTarget } from '../../lib/linkPreview';
 import LinkPreviewScript from '../../components/LinkPreviewScript.astro';
 import Ph from '../../components/x/Ph.astro';
 import { jsonLd } from '../../lib/microcms';
-import { streamCases, streamCaseTitle, streamCaseDesc } from '../../data/streamCases';
+import { streamCases, streamCaseClient, streamCaseWork, streamCaseDesc } from '../../data/streamCases';
 
 const site = Astro.site ?? new URL('https://kabuexlabs.com');
 type W = { img: string; cat: string; client: string; title: string; place: string; desc: string; result: string; link: string; href: string; panel?: string };
@@ -31,7 +31,7 @@ const genres: { id: string; en: string; ja: string; lead: string; svc?: [string,
   { id: 'murder', en: 'Murder Mystery', ja: 'マダミス（マーダーミステリー）', lead: '施設・ブランドに合わせたオリジナルシナリオの制作から、公演運営まで。宿泊施設の「泊まる理由」づくりにも活用されています。テレビ番組（日本テレビ『金曜ミステリークラブ!!!』）にもミステリー企画で参画しています。', svc: [['マーダーミステリー制作のご依頼', '/services/murder-mystery/']], items: [
     W('', 'ミステリー企画', '日本テレビ', '金曜ミステリークラブ!!!', 'テレビ番組（毎週金曜19時）', '日本テレビの番組『金曜ミステリークラブ!!!』に、ミステリー企画で参画しました。', 'テレビ番組へのミステリー企画での参画', '番組公式サイト', 'https://www.ntv.co.jp/friday-mystery/'),
     // 配信での活用事例（src/data/streamCases.ts。東大マダミスのページと共通）
-    ...streamCases.map((c) => ({ ...W('', '配信で活用', 'UNLIMITED MYSTERY（東大マーダーミステリーサークル）', streamCaseTitle(c), c.platform, streamCaseDesc(c), '', '配信を見る', c.url), panel: c.platform })),
+    ...streamCases.map((c) => ({ ...W('', '配信で活用', streamCaseClient(c), streamCaseWork(c), `${c.platform}の配信`, streamCaseDesc(c), '', '配信を見る', c.url), img: c.work?.image ?? '', panel: c.platform })),
     W('mm/aru-mm.webp', '自社レーベル', 'UNLIMITED MYSTERY（東大マーダーミステリーサークル）', '推理系マダミス作品群', '公演・オンライン', '東大マーダーミステリーサークルによる推理系マダミスの制作・公演。ロジックを重視したシナリオ設計のノウハウを、企業・施設向けの制作にも活かしています。', '', '作品一覧を見る', '/toudaimurder/works/') ] },
   { id: 'zunou', en: 'Brain Battle', ja: '頭脳戦・心理戦', lead: '頭脳戦に特化したレーベル「HACKTALE（ハックテイル）」を運営。大会形式の大型イベントから、店舗向けの周遊型コンテンツまで制作します。', items: [
     W('work-8.webp', '企画・制作・運営', '自社主催', '東京都頭脳王決定戦', '東京都内4会場', '「東京都で最も頭の良い人を決める」をコンセプトに、都内4会場を同時に活用した大型の頭脳戦イベントを企画・運営。予選・本戦の大会形式で、リピート参加とコミュニティを生みました。', '全公演チケット完売', '東京都頭脳王決定戦 2026', '/hacktale/event/zunouou/'),

@@ -14,7 +14,7 @@ import { mediaItems } from '../data/media';
 import { findLinkPreviewTarget } from '../lib/linkPreview';
 import LinkPreviewScript from '../components/LinkPreviewScript.astro';
 import { jsonLd } from '../lib/microcms';
-import { streamCases, streamCaseTitle, streamCaseDesc } from '../data/streamCases';
+import { streamCases, streamCaseClient, streamCaseWork, streamCaseDesc } from '../data/streamCases';
 
 // メディア掲載の告知（ヒーロー下）と会社欄の掲載一覧。最優先の掲載は src/data/media.ts の先頭
 const topMedia = mediaItems[0];
@@ -161,7 +161,7 @@ const works: { img: string; cat: string; client: string; title: string; desc: st
   { img: '/assets/events/7th-composition-kv.webp', cat: '企画・主催', client: '京都市京セラ美術館（京都市）', title: '7枚目のコンポジション', desc: '京都市京セラ美術館で、絵画を鑑賞しながら物語に巻き込まれていく60分の絵画×イマーシブ体験を開催。2026年11月21日〜23日。', tag: '公共施設で開催｜京都市の美術館', href: '/taikenbizyutu/7th-composition/' },
   { img: '/assets/events/uwasabanashi-case2-kv.webp', cat: '企画・主催', client: '埼玉県さいたま市の一軒家', title: 'ウワサバナシ調査委員会 case2「言祝ぎの家」', desc: '実際の一軒家を探索し、住人との会話や調査報告を通じて真相に迫るイマーシブホラー・ミステリー。2026年10月23日〜11月3日の公演。', tag: '全公演完売', href: '/uwasabanashi/kotohogi/' },
   // 配信での活用事例（src/data/streamCases.ts。東大マダミスのページと共通）
-  ...streamCases.map((c) => ({ img: '', panel: c.platform, cat: '配信で活用', client: '東大マーダーミステリーサークル', title: streamCaseTitle(c), desc: streamCaseDesc(c), href: c.url, linkLabel: '配信を見る' })),
+  ...streamCases.map((c) => ({ img: c.work?.image ?? '', panel: c.platform, cat: '配信で活用', client: c.channel ? `${c.channel}（${c.platform}）` : streamCaseClient(c), title: streamCaseWork(c), desc: streamCaseDesc(c), href: c.url, linkLabel: '配信を見る' })),
   { img: '/assets/work-1.webp', cat: 'ミステリー原案', client: '博報堂 × 紀伊國屋書店', title: '月明かりの書店と呪われた原稿', desc: '閉店後の紀伊國屋書店を舞台に開催された、一夜限りの体験型イベントの制作を担当しました。' },
   { img: '/assets/work-2.webp', cat: '企画・制作', client: '自社主催', title: 'ヌル・アーデン展', desc: '東京藝術大学出身アーティストとのコラボレーション企画。アートと謎解きを融合した体験型イベントを実施し、公演終了後には作品オークションも開催しました。' },
   { img: '/assets/work-3.webp', cat: '企画・制作', client: '下北沢', title: 'ロスト・フレーム', desc: '下北沢の街全体を舞台としたアート体験型イベントを制作しました。全公演完売（2026年7月〜8月31日）。' },
