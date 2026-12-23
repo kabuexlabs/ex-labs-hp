@@ -145,16 +145,17 @@ const ticketRows = [
 ];
 
 const access = [
-  { k: 'アクセス', s: '東京メトロ有楽町線「東池袋駅」6・7番出口、\nまたは各線「池袋駅」35番出口から地下通路でサンシャインシティへ。' },
-  { k: '集合場所', s: 'サンシャイン水族館の\n通常の受付にお集まりください。' },
-  { k: '移動の注意', s: 'サンシャインシティ館内は広く、\n水族館までの移動に時間がかかります。\n**w|時間に余裕を持ってお越しください**。' },
+  { k: 'アクセス', s: '東京メトロ有楽町線「東池袋駅」6・7番出口（徒歩3分）、\nまたは各線「池袋駅」35番出口（徒歩10分）から\n地下通路でサンシャインシティへ。' },
+  { k: '集合場所', s: 'サンシャイン水族館の\n入口の特設受付にお集まりください。' },
+  { k: '移動の注意', s: 'サンシャインシティ館内は広く、\nサンシャイン水族館までの移動に時間がかかります。\n**w|時間に余裕を持ってお越しください**。' },
 ];
 
-type Row = { k?: string; s: string; todo?: string };
+// link：本文の下に出す外部ページへのリンク（2026-12-23 追加。水族館からの指示で、コインロッカーなどの案内先としてサンシャインシティのページを載せた）
+type Row = { k?: string; s: string; todo?: string; link?: { href: string; label: string } };
 const notices: { t: string; rows: Row[] }[] = [
   { t: '怖さ・演出について', rows: [
     { k: '怖さの目安', s: '**b|ホラー作品ではありません**。' },
-    { k: '暗所', s: '一部照明のついていない館内を進みます。足元に注意してお進みください。' },
+    { k: '暗所', s: '水族館内は照明が暗い場所もございます。\n館内を歩く際には足元に注意してお進みください。' },
     { k: '物音・驚かせる演出', s: 'ありません。' },
     { k: '追いかけられる演出', s: 'ありません。' },
     { k: '身体接触', s: '演者からお客様に触れることはありません。' },
@@ -177,11 +178,11 @@ const notices: { t: string; rows: Row[] }[] = [
   { t: '持ち物・服装・荷物', rows: [
     { k: '必ずお持ちください', s: '充電されたスマートフォンとイヤホン\n（有線・Bluetoothどちらでも可）を、\nお一人様1つずつ。\n**w|ない場合は体験に参加できません**。\nスマートフォンの貸し出しはありません。' },
     { k: '服装・靴', s: '歩きやすい靴でお越しください。2〜3月の夜は冷えるため、屋外エリアを通る場合に備えて上着をお持ちください。' },
-    { k: '荷物', s: '会場ではお荷物をお預かりできません。大きな荷物はお控えいただきますようお願いいたします。' },
+    { k: '荷物', s: '会場ではお荷物をお預かりできません。\n大きな荷物はお控えいただきますようお願いいたします。\nコインロッカーなどは、サンシャインシティの案内ページをご確認ください。', link: { href: 'https://sunshinecity.jp/information/guide.html', label: 'サンシャインシティ 各種サービス' } },
   ] },
   { t: '途中退場・お手洗い', rows: [
     { k: '途中退場', s: '**w|体験の途中での退場はできません**。' },
-    { k: 'お手洗い', s: '体験中はお手洗いをご利用いただけません。**y|受付前にお済ませください**。' },
+    { k: 'お手洗い', s: '体験中はお手洗いをご利用いただけません。\n**y|受付前にお済ませください**。\n入館後は、館内の2か所（館内2階、水族館出口前）をご利用ください。' },
     { k: '体調が悪くなったとき', s: '近くのスタッフにお声がけください。' },
   ] },
   { t: '参加時のお願い', rows: [
@@ -189,7 +190,7 @@ const notices: { t: string; rows: Row[] }[] = [
     { s: '飲酒した状態でのご参加はお断りします。' },
     { s: '館内への飲食物の持ち込みはできません。' },
     { s: '音声は一度だけ流れます。途中で止めたり聞き直したりはできません。困ったときは近くのスタッフにお声がけください。' },
-    { s: '生き物のため、水槽を叩く、フラッシュを使う、ライトで照らす行為はおやめください。' },
+    { s: '生物保護のため、水槽を叩く、フラッシュを使う、ライトで照らす行為はおやめください。' },
     { s: 'スマートフォンの画面は暗めに、イヤホンの音量は音漏れしない程度にしてください。' },
     { s: '2回目以降に参加される方は、物語の内容をほかの参加者に話さないようお願いします。' },
     { s: 'ほかの参加者の体験を妨げる行為があった場合、退場をお願いすることがあります。参加費の返金はありません。' },
@@ -200,7 +201,7 @@ const notices: { t: string; rows: Row[] }[] = [
     { k: '感想の投稿', s: '歓迎します。公式ハッシュタグは\n**k|#水族館とさかさまの月** です。' },
   ] },
   { t: '中止・返金・振替', rows: [
-    { k: '雨天', s: '館内での開催のため、**b|雨天でも実施します**。' },
+    { k: '雨天', s: '屋内エリアでの開催のため、\n**b|雨天でも実施します**。' },
     { k: '中止の判断', s: '気象警報の発令、交通機関の計画運休、災害などの場合は中止します。\n中止する場合は、当日12時までに判断します。' },
     { k: '連絡方法', s: 'ご登録のメールアドレスと公式Xでお知らせします。' },
     { k: '主催者都合で中止した場合', s: '**b|参加費を全額返金します**。' },
@@ -550,6 +551,7 @@ ul,ol{padding:0;list-style:none}
 .nk-o{font:600 14px/1.7 var(--min);text-shadow:var(--glow-s)}
 .nk-h{font-size:14px;line-height:1.85;text-wrap:pretty}
 .nk-x{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:12.5px;text-decoration:underline;text-underline-offset:4px}
+.rv-a{display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;text-decoration:underline;text-underline-offset:5px}
 .ser-l{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;text-underline-offset:5px}
 
 /* 第一回の感想（吹き出し） */
@@ -934,7 +936,7 @@ ul,ol{padding:0;list-style:none}
           <details open={i === 0} style={`--i:${i}`}>
             <summary><span class="an" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3 class="at">{g.t}</h3><span class="ai" aria-hidden="true"></span></summary>
             <ul class="ab">
-              {g.rows.map((r) => <li>{r.k && <span class="rk">{r.k}</span>}<p class="rv"><Tx s={r.s} todo={r.todo} mark={MARK_TBD} /></p></li>)}
+              {g.rows.map((r) => <li>{r.k && <span class="rk">{r.k}</span>}<p class="rv"><Tx s={r.s} todo={r.todo} mark={MARK_TBD} /></p>{r.link && <a class="rv-a" href={r.link.href} target="_blank" rel="noopener" data-place="minasoko-notice"><span>{r.link.label}</span><svg width="11" height="11" aria-hidden="true"><use href="#arw"/></svg></a>}</li>)}
             </ul>
           </details>
         ))}
