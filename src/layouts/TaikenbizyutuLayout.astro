@@ -7,6 +7,7 @@ import SiteGuard from '../components/SiteGuard.astro';
 // /taikenbizyutu/ 配下へ転送される (toudaimurder と同じ方式)。
 import { jsonLd } from '../lib/microcms';
 import { TB_BASE, TB_X_URL } from '../data/taikenbizyutu';
+import JpBreak from '../components/JpBreak.astro';
 
 export interface Props {
   title?: string;
@@ -97,7 +98,8 @@ const orgLd = {
 <slot name="head" />
 <SiteGuard />
 </head>
-<body>
+<body class="jpb">
+<JpBreak>
 <div class="page">
 {!bare && (
 <header class="hdr">
@@ -131,6 +133,7 @@ const orgLd = {
 )}
 </div>
 
+</JpBreak>
 <style is:global>
 /* 390px 幅で見出しの nobr が溢れるのを防ぐ（横スクロール防止） */
 @media(max-width:430px){.h2 .nobr{white-space:normal}}

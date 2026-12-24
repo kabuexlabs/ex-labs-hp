@@ -1,0 +1,12 @@
+---
+// 公演・実績の題名を、意味のまとまり（シリーズ名／第○夜・case2 など／「題名」）ごとに改行する（2026-12-24 ユーザー指示）。
+// 「題名」は途中で折れないよう、入りきらないときは文字を少し（最小 .78 倍まで）小さくする。それでも入らない長さなら文節で折る。
+// 見出し（h2・h3）の直下に置く。親の見出しには x-tls を付ける（幅を測るため）。
+import Cls from './Cls.astro';
+interface Props { text: string }
+const { text } = Astro.props;
+// 「」『』の外の空白と、「『の直前で分ける
+const parts = text.match(/[「『][^」』]*[」』][^\s「『]*|[^\s「『]+/g) ?? [text];
+const width = (t: string) => [...t].reduce((n, c) => n + (/[\x20-\x7e]/.test(c) ? 0.62 : 1), 0);
+---
+{parts.map((t, i) => <>{i > 0 && ' '}<span class={`x-tl${/^[「『]/.test(t) ? ' is-q' : ''}`} style={`--n:${width(t).toFixed(2)}`}><Cls text={t} emph={false} /></span></>)}

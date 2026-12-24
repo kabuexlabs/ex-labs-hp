@@ -6,6 +6,7 @@ import SiteGuard from '../components/SiteGuard.astro';
 // トークン・ヘッダー・ボタン・ユーティリティだけを定義する。
 import { htBase } from '../data/hacktale';
 import { jsonLd } from '../lib/microcms';
+import JpBreak from '../components/JpBreak.astro';
 
 export interface Props {
   title: string;
@@ -81,7 +82,8 @@ const nav = [
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <SiteGuard />
 </head>
-<body class:list={[{ 'ht-detail': !!back }]}>
+<body class:list={['jpb', { 'ht-detail': !!back }]}>
+<JpBreak>
 <header class="hdr">
 <div class="wrap hbar fx ac jb">
 <a href={back ? `${htBase}/` : '#top'}><img class="logo" src="/assets/hacktale/logo.png" alt="HACKTALE"></a>
@@ -112,6 +114,7 @@ const nav = [
     </div>
   </footer>
 )}
+</JpBreak>
 </body>
 </html>
 

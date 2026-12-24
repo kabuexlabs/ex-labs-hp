@@ -1,0 +1,11 @@
+/* スマホの改行（2026-12-24）。文節の <wbr>（JpBreak.astro・articleHtml.ts）と組み合わせ、単語の途中で折らない。 */
+.jpb{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+/* 横にスクロールできる表：語の途中では折らず、列を語の幅まで広げる */
+:is(.jpb,.x-guide) .cmp-wrap table :is(th,td){word-break:keep-all!important;overflow-wrap:break-word!important}
+/* 最後の1〜2文字だけが次の行に落ちるのを防ぐ（見出しは行の長さをそろえ、文章は最後の行を短くしすぎない） */
+@media(max-width:760px){
+  :is(.jpb,.x-guide,.x-root) :is(h1,h2,h3,h4,summary,.btn,.faq-q,.cta-mini-title){text-wrap:balance}
+  :is(.jpb,.x-guide,.x-root) :is(p,li,dd,dt,td,th,figcaption):not(.faq-q,.cta-mini-title){text-wrap:pretty}
+}
+/* Firefox は flex／grid の直下の <wbr> で箱を分けてしまうため、文節の折り返しを使わない（xguide.css 末尾と同じ） */
+@supports (-moz-appearance:none){.jpb wbr{display:none}.jpb:not(.x-root){word-break:normal}}

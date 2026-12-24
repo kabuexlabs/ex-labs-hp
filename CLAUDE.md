@@ -30,6 +30,9 @@
 - これまでの結果（判断の材料）：辞書的な語のページは表示が大きく伸びるがクリックは少ない（/guide/moyooshimono/：7日で表示5,037・クリック6）。施設担当者や発注者が調べる語、行き先を探す語のほうがクリックにつながる。
 - 事実を確認できない内容（他社の料金・所要時間など）は、検索が多くても書かない。
 
+## 公演カードの項目とスマホの改行（2026-12-24 ユーザー指示。「今後これはルールとして」）
+- 正本は **`.claude/skills/exlabs-hp-hyoji/SKILL.md`**。公演・実績のカードやページを足す・直すときは必ず読む。要点：公演カードに「ex Labs企画／主催」と開催日を書かない、開催地と題名を途中で折らない、日本語は文節の切れ目だけで折る（`JpBreak.astro`・`TitleLines.astro`・`src/lib/jpWbr.ts`）。確認は `node scripts/serve-build.mjs` ＋ `node scripts/linebreak-check.mjs`。
+
 ## 配信での活用事例（2026-12-22 ユーザー指示）
 - 「こちらの配信でコンテンツが活用されました」の事例は `src/data/streamCases.ts` に1件足すと、トップの「主な実績」・/works/ のマダミス・/toudaimurder/ と /toudaimurder/about/ の「活用実績」の4か所に出る。配信者名（`channel`）・配信の題名（`videoTitle`）・作品（`work`）は確認できたら入れる（入れると文に自動で入る）。YouTube はこの環境から開けない。YouTube のサムネイル画像は CSP（vercel.json の img-src）で読めないため使っていない。
 

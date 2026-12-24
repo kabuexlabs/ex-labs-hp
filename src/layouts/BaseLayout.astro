@@ -10,6 +10,7 @@ import '../styles/xguide.css';
 import '../styles/xtone.css';
 import { jsonLd } from '../lib/microcms';
 import { ORG_NAME, ORG_ALT_NAMES, ORG_DESCRIPTION, ORG_KNOWS_ABOUT, ORG_OFFERS } from '../data/org';
+import JpBreak from '../components/JpBreak.astro';
 
 export interface Props {
   title?: string;
@@ -199,7 +200,7 @@ const orgLd = {
 
 <SiteHeader ctaHref={renewal ? '#contact' : '/#contact'} />
 
-<main class={renewal ? 'x-root' : undefined} lang="ja"><slot /></main>
+<main class={renewal ? 'x-root jpb' : isArticle ? undefined : 'jpb'} lang="ja">{isArticle ? <slot /> : <JpBreak><slot /></JpBreak>}</main>
 
 <div class={`x-end${renewal && contact ? ' has-contact' : ''}`} id={renewal && contact ? 'contact' : undefined}>
   <div class="x-end-in">

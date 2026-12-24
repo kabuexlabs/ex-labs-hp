@@ -7,6 +7,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ListHero from '../../components/x/ListHero.astro';
 import SecHead from '../../components/x/SecHead.astro';
 import Cls from '../../components/x/Cls.astro';
+import TitleLines from '../../components/x/TitleLines.astro';
 import { findLinkPreviewTarget } from '../../lib/linkPreview';
 import LinkPreviewScript from '../../components/LinkPreviewScript.astro';
 import Ph from '../../components/x/Ph.astro';
@@ -89,7 +90,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
           <img src={v.img} alt={v.title} width="880" height="1246" loading="lazy" decoding="async">
           <div>
             <p class="xw-up-tag"><span class="k">{v.tag[0]}</span><span>{v.tag[1]}</span></p>
-            <h3 class="xw-up-t">{v.title}</h3>
+            <h3 class="xw-up-t x-tls"><TitleLines text={v.title} /></h3>
             <p class="xw-up-m">会場：{v.venue}<br>開催：{v.period}<br>{v.role}</p>
             <p class="xw-up-d"><Cls text={v.desc} emph={false} /></p>
           </div>
@@ -115,7 +116,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
             </div>
             <div class="xw-body">
               <p class="xw-client"><Cls text={w.client} emph={false} /><span style="margin:0 6px">/</span><Cls text={w.place} emph={false} /></p>
-              <h3 class="xw-t"><Cls text={w.title} emph={false} /></h3>
+              <h3 class="xw-t x-tls"><TitleLines text={w.title} /></h3>
               <p class="xw-d"><Cls text={w.desc} emph={false} /></p>
               {w.result && (
                 <div class="xw-res"><p class="xw-res-h">Result</p>{w.result.split('／').map((r) => <p class="xw-res-p"><Cls text={r} emph={false} /></p>)}</div>

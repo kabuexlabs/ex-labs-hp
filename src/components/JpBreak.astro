@@ -1,0 +1,8 @@
+---
+// 囲んだ部分の日本語を、文節で折り返すようにする（文言は変えない）。body に class="jpb" を付けて使う。
+// 解説記事・ブログは src/middleware.ts → articleHtml.ts が同じ処理をするので、ここでは囲まない。
+import '../styles/jpb.css';
+import { wbrHtml } from '../lib/jpWbr';
+const html = wbrHtml(await Astro.slots.render('default'), true);
+---
+<Fragment set:html={html} />

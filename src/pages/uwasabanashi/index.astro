@@ -6,6 +6,7 @@ import EventNotice from '../../components/EventNotice.astro';
 import DateGuideLinks from '../../components/guide/DateGuideLinks.astro';
 import { eventsData } from '../../data/events/index';
 import { jstDateString } from '../../lib/thisWeek';
+import JpBreak from '../../components/JpBreak.astro';
 // 公演「ウワサバナシ調査委員会」公式LP。
 // 検索インデックス許可済み（sitemap.xml の STATIC_PATHS にも掲載）。
 // コーポレートサイトとはデザイン系統が別物なので BaseLayout は
@@ -144,7 +145,8 @@ const faqs = [
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <SiteGuard />
 </head>
-<body>
+<body class="jpb">
+<JpBreak>
 
 <header class="hdr">
 <a href="#story">ストーリー</a>
@@ -396,6 +398,7 @@ const faqs = [
 </div>
 </footer>
 
+</JpBreak>
 <style is:global>
 :root{--accent:#5fc9dc;--bg:#0a0d10;--bg2:#10151a;--ink:#d9e2e6;--dim:#8a979e}
 html{scroll-behavior:smooth;overflow-x:clip}

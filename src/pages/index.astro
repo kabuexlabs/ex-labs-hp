@@ -7,6 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SecHead from '../components/x/SecHead.astro';
 import Ph from '../components/x/Ph.astro';
 import Cls from '../components/x/Cls.astro';
+import TitleLines from '../components/x/TitleLines.astro';
 import { eventsData } from '../data/events/index';
 import { guideArticles } from '../data/guides';
 import { jstDateString } from '../lib/thisWeek';
@@ -32,28 +33,26 @@ const lastDateOf = (workId: string, fallback?: string) => eventsData.occurrences
 // soldout: true で「完売」を表示（主催からの連絡で設定。公演データ src/data/events/occurrences.ts の空席状態も同じにする）
 const firstDateOf = (workId: string, fallback: string) => eventsData.occurrences.filter((o) => o.workId === workId && o.published && o.eventStatus !== 'cancelled').map((o) => o.date).sort()[0] ?? fallback;
 // region：東京・埼玉・京都など（2026-10-22 予約促進：トップで地域を明記し、「公演詳細」と「日程・空席」のリンクを分ける）。ticketUrl は予約サイト（空席はそこで確認）
-const allEvents: { title: string; host: string; place: string; desc: string; url: string; img: string; w: number; h: number; until?: string; soldout?: boolean; from?: string; period?: string; venueTag?: string; region?: string; ticketUrl?: string; saleUnconfirmed?: boolean }[] = [
+const allEvents: { title: string; place: string; desc: string; url: string; img: string; w: number; h: number; until?: string; soldout?: boolean; from?: string; venueTag?: string; region?: string; ticketUrl?: string; saleUnconfirmed?: boolean }[] = [
+  // カードの表示ルールは .claude/skills/exlabs-hp-hyoji/SKILL.md（主催・企画の社名と開催日は出さない、開催地と題名は途中で折らない）
   // from（初日）が未来のものは「近日公開」枠に出し、初日になったら自動で「現在実施中」へ移る
   {
     // 2026-12-20 ユーザー指示でトップに掲載（実績にも載せる）。日付・会場・題名は公式ページ /sunshine/ と同じ（変えるときは両方）
     title: '午前零時の幻想集 第二夜「水族館とさかさまの月」',
-    host: 'ex Labs企画',
     region: '東京',
     ticketUrl: 'https://escape.id/gensou-org/e-sunshine/',
     // 販売が始まっているかをこの環境から確認できていないので、「予約受付中」の表示は出さない（確認できたら外す）
     saleUnconfirmed: true,
-    place: 'サンシャイン水族館（東京・池袋）',
+    place: 'サンシャイン水族館',
     desc: '閉館後の\u200bサンシャイン水族館で、\u200b耳元で語られる言葉に導かれて\u200b館内を巡る\u200b物語体験。',
     url: 'https://kabuexlabs.com/sunshine/',
     img: '/assets/events/gensou2-kv.webp',
     w: 880, h: 1249,
     from: '2027-02-14',
     until: '2027-03-19',
-    period: '2027年2月14日〜3月19日の全10日間',
   },
   {
     title: '午前零時の幻想集 第一夜「草陰の夢」',
-    host: 'ex Labs企画',
     region: '東京',
     ticketUrl: 'https://escape.id/gensou-org/e-ichi/',
     place: '夢の島熱帯植物館',
@@ -65,11 +64,9 @@ const allEvents: { title: string; host: string; place: string; desc: string; url
     w: 880, h: 1246,
     from: '2026-11-05',
     until: '2026-11-22',
-    period: '2026年11月5日〜22日',
   },
   {
     title: 'ウワサバナシ調査委員会 case2「言祝ぎの家 -呪われた花嫁-」',
-    host: 'ex Labs主催',
     region: '埼玉',
     place: '埼玉県さいたま市（東京近郊）の一軒家',
     desc: '祝いの席に、\u200b招かれる。\u200b実際の一軒家を探索し、\u200b住人との会話や調査報告を通じて\u200b真相に迫る\u200bイマーシブホラー・ミステリー。',
@@ -79,14 +76,12 @@ const allEvents: { title: string; host: string; place: string; desc: string; url
     // 開催日は公演データ（src/data/events/occurrences.ts）から。初日までは「開催予定」枠に出る
     from: firstDateOf('kotohogi', '2026-10-23'),
     until: lastDateOf('kotohogi', '2026-11-03'),
-    period: '2026年10月23日〜11月3日の指定日',
     // 2026-10-15 主催（株式会社ex Labs）からの連絡で全公演完売
     soldout: true,
   },
   // 「7枚目のコンポジション」（京都市京セラ美術館、2026年11月21日〜23日）は、2026-11-21 の指示でトップの「現在実施中のイベント」から外した（実績の一覧には残す）
   {
     title: 'ウワサバナシ調査委員会 case1',
-    host: 'ex Labs主催',
     place: '渋谷サクラステージ',
     desc: '東急不動産株式会社様・\u200b404 Not Found様・\u200bTSUTAYA様のご協力のもと、\u200b渋谷サクラステージを周遊し\u200b都市伝説の謎を解き明かす\u200bイマーシブ体験。',
     url: 'https://kabuexlabs.com/uwasabanashi/',
@@ -97,7 +92,6 @@ const allEvents: { title: string; host: string; place: string; desc: string; url
   },
   {
     title: '怪盗と秘密の試験',
-    host: 'IMMERSIVE ILLUSION',
     place: '東京・六本木',
     desc: '日本一になった実績のある\u200bマジシャン様との\u200bコラボレーションによる、\u200b怪盗の「秘密の試験」に挑む\u200bマジック×イマーシブ公演。\u200b舞台は六本木の会員制バー。',
     url: 'https://kabuexlabs.com/kaitou/',
@@ -108,7 +102,6 @@ const allEvents: { title: string; host: string; place: string; desc: string; url
   },
   {
     title: 'ロスト・フレーム',
-    host: '体験する美術館',
     place: '下北沢',
     desc: '下北沢の街に散らばった\u200b絵画を探し、\u200b隠された物語を辿る──\u200b絵画と街が交差する\u200b周遊型アートイマーシブ。',
     url: 'https://kabuexlabs.com/taikenbizyutu/lostframe/',
@@ -284,10 +277,10 @@ const railStyle = (gtc: string, gap: string, col: string, mt?: string) => `--gtc
             {e.soldout && <span class="xt-ev-stamp" aria-hidden="true">完売</span>}
           </a>
           <div>
-            <p class="xt-ev-org"><span class="x-bl">{e.region && <strong class="xt-ev-rg">{e.region}</strong>}{e.host}</span><span class="x-bl">開催地：{e.place}{e.until === todayJst && '｜本日最終日'}</span></p>
+            <p class="xt-ev-org"><span class="x-bl">{e.region && <strong class="xt-ev-rg">{e.region}</strong>}<span class="xt-ev-pl"><Cls text={`開催地：${e.place}`} emph={false} /></span>{e.until === todayJst && <span class="xt-ev-pl">本日最終日</span>}</span></p>
             {e.soldout ? <p class="xt-ev-so is-big">完売</p> : e.ticketUrl && !e.saleUnconfirmed && <p class="xt-ev-so">開催中・予約受付中<span class="xt-ev-so-n">空席は予約サイトで確認</span></p>}
             {e.venueTag && <p class="xt-ev-pub"><span class="k">公共施設で開催</span><span class="v">{e.venueTag}</span></p>}
-            <h3 class="xt-ev-t"><a href={e.url} data-track="show" data-show={e.id} data-place="home-now">{e.title}</a></h3>
+            <h3 class="xt-ev-t x-tls"><a href={e.url} data-track="show" data-show={e.id} data-place="home-now"><TitleLines text={e.title} /></a></h3>
             <p class="xt-ev-d"><Cls text={e.desc} emph={false} /></p>
             <p class="xt-ev-links"><a href={e.url} class="xt-ev-link" data-track="show" data-show={e.id} data-place="home-now">公演詳細 →</a>{!e.soldout && e.ticketUrl && <a href={e.ticketUrl} class="xt-ev-link is-ticket" target="_blank" rel="noopener" data-track="ticket" data-show={e.id} data-place="home-body">日程・空席を見る ↗</a>}</p>
           </div>
@@ -308,11 +301,11 @@ const railStyle = (gtc: string, gap: string, col: string, mt?: string) => `--gtc
                 {e.soldout && <span class="xt-ev-stamp" aria-hidden="true">完売</span>}
               </a>
               <div>
-                <p class="xt-ev-org"><span class="x-bl">{e.region && <strong class="xt-ev-rg">{e.region}</strong>}{e.host}</span><span class="x-bl">開催地：{e.place}</span></p>
+                <p class="xt-ev-org"><span class="x-bl">{e.region && <strong class="xt-ev-rg">{e.region}</strong>}<span class="xt-ev-pl"><Cls text={`開催地：${e.place}`} emph={false} /></span></span></p>
                 {e.soldout && <p class="xt-ev-so is-big">完売</p>}
                 {e.venueTag && <p class="xt-ev-pub"><span class="k">公共施設で開催</span><span class="v">{e.venueTag}</span></p>}
-                <p class="xt-ev-so is-soon">開催｜{e.period}{!e.soldout && e.ticketUrl && !e.saleUnconfirmed && '｜予約受付中'}</p>
-                <h3 class="xt-ev-t"><a href={e.url} data-track="show" data-show={id} data-place="home-soon">{e.title}</a></h3>
+                {!e.soldout && e.ticketUrl && !e.saleUnconfirmed && <p class="xt-ev-so is-soon">予約受付中</p>}
+                <h3 class="xt-ev-t x-tls"><a href={e.url} data-track="show" data-show={id} data-place="home-soon"><TitleLines text={e.title} /></a></h3>
                 <p class="xt-ev-d"><Cls text={e.desc.replace(/\u200b/g, '')} emph={false} /></p>
                 <p class="xt-ev-links"><a href={e.url} class="xt-ev-link" data-track="show" data-show={id} data-place="home-soon">公演詳細 →</a>{!e.soldout && e.ticketUrl && <a href={e.ticketUrl} class="xt-ev-link is-ticket" target="_blank" rel="noopener" data-track="ticket" data-show={id} data-place="home-body">日程・空席を見る ↗</a>}</p>
               </div>
@@ -403,7 +396,7 @@ const railStyle = (gtc: string, gap: string, col: string, mt?: string) => `--gtc
           <div>
             {w.tag && <p class="xt-work-tag">{w.tag}</p>}
             <p class="xt-work-client">{w.client}</p>
-            <h3 class="xt-work-t"><Cls text={w.title} emph={false} /></h3>
+            <h3 class="xt-work-t x-tls"><TitleLines text={w.title} /></h3>
             <p class="xt-work-d"><Cls text={w.desc} emph={false} /></p>
             {w.href && (w.href.startsWith('http')
               ? <p class="xt-work-link"><a href={w.href} target="_blank" rel="noopener" data-track="show" data-show={w.panel ? 'stream-case' : 'ntv'} data-place="home-works">{w.linkLabel ?? '公式サイト'} ↗</a></p>
@@ -608,6 +601,7 @@ const railStyle = (gtc: string, gap: string, col: string, mt?: string) => `--gtc
 .xt-ev-so.is-soon{background:#fff;letter-spacing:.04em}
 .xt-ev-so{justify-self:start;margin:6px 0 0;display:inline-block;padding:3px 12px;background:var(--x-lime);color:var(--x-ink);font-weight:800;font-size:13px;letter-spacing:.12em}
 .xt-ev-org{margin:0;font-size:12px;line-height:1.7;color:var(--x-pale2)}
+.xt-ev-pl{display:inline-block}
 .xt-ev-t{margin:8px 0;font-family:var(--x-min);font-weight:600;font-size:clamp(16px,4.6vw,19px);line-height:1.5}
 .xt-ev-d{margin:0;font-size:13px;line-height:1.85;color:var(--x-pale)}
 .xt-ev-img{display:block;position:relative}

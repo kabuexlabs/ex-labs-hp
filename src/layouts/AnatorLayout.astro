@@ -6,6 +6,7 @@ import SiteGuard from '../components/SiteGuard.astro';
 // ヘッダー/フッターをここで完結させる (smystery / toudaimurder と同じ方式)。
 // Claude Design のハンドオフ (ANATOR.dc.html) を Astro に移植したもの。
 import { jsonLd } from '../lib/microcms';
+import JpBreak from '../components/JpBreak.astro';
 
 export interface Props {
   title?: string;
@@ -90,7 +91,8 @@ const orgLd = {
 <slot name="head" />
 <SiteGuard />
 </head>
-<body style={`--accent:${accent}`}>
+<body class="jpb" style={`--accent:${accent}`}>
+<JpBreak>
 
 <nav id="sitenav" class="sitenav">
   <a class="brand" href={`${base}/#top`} aria-label="ANATOR トップ">
@@ -117,6 +119,7 @@ const orgLd = {
   <p class="copy">本サイトに掲載の文章・画像等の無断転載・複製を禁じます。</p>
 </footer>
 
+</JpBreak>
 <style is:global>
 html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
 /* キーボード操作のフォーカスリング（マウスでは出ない）。 */

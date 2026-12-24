@@ -4,6 +4,7 @@ import SiteGuard from '../components/SiteGuard.astro';
 // 本体サイトとは別ブランドのマイクロサイトなので BaseLayout は使わず、
 // フォント・配色・ヘッダー/フッターをここで完結させる。
 import { jsonLd } from '../lib/microcms';
+import JpBreak from '../components/JpBreak.astro';
 
 export interface Props {
   title?: string;
@@ -94,7 +95,8 @@ const orgLd = {
 <slot name="head" />
 <SiteGuard />
 </head>
-<body>
+<body class="jpb">
+<JpBreak>
 <div class:list={['pg', { pgwide: wide }]}>
 <slot name="rail" />
 <header class="hdr">
@@ -131,6 +133,7 @@ const orgLd = {
 </slot>
 </div>
 
+</JpBreak>
 <style is:global>
 html{scroll-behavior:smooth;overflow-x:clip}
 /* キーボード操作のフォーカスリング（マウスでは出ない）。 */

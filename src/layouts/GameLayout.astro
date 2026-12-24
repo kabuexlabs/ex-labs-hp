@@ -9,6 +9,7 @@ import { jsonLd } from '../lib/microcms';
 import SiteHeader from '../components/x/SiteHeader.astro';
 import SiteFooter from '../components/x/SiteFooter.astro';
 import '../styles/x.css';
+import JpBreak from '../components/JpBreak.astro';
 
 export interface Props {
   title?: string;
@@ -72,7 +73,8 @@ const orgLd = {
 <slot name="head" />
 <SiteGuard />
 </head>
-<body>
+<body class="jpb">
+<JpBreak>
 <SiteHeader />
 <div class="page">
 <slot />
@@ -81,6 +83,7 @@ const orgLd = {
 </div>
 <div class="x-end"><div class="x-end-in"><SiteFooter /></div></div>
 
+</JpBreak>
 <style is:global>
 .game-guides{margin:0;padding:32px 24px 40px;text-align:center;font-size:12.5px;line-height:2;color:rgba(51,48,43,.7)}
 .game-guides a{text-decoration:underline;text-underline-offset:3px}
