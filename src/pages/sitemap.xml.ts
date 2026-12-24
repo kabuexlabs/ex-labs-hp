@@ -271,7 +271,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/guide/immersive/': '2026-10-09',
     '/media/': '2026-12-18',
     '/company/': '2026-12-20',
-    '/company/iida-yuki/': '2026-12-18',
+    '/company/iida-yuki/': '2026-12-24',
     '/taikenbizyutu/': '2026-10-15',
     '/taikenbizyutu/7th-composition/': '2026-10-15',
     '/taikenbizyutu/lostframe/': '2026-09-03',
