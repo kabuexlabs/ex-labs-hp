@@ -102,14 +102,19 @@ const STORY = [
 let storyLine = 0;
 const storyParas = STORY.map((para) => para.map((l) => ({ l, i: storyLine++ })));
 const title = `${TITLE}｜サンシャイン水族館の夜のイマーシブ体験`;
-const description = '閉館後のサンシャイン水族館で、耳元の声に導かれて夜の水槽を巡る体験型イベント「午前零時の幻想集 第二夜『水族館とさかさまの月』」。2027年2月14日〜3月19日の全10日間、各日18:50〜19:50の10分おきに集合、所要約70分。参加費5,800円（税込・水族館の入館料込み）。';
+// 集合時刻。2026-12-25 ユーザー指示で 20:00 の回を追加（1日7回 → 8回）。回数・1日の定員・最終回の終了時刻・説明文・構造化データはここから計算する（手で書き換えない）
+const times = ['18:50', '19:00', '19:10', '19:20', '19:30', '19:40', '19:50', '20:00'];
+const PER_SLOT = 36; // 各回の定員（6名×6グループ）
+const DAY_MAX = PER_SLOT * times.length; // 1日の最大人数（36×8＝288名）
+// 最終回の終了時刻＝最後の集合時刻＋所要約70分
+const LAST_END = (() => { const [h, m] = times[times.length - 1].split(':').map(Number); const t = h * 60 + m + 70; return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; })();
+const description = `閉館後のサンシャイン水族館で、耳元の声に導かれて夜の水槽を巡る体験型イベント「午前零時の幻想集 第二夜『水族館とさかさまの月』」。2027年2月14日〜3月19日の全10日間、各日${times[0]}〜${times[times.length - 1]}の10分おきに集合、所要約70分。参加費5,800円（税込・水族館の入館料込み）。`;
 
 // ---- 開催日（原稿「開催概要・日程」）。2026-11-19 ユーザーより本確定の連絡（2月：14・21・23日／3月：4・11・12・16・17・18・19日の全10日間。曜日は暦で照合済み） ----
 const months = [
   { m: '02', label: 'FEB', days: [{ d: 14, w: '日' }, { d: 21, w: '日' }, { d: 23, w: '火・祝' }] },
   { m: '03', label: 'MAR', days: [{ d: 4, w: '木' }, { d: 11, w: '木' }, { d: 12, w: '金' }, { d: 16, w: '火' }, { d: 17, w: '水' }, { d: 18, w: '木' }, { d: 19, w: '金' }] },
 ];
-const times = ['18:50', '19:00', '19:10', '19:20', '19:30', '19:40', '19:50'];
 
 // 体験のポイント（「異変を探す」は削除。FAQ の「生き物は見られますか」は 01 にまとめた。「お連れ様は同じグループ」は原稿で未確定のまま、いまはどこにも載せていない）
 const points = [
@@ -131,12 +136,12 @@ const flow = [
   { t: '', k: '聞き取り', s: 'スポットで登場人物と出会い、話を聞きます。' },
   { t: '', k: '探索', s: '' },
   { t: '', k: '結末', s: '物語が結末を迎えます。' },
-  { t: '20:00頃', k: '終了', s: 'スタッフの案内に従ってご退館ください。\n最終回は21:00ごろ終了します。' },
+  { t: '20:00頃', k: '終了', s: `スタッフの案内に従ってご退館ください。\n最終回は${LAST_END}ごろ終了します。` },
 ];
 
 const ticketRows = [
-  // 定員：6名×6グループ＝各回36名、36名×7回＝1日最大252名（2026-12-17。それまでは各回34名・1日最大238名）。ポイント04の「最大36名・6名ずつ・全6パターン」と必ずそろえる
-  { k: '定員', s: '各回36名様まで（1日最大252名）' },
+  // 定員：6名×6グループ＝各回36名、36名×8回＝1日最大288名（2026-12-25 に 20:00 の回を追加。それまでは7回・252名）。ポイント04の「最大36名・6名ずつ・全6パターン」と必ずそろえる
+  { k: '定員', s: `各回${PER_SLOT}名様まで（1日最大${DAY_MAX}名）` },
   { k: '最低催行人数', s: '各回1名から実施' },
   { k: '販売期間', s: '**y|各回の集合時刻の3時間前まで**' },
   { k: '販売方法', s: 'チケットサイトでの日時指定・先着順' },
@@ -261,14 +266,14 @@ const eventLd = {
   name: TITLE,
   description,
   startDate: '2027-02-14T18:50:00+09:00',
-  endDate: '2027-03-19T21:00:00+09:00',
+  endDate: `2027-03-19T${LAST_END}:00+09:00`,
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   eventStatus: 'https://schema.org/EventScheduled',
   location: venueLd,
   organizer: { '@type': 'Organization', name: '株式会社ex Labs', url: 'https://kabuexlabs.com/' },
   offers: RESERVE_URL && !ENDED ? { '@type': 'Offer', price: 5800, priceCurrency: 'JPY', url: RESERVE_URL } : undefined,
   subEvent: eventDates.map((d) => ({
-    '@type': 'Event', name: TITLE, startDate: `${d}T18:50:00+09:00`, endDate: `${d}T21:00:00+09:00`,
+    '@type': 'Event', name: TITLE, startDate: `${d}T18:50:00+09:00`, endDate: `${d}T${LAST_END}:00+09:00`,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled', location: venueLd,
   })),
 };
@@ -902,7 +907,7 @@ ul,ol{padding:0;list-style:none}
         ))}
       </div>
 
-      <h3 class="sub fi">集合時刻<small>各日7回</small></h3>
+      <h3 class="sub fi">集合時刻<small>各日{times.length}回</small></h3>
       <div class="times stg">{times.map((t, i) => <span style={`--i:${i}`}>{t}</span>)}</div>
 
       <MustBring />
