@@ -33,7 +33,9 @@ const lastDateOf = (workId: string, fallback?: string) => eventsData.occurrences
 // soldout: true で「完売」を表示（主催からの連絡で設定。公演データ src/data/events/occurrences.ts の空席状態も同じにする）
 const firstDateOf = (workId: string, fallback: string) => eventsData.occurrences.filter((o) => o.workId === workId && o.published && o.eventStatus !== 'cancelled').map((o) => o.date).sort()[0] ?? fallback;
 // region：東京・埼玉・京都など（2026-10-22 予約促進：トップで地域を明記し、「公演詳細」と「日程・空席」のリンクを分ける）。ticketUrl は予約サイト（空席はそこで確認）
-const allEvents: { title: string; place: string; desc: string; url: string; img: string; w: number; h: number; until?: string; soldout?: boolean; from?: string; venueTag?: string; region?: string; ticketUrl?: string; saleUnconfirmed?: boolean }[] = [
+// 「予約受付中」を出してよいか。saleUnconfirmed（販売開始を確認できていない）の間は出さない。saleFrom（販売開始の日時）があれば、その時刻から出す
+const saleOpen = (e: { saleUnconfirmed?: boolean; saleFrom?: string }) => !e.saleUnconfirmed && (!e.saleFrom || Date.now() >= Date.parse(e.saleFrom));
+const allEvents: { title: string; place: string; desc: string; url: string; img: string; w: number; h: number; until?: string; soldout?: boolean; from?: string; venueTag?: string; region?: string; ticketUrl?: string; saleUnconfirmed?: boolean; saleFrom?: string }[] = [
   // カードの表示ルールは .claude/skills/exlabs-hp-hyoji/SKILL.md（主催・企画の社名と開催日は出さない、開催地と題名は途中で折らない）
   // from（初日）が未来のものは「近日公開」枠に出し、初日になったら自動で「現在実施中」へ移る
   {
@@ -41,8 +43,8 @@ const allEvents: { title: string; place: string; desc: string; url: string; img:
     title: '午前零時の幻想集 第二夜「水族館とさかさまの月」',
     region: '東京',
     ticketUrl: 'https://escape.id/gensou-org/e-sunshine/',
-    // 販売が始まっているかをこの環境から確認できていないので、「予約受付中」の表示は出さない（確認できたら外す）
-    saleUnconfirmed: true,
+    // 販売開始は 2026-12-25 19:00（日本時間。2026-12-25 ユーザーがチケットサイトの設定を確認）。この時刻から「予約受付中」を出す（saleOpen が判定。手で書き換えない）
+    saleFrom: '2026-12-25T19:00:00+09:00',
     place: 'サンシャイン水族館',
     desc: '閉館後の\u200bサンシャイン水族館で、\u200b耳元で語られる言葉に導かれて\u200b館内を巡る\u200b物語体験。',
     url: 'https://kabuexlabs.com/sunshine/',
@@ -278,7 +280,7 @@ const railStyle = (gtc: string, gap: string, col: string, mt?: string) => `--gtc
           </a>
           <div>
             <p class="xt-ev-org"><span class="x-bl">{e.region && <strong class="xt-ev-rg">{e.region}</strong>}<span class="xt-ev-pl"><Cls text={`開催地：${e.place}`} emph={false} /></span>{e.until === todayJst && <span class="xt-ev-pl">本日最終日</span>}</span></p>
-            {e.soldout ? <p class="xt-ev-so is-big">完売</p> : e.ticketUrl && !e.saleUnconfirmed && <p class="xt-ev-so">開催中・予約受付中<span class="xt-ev-so-n">空席は予約サイトで確認</span></p>}
+            {e.soldout ? <p class="xt-ev-so is-big">完売</p> : e.ticketUrl && saleOpen(e) && <p class="xt-ev-so">開催中・予約受付中<span class="xt-ev-so-n">空席は予約サイトで確認</span></p>}
             {e.venueTag && <p class="xt-ev-pub"><span class="k">公共施設で開催</span><span class="v">{e.venueTag}</span></p>}
             <h3 class="xt-ev-t x-tls"><a href={e.url} data-track="show" data-show={e.id} data-place="home-now"><TitleLines text={e.title} /></a></h3>
             <p class="xt-ev-d"><Cls text={e.desc} emph={false} /></p>
@@ -304,7 +306,7 @@ const railStyle = (gtc: string, gap: string, col: string, mt?: string) => `--gtc
                 <p class="xt-ev-org"><span class="x-bl">{e.region && <strong class="xt-ev-rg">{e.region}</strong>}<span class="xt-ev-pl"><Cls text={`開催地：${e.place}`} emph={false} /></span></span></p>
                 {e.soldout && <p class="xt-ev-so is-big">完売</p>}
                 {e.venueTag && <p class="xt-ev-pub"><span class="k">公共施設で開催</span><span class="v">{e.venueTag}</span></p>}
-                {!e.soldout && e.ticketUrl && !e.saleUnconfirmed && <p class="xt-ev-so is-soon">予約受付中</p>}
+                {!e.soldout && e.ticketUrl && saleOpen(e) && <p class="xt-ev-so is-soon">予約受付中</p>}
                 <h3 class="xt-ev-t x-tls"><a href={e.url} data-track="show" data-show={id} data-place="home-soon"><TitleLines text={e.title} /></a></h3>
                 <p class="xt-ev-d"><Cls text={e.desc.replace(/\u200b/g, '')} emph={false} /></p>
                 <p class="xt-ev-links"><a href={e.url} class="xt-ev-link" data-track="show" data-show={id} data-place="home-soon">公演詳細 →</a>{!e.soldout && e.ticketUrl && <a href={e.ticketUrl} class="xt-ev-link is-ticket" target="_blank" rel="noopener" data-track="ticket" data-show={id} data-place="home-body">日程・空席を見る ↗</a>}</p>
