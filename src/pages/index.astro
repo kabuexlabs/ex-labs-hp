@@ -46,7 +46,7 @@ const allEvents: { title: string; place: string; desc: string; url: string; img:
     // 販売開始は 2026-12-25 19:00（日本時間。2026-12-25 ユーザーがチケットサイトの設定を確認）。この時刻から「予約受付中」を出す（saleOpen が判定。手で書き換えない）
     saleFrom: '2026-12-25T19:00:00+09:00',
     place: 'サンシャイン水族館',
-    desc: '閉館後の\u200bサンシャイン水族館で、\u200b耳元で語られる言葉に導かれて\u200b館内を巡る\u200b物語体験。',
+    desc: '閉館後の\u200bサンシャイン水族館で、\u200b耳元の声と\u200b演者に導かれて\u200b館内を巡る\u200b物語体験。',
     url: 'https://kabuexlabs.com/sunshine/',
     img: '/assets/events/gensou2-kv.webp',
     w: 880, h: 1249,
@@ -150,7 +150,7 @@ const homeFaqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 // img が空の実績（テレビ番組など、使える画像がないもの）は文字だけのパネルで出す。外部サイトへのリンクは linkLabel を付けて別タブで開く
 const works: { img: string; cat: string; client: string; title: string; desc: string; tag?: string; href?: string; linkLabel?: string; panel?: string }[] = [
   // 2026-12-20 ユーザー指示で実績にも掲載し、いちばん左（先頭）に置く。最終日（2027-03-19）を過ぎたら、文を過去形に自動で切り替える
-  { img: '/assets/events/gensou2-kv.webp', cat: '企画', client: 'サンシャイン水族館（東京・池袋）', title: '午前零時の幻想集 第二夜「水族館とさかさまの月」', desc: `閉館後のサンシャイン水族館で、耳元で語られる言葉に導かれて館内を巡る物語体験。2027年2月14日〜3月19日の全10日間${todayJst > '2027-03-19' ? 'に開催しました。' : 'に開催します。'}`, tag: todayJst > '2027-03-19' ? '水族館で開催' : '2027年2月〜3月に開催', href: '/sunshine/' },
+  { img: '/assets/events/gensou2-kv.webp', cat: '企画', client: 'サンシャイン水族館（東京・池袋）', title: '午前零時の幻想集 第二夜「水族館とさかさまの月」', desc: `閉館後のサンシャイン水族館で、耳元の声と演者に導かれて館内を巡る物語体験。2027年2月14日〜3月19日の全10日間${todayJst > '2027-03-19' ? 'に開催しました。' : 'に開催します。'}`, tag: todayJst > '2027-03-19' ? '水族館で開催' : '2027年2月〜3月に開催', href: '/sunshine/' },
   { img: '', cat: 'ミステリー企画', client: '日本テレビ', title: '金曜ミステリークラブ!!!', desc: '日本テレビの番組『金曜ミステリークラブ!!!』（毎週金曜19時）に、ミステリー企画で参画しました。', tag: 'テレビ番組', href: 'https://www.ntv.co.jp/friday-mystery/', linkLabel: '番組公式サイト' },
   { img: '/assets/events/gensou-kv.webp', cat: '企画・主催', client: '夢の島熱帯植物館（東京都）', title: '午前零時の幻想集 第一夜「草陰の夢」', desc: '東京都の夢の島熱帯植物館で、夜の館内を巡りながら物語を体験するイマーシブ公演を開催。2026年11月5日〜22日。', tag: '公共施設で開催｜東京都の熱帯植物館', href: '/gensou/' },
   { img: '/assets/events/7th-composition-kv.webp', cat: '企画・主催', client: '京都市京セラ美術館（京都市）', title: '7枚目のコンポジション', desc: '京都市京セラ美術館で、絵画を鑑賞しながら物語に巻き込まれていく60分の絵画×イマーシブ体験を開催。2026年11月21日〜23日。', tag: '公共施設で開催｜京都市の美術館', href: '/taikenbizyutu/7th-composition/' },
