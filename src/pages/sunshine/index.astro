@@ -13,14 +13,11 @@
 // 原稿で 🟥 が付いた未確定の文は、MARK_TBD が true の間「要確認」「未定」の印を付けて出す（Tx.astro）。文中の「**語句**」は下線の強調。
 //
 // URL（2026-12-16 ユーザー指示で確定）：/sunshine/。旧・関係者確認用の /preview/gensou-minasoko-mbyzr3md/ は同じ場所の index.astro が 301 で転送する。
-// URL は確定したが、検索にはまだ出していない（未確定の項目とチケット販売URLが残っているため。出すのはユーザーの「公開して」の後）：
-//  - sitemap・llms.txt・ナビ・他ページからリンクしない。
-//  - meta robots noindex ＋ レスポンスヘッダー X-Robots-Tag（このページで付ける。/preview/ の外なので vercel.json の一括指定は効かない）。
-//  - 環境変数 GENSOU2_PREVIEW_PASSWORD を設定すると Basic 認証（ユーザー名は任意）。未設定なら URL を知っていれば見られる。
-//  - CDN にキャッシュさせない（Cache-Control: private, no-store をこのページで付ける。middleware は cache-control が付いた応答を上書きしない）。
-// 検索に出すとき：noIndexHeaders と meta robots を外し、canonical・OGP を足し、sitemap・llms.txt に登録、MARK_TBD を false に。
+// 2026-12-26 ユーザー指示で検索に出した（「Google検索で表示されない。表示できるようにしてほしい」）：
+//  - meta robots の noindex、レスポンスヘッダー X-Robots-Tag、Cache-Control: private, no-store、合言葉（GENSOU2_PREVIEW_PASSWORD の Basic 認証）を外した。
+//  - canonical を足し、sitemap・llms.txt に登録、/gensou/（第一夜）から次回作としてリンク。OGP は 2026-12-20 に追加済み。
+//  - キャッシュは middleware の既定（ほかの公開ページと同じ）。
 export const prerender = false;
-import { timingSafeEqual } from 'node:crypto';
 import SiteGuard from '../../components/SiteGuard.astro';
 import J from '../../components/gensou/J.astro';
 import Tx from '../../components/gensou/Tx.astro';
@@ -31,27 +28,7 @@ import { mediaItems } from '../../data/media';
 // 題名・販売ページ・開催日・券種の呼び名は、診断ページ（/sunshine/shindan/）と共通（2026-12-26。値は src/data/sunshine.ts で直す）
 import { SUNSHINE_TITLE, SUNSHINE_RESERVE_URL, SUNSHINE_MONTHS, SUNSHINE_DATES, SUNSHINE_PICK, sunshineEnded } from '../../data/sunshine';
 
-const readEnv = (name: string) => ((import.meta.env as Record<string, string | undefined>)[name] ?? process.env[name])?.trim() || undefined;
-const PREVIEW_PASSWORD = readEnv('GENSOU2_PREVIEW_PASSWORD');
-const safeEqual = (a: string, b: string) => { const x = Buffer.from(a); const y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
-const noIndexHeaders = { 'X-Robots-Tag': 'noindex, nofollow, noarchive', 'Cache-Control': 'private, no-store' };
-if (PREVIEW_PASSWORD) {
-  const m = /^Basic\s+([A-Za-z0-9+/=]+)$/i.exec(Astro.request.headers.get('authorization') ?? '');
-  let ok = false;
-  if (m) {
-    try {
-      const decoded = Buffer.from(m[1], 'base64').toString('utf8');
-      ok = safeEqual(decoded.slice(decoded.indexOf(':') + 1), PREVIEW_PASSWORD);
-    } catch { ok = false; }
-  }
-  if (!ok) {
-    return new Response('認証が必要です（関係者確認用ページ）', {
-      status: 401,
-      headers: { ...noIndexHeaders, 'WWW-Authenticate': 'Basic realm="preview", charset="UTF-8"', 'Content-Type': 'text/plain; charset=utf-8' },
-    });
-  }
-}
-for (const [k, v] of Object.entries(noIndexHeaders)) Astro.response.headers.set(k, v);
+const CANONICAL = 'https://kabuexlabs.com/sunshine/';
 
 // ---- 確定したら埋める項目 ----
 // 原稿の 🟥（未確定）に「要確認」の印を付けるか。本公開の前に false にし、未定の項目が残っていないか確認する
@@ -281,6 +258,8 @@ const eventLd = {
   '@type': 'EventSeries',
   name: TITLE,
   description,
+  url: CANONICAL,
+  image: 'https://kabuexlabs.com/assets/gensou2/ogp.jpg',
   startDate: '2027-02-14T18:50:00+09:00',
   endDate: `2027-03-19T${LAST_END}:00+09:00`,
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
@@ -302,13 +281,14 @@ const eventLd = {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content={description}>
+<link rel="canonical" href={CANONICAL}>
 {/* リンクを貼ったとき（LINE・X・Slack など）に出る題名・説明・画像。2026-12-20 追加：これが無く、LINE に仮題「水底の夢」の頃の情報が残っていた。
     画像は支給のバナー（1500×500）の中央を 1200×630 に切り出したもの。題名を変えるときは TITLE を直せばここも変わる */}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="午前零時の幻想集">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
-<meta property="og:url" content="https://kabuexlabs.com/sunshine/">
+<meta property="og:url" content={CANONICAL}>
 <meta property="og:image" content="https://kabuexlabs.com/assets/gensou2/ogp.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -317,8 +297,6 @@ const eventLd = {
 <meta name="twitter:title" content={title}>
 <meta name="twitter:description" content={description}>
 <meta name="twitter:image" content="https://kabuexlabs.com/assets/gensou2/ogp.jpg">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#03004c">
 <script type="application/ld+json" set:html={JSON.stringify(eventLd)} />
 <link rel="icon" href="/favicon.ico" sizes="48x48">

@@ -7,36 +7,14 @@
 //  - 診断の物語は公演の内容とは別のお話。脚本の中身は書かない（画面にも「公演の内容とは別のお話です」と出す）。
 //  - 結果を共有するときの URL は ?r=<結果> 付き。そのURLでは、リンクを貼ったときの題名と画像（OGP）が結果ごとに変わる。
 //    共有された URL から来た人には結果を見せず、「シェアされた結果」と「診断をはじめる」を出す。
-//  - 検索に出すかどうかは LP と同じ扱い（いまは noindex。sitemap・llms.txt に載せない。合言葉 GENSOU2_PREVIEW_PASSWORD も LP と共通）。
+//  - 検索の扱いは LP と同じ（LP は 2026-12-26 に検索に出た。このページも noindex・合言葉なしで、canonical は ?r= を除いた URL、sitemap・llms.txt に登録）。
+//    キャッシュは middleware の既定（ほかの公開ページと同じ。?r= ごとに別の応答として残る）。
 //  - 計測：/api/track の quiz（start／a<話>-<選択肢>／done-<結果>／share-<方法>／retry）。個人情報は送らない。管理画面 /contact/admin/ で見られる。
 export const prerender = false;
-import { timingSafeEqual } from 'node:crypto';
 import SiteGuard from '../../../components/SiteGuard.astro';
 import J from '../../../components/gensou/J.astro';
 import { SUNSHINE_TITLE, SUNSHINE_RESERVE_URL, SUNSHINE_PICK, sunshineEnded } from '../../../data/sunshine';
 import { SHINDAN_STORIES, SHINDAN_RESULTS, SHINDAN_RELATION_TEXT, partnerLabel, relationLabel, isResultKey, shindanTable } from '../../../lib/sunshineShindan';
-
-const readEnv = (name: string) => ((import.meta.env as Record<string, string | undefined>)[name] ?? process.env[name])?.trim() || undefined;
-const PREVIEW_PASSWORD = readEnv('GENSOU2_PREVIEW_PASSWORD');
-const safeEqual = (a: string, b: string) => { const x = Buffer.from(a); const y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
-const noIndexHeaders = { 'X-Robots-Tag': 'noindex, nofollow, noarchive', 'Cache-Control': 'private, no-store' };
-if (PREVIEW_PASSWORD) {
-  const m = /^Basic\s+([A-Za-z0-9+/=]+)$/i.exec(Astro.request.headers.get('authorization') ?? '');
-  let ok = false;
-  if (m) {
-    try {
-      const decoded = Buffer.from(m[1], 'base64').toString('utf8');
-      ok = safeEqual(decoded.slice(decoded.indexOf(':') + 1), PREVIEW_PASSWORD);
-    } catch { ok = false; }
-  }
-  if (!ok) {
-    return new Response('認証が必要です（関係者確認用ページ）', {
-      status: 401,
-      headers: { ...noIndexHeaders, 'WWW-Authenticate': 'Basic realm="preview", charset="UTF-8"', 'Content-Type': 'text/plain; charset=utf-8' },
-    });
-  }
-}
-for (const [k, v] of Object.entries(noIndexHeaders)) Astro.response.headers.set(k, v);
 
 const SITE = 'https://kabuexlabs.com';
 const PATH = '/sunshine/shindan/';
@@ -58,6 +36,8 @@ const description = `${N}つの短い物語を読んで「あなたなら、ど�
 const ogDescription = shared ? `あなたが記憶を分かち合うのは、誰？ ${N}つの短い物語で診断できます（約3分）。サンシャイン水族館の夜の体験型イベント「${SHORT}」。` : description;
 const ogImage = `${SITE}/assets/gensou2/shindan/${shared ? `og-${shared.key}` : 'og'}.jpg`;
 const pageUrl = `${SITE}${PATH}${shared ? `?r=${shared.key}` : ''}`;
+// 検索に出すのは ?r= を除いた URL だけ（共有された結果の URL は、題名と画像を変えるためのもの）
+const CANONICAL = `${SITE}${PATH}`;
 
 const CATCH = ['あなたが今夜、', '記憶を分かち合うのは', '誰ですか。'];
 // 選んだあとの文で、途中で折りたくない語（幅の狭い画面で「放って／おけなかった」のように割れるのを防ぐ）
@@ -95,6 +75,7 @@ const btnBubbles = Array.from({ length: 7 }, (_, i) => ({ x: 6 + ((i * 53) % 88)
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content={description}>
+<link rel="canonical" href={CANONICAL}>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="午前零時の幻想集">
 <meta property="og:title" content={title}>
@@ -108,8 +89,6 @@ const btnBubbles = Array.from({ length: 7 }, (_, i) => ({ x: 6 + ((i * 53) % 88)
 <meta name="twitter:title" content={title}>
 <meta name="twitter:description" content={ogDescription}>
 <meta name="twitter:image" content={ogImage}>
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#03004c">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="/favicon-ex.png">
