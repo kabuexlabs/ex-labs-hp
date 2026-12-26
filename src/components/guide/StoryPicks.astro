@@ -1,5 +1,5 @@
 ---
-// 意味解説記事（没入感・イマーシブ）から、実際に参加できる2公演（東京・京都）へ送る小さな紹介枠（2026-10-22 予約促進）。
+// 意味解説記事（没入感・イマーシブ）から、実際に参加できる自社公演へ送る小さな紹介枠（2026-10-22 予約促進、2026-12-26 サンシャイン公演を追加）。
 // 画像・地域・開催日・料金・リンク先は公演データ（src/data/events/）から取り、手書きしない。最終日を過ぎた公演は出さない。
 // 「公演詳細」（自社の公式ページ）と「日程・空席」（予約サイト）のリンクを分け、空席の有無は書かない。
 import { eventsData } from '../../data/events/index';
@@ -13,16 +13,17 @@ interface Props {
   title?: string;
   lead?: string;
   id?: string;
-  /** 出す公演（公演データの id）。既定は東京の幻想集と京都の7枚目 */
+  /** 出す公演（公演データの id）。会期が終わった公演は自動で消える */
   ids?: string[];
   eyebrow?: string;
 }
-const { place, title = '実際に物語の中に入ってみたい方へ', lead = '意味を知ったら、次は体験へ。いま参加できる自社公演を2つ紹介します。開催日は公演データの日付で、空席は予約サイトで確認できます。', id = 'now-showing', ids = ['gensou', '7th-composition'], eyebrow = 'NOW BOOKING' } = Astro.props;
+const { place, title = '実際に物語の中に入ってみたい方へ', lead = '意味を知ったら、次は体験へ。参加できる自社公演を紹介します。空席は予約サイトで確認できます。', id = 'now-showing', ids = ['sunshine', 'gensou', '7th-composition'], eyebrow = 'NOW BOOKING' } = Astro.props;
 const GUIDES: Record<string, { href: string; label: string }> = {
   gensou: { href: '/guide/yumenoshima-night/', label: '日程・チケットの選び方・行き方' },
   '7th-composition': { href: '/guide/kyoto-november-experience/', label: 'どんな体験か・休日の組み込み方' },
 };
 const WHAT: Record<string, string> = {
+  sunshine: '閉館後のサンシャイン水族館を、耳元の声と演者に導かれて巡る約70分の物語体験',
   gensou: '夜の夢の島熱帯植物館を巡り、キャストとの会話で物語を進める約50分の物語体験',
   '7th-composition': '美術館の地下1階で、絵画を鑑賞することが物語に参加するきっかけになる60分の物語体験',
 };

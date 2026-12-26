@@ -33,7 +33,7 @@ const CONTACT: Record<ServiceSlug, ContactType> = { nazotoki: 'kenshu', murder: 
 // 関連サービス：共通の一覧（SERVICE_LINKS）＋ページごとの追加（raw.related。施設活用・イマーシブ → 公共施設・文化施設）
 const related = [...SERVICE_LINKS, ...((raw.related ?? []) as typeof SERVICE_LINKS)].filter((l) => l.slug !== slug);
 const faqSec = sections.find((s) => s.type === 'faq');
-// 費用（金額）を載せている節（「ご依頼の条件」優先、なければ最初の節、FAQ だけなら FAQ）に「原価＋実績に対するレベニューシェア」の訴求を置く（FAQ は除く）
+// 費用（金額）を載せている節（「ご依頼の条件」優先、なければ最初の節、FAQ だけなら FAQ）にレベニューシェアの案内を置く（FAQ は除く）
 const hasCost = (s: any) => /万円/.test(JSON.stringify(s));
 const costSecId = (sections.find((s) => s.id === 'terms' && hasCost(s)) ?? sections.find((s) => s.type !== 'faq' && hasCost(s)) ?? sections.find(hasCost))?.id;
 // 画像の srcset の sizes（実測の表示幅：ヒーローの小さい写真は最大190px、カード類はスマホで画面の約76%・PCで最大520px）

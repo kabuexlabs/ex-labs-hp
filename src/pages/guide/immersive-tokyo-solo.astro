@@ -53,9 +53,10 @@ const articleLd = {
   image: [new URL('/assets/guide/immersive-tokyo-solo.webp', site).toString()],
   author: { '@type': 'Organization', '@id': new URL('/#organization', site).toString(), name: '株式会社ex Labs', url: site.toString() },
   publisher: { '@type': 'Organization', '@id': new URL('/#organization', site).toString(), name: '株式会社ex Labs', url: site.toString(), logo: { '@type': 'ImageObject', url: new URL('/assets/logo.png', site).toString() } },
-  datePublished: '2026-09-18', dateModified: '2026-09-18', mainEntityOfPage: pageUrl,
+  datePublished: '2026-09-18', dateModified: '2026-12-26', mainEntityOfPage: pageUrl,
 };
 import GensouFeature from '../../components/guide/GensouFeature.astro';
+import SunshineFeature from '../../components/guide/SunshineFeature.astro';
 import { gensouEnded } from '../../data/gensouPhase';
 ---
 <BaseLayout
@@ -88,6 +89,7 @@ import { gensouEnded } from '../../data/gensouPhase';
 )}
 <p class="cards-note">◯は開催日です。空席は予約サイトの表示が最新で、◯があっても満席の場合があります。料金は税込・手数料別。{needsTwo.length ? `${names(needsTwo)}は2名以上での申込のため、ここには載せていません。` : ''}</p>
 </div></section>
+<SunshineFeature place="immersive-tokyo-solo-pickup" lead="1名から申し込めます。音声の案内に従って一人ずつ物語に入り込む形で、体験中の会話はありません。ほかの参加者と6つのグループに分かれて、閉館後のサンシャイン水族館を巡ります。" />
 {!gensouEnded() && (
 <section class="section" style="padding-top:28px;padding-bottom:12px"><div class="wrap"><GensouFeature place="immersive-tokyo-solo-pickup" lead="個別チケット（1名3,500円・税込・入館料込み）で1名から参加できます。1名で申し込むと、ほかのお客様と同じ組（最大4名）で夜の植物館を巡ります。各日17:00〜20:00の間に12分おきに開始、所要約50分。暗い場所やキャストとの会話はありますが、怖さは控えめです。" /></div></section>
 )}

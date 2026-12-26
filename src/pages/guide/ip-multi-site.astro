@@ -30,7 +30,7 @@ const toc = [
 const faqs = [
   { q: '全部の施設で同じ内容にする必要がありますか？', a: '物語・世界観・監修済みの設定・制作物の原版は共通にし、動線・設置場所・営業時間に合わせた運営条件は施設ごとに調整する形が基本です。どこまで共通にするかは、監修の回数と施設側の負担を見ながら決めます。' },
   { q: '最初から複数施設で始めないといけませんか？', a: 'いいえ。1施設での小規模な実証から始め、参加者の動きや運営の負担を確認して改善してから、対象施設を追加する進め方をおすすめしています。' },
-  { q: '費用はかかりませんか？', a: '案件によって異なります。受託・レベニューシェア・併用から相談でき、初期費用・原価の負担・権利使用料・収益の分配方法を案件ごとに決めます。すべての案件で費用がかからないわけではありません。' },
+  { q: '費用はかかりませんか？', a: '案件によって異なります。受託・レベニューシェア・併用から相談でき、初期費用・原価の負担・権利使用料・収益の分配方法を案件ごとに決めます。施設で行う有料チケット型のイベントは、原価分をご負担いただき、残りの売上をレベニューシェアする形式で実施できます。' },
   { q: 'IP名や予算が決まっていなくても相談できますか？', a: 'はい。IPが検討中の段階、予算や施設数が未定の段階でもご相談いただけます。' },
 ];
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
@@ -39,7 +39,7 @@ const articleLd = {
   image: [new URL('/assets/guide/ip-multi-site.webp', site).toString()],
   author: { '@type': 'Organization', '@id': new URL('/#organization', site).toString(), name: '株式会社ex Labs', url: site.toString() },
   publisher: { '@type': 'Organization', '@id': new URL('/#organization', site).toString(), name: '株式会社ex Labs', url: site.toString(), logo: { '@type': 'ImageObject', url: new URL('/assets/logo.png', site).toString() } },
-  datePublished: '2026-10-05', dateModified: '2026-12-20', mainEntityOfPage: pageUrl,
+  datePublished: '2026-10-05', dateModified: '2026-12-26', mainEntityOfPage: pageUrl,
 };
 ---
 <BaseLayout
@@ -105,7 +105,7 @@ const articleLd = {
 
 <section class="section tinted" id="money"><div class="wrap narrow">
 <p class="eyebrow">TERMS</p><h2 class="h2 serif">経済条件で決めること</h2>
-<p class="lede">進め方は<strong>受託・レベニューシェア・併用</strong>のいずれも相談できます。どれを選ぶかは、次の項目を案件ごとに決めてから判断します。すべての案件で費用がかからないわけではありません。</p>
+<p class="lede">進め方は<strong>受託・レベニューシェア・併用</strong>のいずれも相談できます。どれを選ぶかは、次の項目を案件ごとに決めてから判断します。施設で行う有料チケット型のイベントは、原価分をご負担いただき、残りの売上をレベニューシェアする形式で実施できます。</p>
 <div class="cmp-wrap"><table class="cmp-table"><thead><tr><th>決める項目</th><th>確認すること</th></tr></thead><tbody>
 <tr><th scope="row">初期費用</th><td>企画・制作・制作物の費用を、誰がいつ負担するか</td></tr>
 <tr><th scope="row">原価の負担</th><td>施設ごとに発生する設置・運営・キャストの費用をどう分けるか</td></tr>

@@ -73,4 +73,17 @@ export const venues: Venue[] = [
     access: '受付・集合は本館地下1階「講演室」扉前（各回開始の10分前から）。神宮道側のメインエントランス（スロープを下りたガラス張りの地下入口）から入館（公式ページに記載）',
     sourceIds: ['7th-official'],
   },
+  {
+    // 住所・アクセス・集合場所は自社公式ページ /sunshine/ の記載
+    id: 'sunshine-aquarium',
+    name: 'サンシャイン水族館',
+    regionId: 'tokyo',
+    areaId: 'ikebukuro',
+    address: '東京都豊島区東池袋3-1 サンシャインシティ ワールドインポートマートビル 屋上',
+    station: '東京メトロ有楽町線「東池袋駅」6・7番出口から徒歩約3分／各線「池袋駅」35番出口から徒歩約10分',
+    url: 'https://sunshinecity.jp/aquarium/',
+    setting: 'indoor',
+    access: '集合はサンシャイン水族館の入口の特設受付。サンシャインシティの館内は広いため、時間に余裕を持って移動してください（公式ページに記載）',
+    sourceIds: ['sunshine-official'],
+  },
 ];

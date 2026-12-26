@@ -331,7 +331,7 @@ export const guideArticles: GuideArticle[] = [
   {
     href: '/guide/event-revenue-share/',
     title: '施設イベントのレベニューシェアとは｜費用回収・売上分配・負担を解説',
-    desc: '受託型・レベニューシェア型・併用型の違い、仮の数字による原価回収後の分配例、施設側の協力内容、契約前の確認事項。',
+    desc: '受託型・レベニューシェア型・併用型の違い、仮の数字による計算例、施設側の協力内容、契約前の確認事項。',
     date: '2026-09-08',
     category: 'shisetsu',
     thumb: '/assets/guide/event-revenue-share.webp',
@@ -387,7 +387,7 @@ export const guideArticles: GuideArticle[] = [
   {
     href: '/guide/immersive-cost/',
     title: 'イマーシブ制作の費用相場は？料金の内訳・依頼の流れ',
-    desc: '1空間型は数十万円台〜、施設・街周遊型は数百万円規模も。レベニューシェア型で初期費用を抑える方法も解説。',
+    desc: '1空間型は数十万円台〜、施設・街周遊型は数百万円規模も。レベニューシェアで実施する方法も解説。',
     date: '2026-08-07',
     category: 'immersive',
     thumb: '/assets/guide/immersive-cost.webp',
@@ -497,6 +497,22 @@ export const guideArticles: GuideArticle[] = [
     thumb: '/assets/guide/madamis-rekishi.webp',
   },
   {
+    href: '/guide/zunousen-anime/',
+    title: '頭脳戦アニメおすすめ13選｜話数・放送年・タイプ別の選び方を一覧で',
+    desc: 'DEATH NOTE・LIAR GAME・カイジ・コードギアスなど13作品を、話数・放送時期・原作・ゲームの仕組みで紹介。全12話で見終えられる作品や、頭脳戦をリアルで体験する方法も。',
+    date: '2026-12-26',
+    category: 'zunou',
+    thumb: '/assets/guide/zunousen-anime.webp',
+  },
+  {
+    href: '/guide/shinrisen-eiga/',
+    title: '心理戦・頭脳戦が面白い映画・ドラマおすすめ12選｜タイプと上映時間で選ぶ',
+    desc: '十二人の怒れる男・キサラギ・カイジ・コンフィデンスマンJPなど映画8作とドラマ4作を、公開年・上映時間・暴力描写の目安とあわせて紹介。',
+    date: '2026-12-26',
+    category: 'zunou',
+    thumb: '/assets/guide/shinrisen-eiga.webp',
+  },
+  {
     href: '/guide/zunousen-sakuhin/',
     title: '頭脳戦・心理戦が面白い漫画・アニメ・映画おすすめ15選｜リアルで体験する方法も',
     desc: 'デスノート・ライアーゲーム・カイジ・嘘喰い・今際の国のアリスなど15作品を論理型・心理型・デスゲーム型に分けて紹介。作品のような頭脳戦をリアルで体験する方法も。',
@@ -523,7 +539,7 @@ export const guideArticles: GuideArticle[] = [
   {
     href: '/guide/event-hiyou/',
     title: '体験型イベントの費用・料金相場｜ジャンル別・規模別に解説',
-    desc: '謎解き・マダミス・イマーシブ・頭脳戦×小中大規模の一覧表、費用の内訳、抑える6つの方法、初期費用0円のレベニューシェア、見積り依頼の流れ。',
+    desc: '謎解き・マダミス・イマーシブ・頭脳戦×小中大規模の一覧表、費用の内訳、抑える6つの方法、レベニューシェア、見積り依頼の流れ。',
     date: '2026-09-05',
     category: 'shisetsu',
     thumb: '/assets/guide/event-hiyou.webp',

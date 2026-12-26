@@ -14,12 +14,20 @@ import { jsonLd } from '../../lib/microcms';
 const site = Astro.site ?? new URL('https://kabuexlabs.com');
 const pageUrl = new URL('/guide/saiji-kikaku/', site).toString();
 
-const toc = [{"id": "definition", "label": "催事の企画とは（用語の整理）"}, {"id": "purpose", "label": "目的を先に決める：販売・集客・回遊・話題化"}, {"id": "venue", "label": "催事場・区画の条件を確認する"}, {"id": "compare", "label": "出店型（物販）と体験型の違い"}, {"id": "flow", "label": "企画から開催までの流れと期間"}, {"id": "cost", "label": "費用の目安と初期費用0円の形"}, {"id": "cases", "label": "事例：商業施設・店舗での体験型催事"}, {"id": "kpi", "label": "効果の測り方"}, {"id": "faq", "label": "よくある質問"}];
+const toc = [{"id": "definition", "label": "催事の企画とは（用語の整理）"}, {"id": "purpose", "label": "目的を先に決める：販売・集客・回遊・話題化"}, {"id": "venue", "label": "催事場・区画の条件を確認する"}, {"id": "compare", "label": "出店型（物販）と体験型の違い"}, {"id": "flow", "label": "企画から開催までの流れと期間"}, {"id": "cost", "label": "費用の目安とレベニューシェア"}, {"id": "cases", "label": "事例：商業施設・店舗での体験型催事"}, {"id": "small", "label": "小規模な催事で、認知度アップと会員獲得を狙う場合"}, {"id": "kpi", "label": "効果の測り方"}, {"id": "faq", "label": "よくある質問"}];
 
 const faqs = [
   {
+    q: '商業施設の一角でできる、小規模な催事イベントはどこに相談できますか？',
+    a: '区画を持つ商業施設の催事担当と、体験の中身を作るイベント制作会社の2か所に相談します。株式会社ex Labsは、空き区画や催事枠を使う小規模な体験型イベントを、企画から制作・当日運営まで担当しています。費用は数十万円台〜、既存のコンテンツを使えば準備は2〜4週間が目安です。',
+  },
+  {
+    q: '催事で認知度アップと会員（サブスク）獲得を両立するには？',
+    a: '10〜20分の短い体験を入口にし、体験の結果や続きを受け取る形で登録を案内します。測る指標は、足を止めた人数・体験者数・登録数に分けると、どこで減っているかが分かります。会員登録や契約の案内をしてよいかは施設ごとに決まりが違うため、区画を借りる前に確認してください。',
+  },
+  {
     q: '催事場が埋まらない時期に、体験型催事は使えますか？',
-    a: '使えます。物販の出店者が集まりにくい時期や区画に、館内を巡る謎解き・イマーシブを置くと、催事場を「受付・スタート地点」として使いながら館内全体に人を送れます。有料チケット型ならレベニューシェア（初期費用0円）で実施できる場合があります。',
+    a: '使えます。物販の出店者が集まりにくい時期や区画に、館内を巡る謎解き・イマーシブを置くと、催事場を「受付・スタート地点」として使いながら館内全体に人を送れます。有料チケット型なら、原価分をご負担いただき、残りの売上をレベニューシェアする形式で実施できます。',
   },
   {
     q: '体験型催事の会期はどのくらいが適切ですか？',
@@ -51,7 +59,7 @@ const articleLd = {
   author: { '@type': 'Organization', '@id': new URL('/#organization', site).toString(), name: '株式会社ex Labs', url: site.toString() },
   publisher: { '@type': 'Organization', '@id': new URL('/#organization', site).toString(), name: '株式会社ex Labs', url: site.toString(), logo: { '@type': 'ImageObject', url: new URL('/assets/logo.png', site).toString() } },
   datePublished: '2026-09-14',
-  dateModified: '2026-11-10',
+  dateModified: '2026-12-26',
   mainEntityOfPage: pageUrl,
 };
 ---
@@ -74,7 +82,7 @@ const articleLd = {
 <p class="lede">催事の企画とは、百貨店や商業施設の催事場・空き区画で、期間を区切って行う販売会やイベントを、目的・場所・内容・期間・費用の面から組み立てることです。物産展やポップアップストアのような「出店型」だけでなく、来館者が参加する謎解き・イマーシブなどの「体験型催事」が増えています。</p>
 <p class="lede">この記事では、催事のやり方を、目的の決め方、催事場・区画の条件、出店型と体験型の違い、企画から開催までの流れと期間、費用の目安、効果の測り方の順に、商業施設での体験型イベントを企画・制作する株式会社ex Labsが整理します。用語の意味は<a href="/guide/saiji/" style="color:var(--accent)">催事とは</a>で解説しています。</p>
 <p class="pub-date">公開日：2026年9月14日</p>
-<div class="key-points"><p class="key-points-h">この記事の要点</p><ul><li>催事の企画とは、百貨店・商業施設の催事場や空き区画で行う期間限定の販売会・イベントを、目的・場所・内容・期間・費用から組み立てることです。</li><li>目的は販売・集客・回遊・話題化の4つで、主目的を1つに絞ると内容と指標が決まります。</li><li>出店型（物産展・ポップアップストア）は数日〜2週間・販売向き、体験型（謎解き・イマーシブ）は2週間〜1ヶ月以上・回遊と話題化向きで、組み合わせも可能です。</li><li>費用は既存導入で数十万円台〜、オリジナルで100万円前後〜。有料チケット型ならレベニューシェア（初期費用0円）も検討でき、準備は2〜4週間〜1〜3ヶ月が目安です。</li></ul></div>
+<div class="key-points"><p class="key-points-h">この記事の要点</p><ul><li>催事の企画とは、百貨店・商業施設の催事場や空き区画で行う期間限定の販売会・イベントを、目的・場所・内容・期間・費用から組み立てることです。</li><li>目的は販売・集客・回遊・話題化の4つで、主目的を1つに絞ると内容と指標が決まります。</li><li>出店型（物産展・ポップアップストア）は数日〜2週間・販売向き、体験型（謎解き・イマーシブ）は2週間〜1ヶ月以上・回遊と話題化向きで、組み合わせも可能です。</li><li>費用は既存導入で数十万円台〜、オリジナルで100万円前後〜。有料チケット型なら原価分をご負担いただき、残りの売上をレベニューシェアする形式も選べ、準備は2〜4週間〜1〜3ヶ月が目安です。</li></ul></div>
 <nav class="toc" aria-label="目次">
 <p class="toc-h">目次</p>
 <ol>
@@ -112,16 +120,32 @@ const articleLd = {
 <p class="lede">期間の目安は、既存コンテンツの導入で2〜4週間、施設に合わせたオリジナル制作で最短1ヶ月・標準1〜3ヶ月です。季節催事（ハロウィン・クリスマスなど）は、2〜4ヶ月前の相談をおすすめします。</p>
 </div></section>
 <section class="section" id="cost"><div class="wrap narrow">
-<p class="eyebrow">COST</p><h2 class="h2 serif">費用の目安と初期費用0円の形</h2>
+<p class="eyebrow">COST</p><h2 class="h2 serif">費用の目安とレベニューシェア</h2>
 <p class="lede">体験型催事を株式会社ex Labsにご依頼いただく場合、既存コンテンツの導入で数十万円台〜、施設に合わせたオリジナル制作で100万円前後〜、フロア横断や街全体の周遊型で数百万円規模が目安です。区画使用料・什器・警備などの施設側の費用は別に見積もります。</p>
-<p class="lede">有料チケット型の体験型催事では、チケット収益から制作費を回収するレベニューシェア（初期費用0円）で実施できる場合があります。会期を2週間〜1ヶ月以上取れることが条件の1つです。仕組みは<a href="/guide/event-revenue-share/" style="color:var(--accent)">施設イベントのレベニューシェアとは</a>、費用の内訳は<a href="/guide/event-hiyou/" style="color:var(--accent)">体験型イベントの費用相場</a>をご覧ください。</p>
+<p class="lede">有料チケット型の体験型催事なら、原価分をご負担いただき、残りの売上をレベニューシェアする形式で実施できます。会期は2週間〜1ヶ月以上が目安です。仕組みは<a href="/guide/event-revenue-share/" style="color:var(--accent)">施設イベントのレベニューシェアとは</a>、費用の内訳は<a href="/guide/event-hiyou/" style="color:var(--accent)">体験型イベントの費用相場</a>をご覧ください。</p>
 </div></section>
 <section class="section tinted" id="cases"><div class="wrap narrow">
 <p class="eyebrow">CASES</p><h2 class="h2 serif">事例：商業施設・店舗での体験型催事</h2>
 <ul class="bullets"><li>渋谷サクラステージ「ウワサバナシ調査委員会」：東急不動産株式会社様・404 Not Found様・TSUTAYA様のご協力のもと、商業施設全体を周遊する都市伝説イマーシブ体験を企画・制作。施設一体型イベントとして日本経済新聞に掲載されました。</li><li>閉店後の紀伊國屋書店（博報堂様との取り組み）：営業時間外の書店を舞台にした一夜限りの物語体験を制作。営業時間外の店舗を「入れない時間の特別な場所」として活用した事例です。</li><li>自社レーベル「体験する美術館」（ヌル・アーデン展・ロスト・フレーム）：広告費0円（告知はXのみ）のまま累計約2,000人が参加した有料の体験型企画。集客の設計を自社公演で検証しています。</li></ul>
 <p class="lede">事例の詳細は<a href="/works/" style="color:var(--accent)">制作事例一覧</a>、商業施設向けの企画の考え方は<a href="/guide/shogyoshisetsu-event/" style="color:var(--accent)">商業施設の集客イベント企画</a>をご覧ください。</p>
 </div></section>
-<section class="section" id="kpi"><div class="wrap narrow">
+<section class="section" id="small"><div class="wrap narrow">
+<p class="eyebrow">SMALL SPACE</p><h2 class="h2 serif"><span class="nobr">小規模な催事で、</span><span class="nobr">認知度アップと会員獲得を</span><span class="nobr">狙う場合</span></h2>
+<p class="lede">商業施設の一角で、知名度を上げながら会員やサブスクの申し込みを増やしたい場合は、<strong>短い体験を入口にして、体験の終わりに登録の案内を置く</strong>形が向いています。通りがかりの人に「見て分かる」だけで終わらせず、立ち止まる・体験する・登録するの3段階で設計します。</p>
+<div class="cmp-wrap"><table class="cmp-table cmp-stack"><thead><tr><th>段階</th><th>やること</th><th>測る指標</th></tr></thead><tbody>
+<tr><th scope="row" style="white-space:normal">立ち止まる（認知）</th><td data-label="やること">遠くから内容が分かる看板と、参加している様子が見える配置にする</td><td data-label="測る指標">声をかけた人数、足を止めた人数</td></tr>
+<tr><th scope="row" style="white-space:normal">体験する（興味）</th><td data-label="やること">10〜20分で終わる謎解きや診断など、商品・サービスの特徴に触れる体験を置く</td><td data-label="測る指標">体験者数、最後まで終えた割合</td></tr>
+<tr><th scope="row" style="white-space:normal">登録する（獲得）</th><td data-label="やること">体験の結果や続きを受け取る形で、会員登録・お試しの申し込みを案内する</td><td data-label="測る指標">登録数、体験者に対する登録の割合</td></tr>
+<tr><th scope="row" style="white-space:normal">続ける（定着）</th><td data-label="やること">登録した人に、次回の来店や利用の理由を送る</td><td data-label="測る指標">翌月の継続率</td></tr>
+</tbody></table></div>
+<ul class="bullets">
+<li><strong>先に施設へ確認すること</strong>：その区画で会員登録や契約の案内をしてよいか、個人情報をどう扱うか、声かけができる範囲。施設によって決まりが違います。</li>
+<li><strong>規模と費用の目安</strong>：空き区画や催事枠を使う小規模な企画は数十万円台〜。既存のコンテンツを使う場合、準備は2〜4週間です（株式会社ex Labsにご依頼いただく場合。区画使用料は別です）。</li>
+<li><strong>参考になる事例</strong>：宿泊施設向けに制作したマダミスは、告知がXのみで新規宿泊予約20件以上につながりました。体験を「申し込む理由」にした例です。渋谷サクラステージの周遊型イマーシブでは、参加者の70％が飲食店に立ち寄りました（配布した割引チケットの使用枚数から算出）。</li>
+</ul>
+<p class="lede">株式会社ex Labsは、目的・区画の広さ・会期を伺い、小規模な体験の企画から制作・当日運営までを担当します。<a href="/services/shisetsu-event/" style="color:var(--accent)">施設活用イベントの対応範囲・参考価格 →</a>／<a href="/guide/popup-event/" style="color:var(--accent)">ポップアップイベントとは →</a></p>
+</div></section>
+<section class="section tinted" id="kpi"><div class="wrap narrow">
 <p class="eyebrow">KPI</p><h2 class="h2 serif">効果の測り方</h2>
 <ul class="bullets"><li>販売：催事売上、客単価、出店者アンケート</li><li>集客：来館者数（催事期間と前後の比較）、新規客の割合</li><li>回遊：チェックポイントの通過数、立ち寄り店舗数、特典（クーポン）の利用数</li><li>話題化：SNS投稿数、メディア掲載</li></ul>
 <p class="lede">体験型催事では、受付・チェックポイント・特典を体験の中に組み込んでおくと、来館者の行動が自動的に記録されます。指標の決め方と計算例は<a href="/guide/event-kpi/" style="color:var(--accent)">体験型イベントの効果測定・KPI</a>にまとめています。</p>
@@ -168,6 +192,6 @@ const articleLd = {
 .toc ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px}
 .toc a{font-size:14.5px;font-weight:700;color:rgba(51,48,43,.8);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 .toc a:hover{color:var(--accent);border-color:var(--accent)}
-#definition,#purpose,#venue,#compare,#flow,#cost,#cases,#kpi,#faq{scroll-margin-top:88px}
+#definition,#purpose,#venue,#compare,#flow,#cost,#cases,#small,#kpi,#faq{scroll-margin-top:88px}
 @media(max-width:640px){.toc{padding:22px 22px}.sub-h{font-size:17px}}
 </style>

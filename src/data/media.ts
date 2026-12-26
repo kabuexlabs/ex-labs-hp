@@ -108,3 +108,8 @@ export const alsoFeatured: [string, string][] = [
   ['千葉テレビプラス（web）', 'https://www.chiba-tv.com/plus/detail/2026122326211'],
   ['ニコニコニュース', 'https://news.nicovideo.jp/watch/nw20133351'],
 ];
+
+/** 雑誌（Webの記事がないもの）。/media/ の下部に小さく1行で出す。表紙・誌面の画像は載せない */
+export const magazineItems: { title: string; note: string; href: string; linkLabel: string }[] = [
+  { title: 'Forbes JAPAN 2027年2月号', note: '代表の飯田雄貴が『2027年注目の人』に選ばれました', href: '/company/iida-yuki/', linkLabel: '代表プロフィール' },
+];

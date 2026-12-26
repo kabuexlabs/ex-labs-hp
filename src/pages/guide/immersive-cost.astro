@@ -16,7 +16,7 @@ const site = Astro.site ?? new URL('https://kabuexlabs.com');
 const toc = [
   { id: 'summary', label: '費用の目安（結論）' },
   { id: 'factors', label: '費用が決まる5つの要素' },
-  { id: 'revenue', label: '初期費用を抑える方法（レベニューシェア型）' },
+  { id: 'revenue', label: 'レベニューシェアで実施する方法' },
   { id: 'flow', label: '制作依頼の流れと期間' },
   { id: 'choose', label: '制作会社の選び方' },
   { id: 'faq', label: 'よくある質問' },
@@ -28,8 +28,8 @@ const faqs = [
     a: '当社の過去案件をもとにした目安では、1つの空間で完結する小規模な体験で数十万円台から、商業施設や街全体を舞台にした周遊型のフルパッケージでは数百万円規模になることがあります。会場の規模・体験時間・開催期間・運営範囲で大きく変わるため、まずは目的を添えて見積りを取るのが確実です。',
   },
   {
-    q: '初期費用を抑えてイマーシブイベントを実施できますか？',
-    a: '可能なケースがあります。株式会社ex Labsでは、レベニューシェア型（制作費・運営費を当社が負担し、チケット売上から回収する形）に対応しており、有料チケット型のイベントなら初期費用0円で実施できます。特に商業施設・観光施設での開催はこの形式と相性が良いです。',
+    q: 'イマーシブイベントをレベニューシェアで実施できますか？',
+    a: '可能なケースがあります。株式会社ex Labsでは、有料チケット型のイベントで、原価分をご負担いただき、残りの売上をレベニューシェアする形式に対応しています。特に商業施設・観光施設での開催はこの形式と相性が良いです。',
   },
   {
     q: 'イマーシブイベントの制作期間はどのくらいかかりますか？',
@@ -65,13 +65,13 @@ const articleLd = {
   author: { '@type': 'Organization', name: '株式会社ex Labs', url: site.toString() },
   publisher: { '@type': 'Organization', name: '株式会社ex Labs', url: site.toString(), logo: { '@type': 'ImageObject', url: new URL('/assets/logo.png', site).toString() } },
   datePublished: '2026-08-07',
-  dateModified: '2026-10-14',
+  dateModified: '2026-12-26',
   mainEntityOfPage: new URL('/guide/immersive-cost/', Astro.site).toString(),
 };
 ---
 <BaseLayout
   title="イマーシブ制作の費用相場は？料金の内訳・依頼の流れまで解説 - 株式会社ex Labs"
-  description="イマーシブイベント（没入型体験）制作の費用相場を制作会社が解説。1空間完結型は数十万円台〜、施設・街を舞台にした周遊型は数百万円規模になることも。レベニューシェア型なら初期費用を抑えた開催も可能。制作依頼・見積りは無料。"
+  description="イマーシブイベント（没入型体験）制作の費用相場を制作会社が解説。1空間完結型は数十万円台〜、施設・街を舞台にした周遊型は数百万円規模になることも。有料チケット型はレベニューシェアの形式も選べます。制作依頼・見積りは無料。"
   ogImage="/assets/guide/immersive-cost.webp"
 >
 <script type="application/ld+json" set:html={jsonLd(faqLd)} />
@@ -85,9 +85,9 @@ const articleLd = {
 <section class="section" style="padding-top:40px"><div class="wrap">
 <p class="eyebrow">IMMERSIVE COST GUIDE</p>
 <h1 class="h2 serif"><span class="nobr">イマーシブ制作の</span><span class="nobr">費用・料金相場ガイド</span></h1>
-<p class="lede"><strong>イマーシブイベント（没入型体験）制作の費用</strong>は、当社にご依頼いただく場合の目安（過去案件をもとにした参考価格・税抜）で<strong>1つの空間で完結する小規模な体験で数十万円台から、商業施設や街全体を舞台にした周遊型のフルパッケージで数百万円規模</strong>になることがあります。この記事では、料金が決まる要素・初期費用を抑える方法・制作依頼の流れを、イマーシブ制作会社の株式会社ex Labsが解説します。</p>
+<p class="lede"><strong>イマーシブイベント（没入型体験）制作の費用</strong>は、当社にご依頼いただく場合の目安（過去案件をもとにした参考価格・税抜）で<strong>1つの空間で完結する小規模な体験で数十万円台から、商業施設や街全体を舞台にした周遊型のフルパッケージで数百万円規模</strong>になることがあります。この記事では、料金が決まる要素・レベニューシェアで実施する方法・制作依頼の流れを、イマーシブ制作会社の株式会社ex Labsが解説します。</p>
 
-<div class="key-points"><p class="key-points-h">この記事の要点</p><ul><li>イマーシブ制作の費用とは、企画・脚本・体験設計・制作物・キャスト・運営・告知の各工程にかかる費用の合計を指します。</li><li>1空間完結型（バー・店舗・1フロア）は数十万円台〜、施設一体型は100万円前後〜、街全体の周遊型は数百万円規模（株式会社ex Labsにご依頼いただく場合の目安）。</li><li>費用を決めるのは、会場数・公演回数・出演者数・制作物の量・運営範囲の5つ。</li><li>有料チケット型の企画なら、初期費用0円のレベニューシェア型（原価回収後に分配）を選べる。</li></ul></div>
+<div class="key-points"><p class="key-points-h">この記事の要点</p><ul><li>イマーシブ制作の費用とは、企画・脚本・体験設計・制作物・キャスト・運営・告知の各工程にかかる費用の合計を指します。</li><li>1空間完結型（バー・店舗・1フロア）は数十万円台〜、施設一体型は100万円前後〜、街全体の周遊型は数百万円規模（株式会社ex Labsにご依頼いただく場合の目安）。</li><li>費用を決めるのは、会場数・公演回数・出演者数・制作物の量・運営範囲の5つ。</li><li>有料チケット型の企画なら、原価分をご負担いただき、残りの売上をレベニューシェアする形式を選べる。</li></ul></div>
 <nav class="toc" aria-label="目次">
 <p class="toc-h">目次</p>
 <ol>
@@ -103,7 +103,7 @@ const articleLd = {
 <div class="genre-grid">
 <div class="genre-cell"><span class="genre-t serif">1空間・少人数型</span><span class="genre-d">数十万円台〜が目安。バー・店舗・1フロアなど、1つの空間を舞台にした少人数制の没入体験。既存フォーマットの活用で抑えられることも。</span></div>
 <div class="genre-cell"><span class="genre-t serif">施設・街周遊型</span><span class="genre-d">数百万円規模になることも。商業施設全体や街を舞台に、複数スポットを巡る周遊型。シナリオ・制作物・運営体制の規模が大きくなります。</span></div>
-<div class="genre-cell"><span class="genre-t serif">レベニューシェア型</span><span class="genre-d">参加者から料金をいただく有料チケット型の場合に選べる形です。制作費・運営費を当社が負担してチケット売上から回収するため、施設様の初期費用は0円です。</span></div>
+<div class="genre-cell"><span class="genre-t serif">レベニューシェア型</span><span class="genre-d">参加者から料金をいただく有料チケット型の場合に選べる形です。原価分をご負担いただき、残りの売上をレベニューシェアします。</span></div>
 </div>
 <p class="vc-line" style="margin-top:28px">※上記は当社の過去案件をもとにした参考価格（税抜）で、他社の料金や業界全体の平均を示すものではありません。会場・期間・運営範囲で大きく変わるため、正式な金額は<strong>無料見積り</strong>でご確認ください。</p>
 </div></section>
@@ -120,8 +120,8 @@ const articleLd = {
 </div></section>
 
 <section class="section tinted" id="revenue"><div class="wrap narrow">
-<p class="eyebrow">REVENUE SHARE</p><h2 class="h2 serif"><span class="nobr">初期費用を抑える方法</span><span class="nobr">（レベニューシェア型）</span></h2>
-<p class="lede">株式会社ex Labsは、参加者から料金をいただく<strong>有料チケット型のイベント</strong>に限り、<strong>レベニューシェア型</strong>に対応しています。制作費・運営費を当社が負担し、チケット売上から回収したうえで、残りを施設様と分配する形です。施設様の初期費用は0円で、売上で原価を回収しきれなかった場合も不足分は当社が負担します。参加費をいただかない社内行事や無料の販促イベントは対象外で、受託（有償）でのご提案になります。</p>
+<p class="eyebrow">REVENUE SHARE</p><h2 class="h2 serif"><span class="nobr">レベニューシェアで</span><span class="nobr">実施する方法</span></h2>
+<p class="lede">株式会社ex Labsは、参加者から料金をいただく<strong>有料チケット型のイベント</strong>に限り、<strong>原価分をご負担いただき、残りの売上をレベニューシェアする形式</strong>に対応しています。分配の割合は、会場や会期などの条件に応じて個別に決めます。参加費をいただかない社内行事や無料の販促イベントは対象外で、受託（有償）でのご提案になります。</p>
 <p class="lede">実際に、渋谷サクラステージ全体を周遊する「ウワサバナシ調査委員会」のような施設一体型イマーシブでは、施設側は空間を提供し、企画・制作・集客・運営を当社が担う形で、施設の負担を抑えた開催を実現しています。この取り組みは日本経済新聞にも掲載されました。<a href="/guide/shisetsu-katsuyo/" style="color:var(--accent)">施設活用イベントについて詳しく →</a></p>
 </div></section>
 
@@ -134,7 +134,7 @@ const articleLd = {
 <li><strong>4. 実施・運営・改善</strong>：告知素材の準備から当日運営、実施後の振り返りまで一貫して対応します。</li>
 </ul>
 <p class="vc-line">制作期間は規模により数ヶ月程度が目安です。街・施設が舞台の場合は関係各所との調整期間も見込んでください。</p>
-<p class="lede">当社に依頼する場合の対応範囲と参考価格、初期費用0円の適用条件は<a href="/services/immersive/" style="color:var(--accent)">イマーシブ制作サービス</a>で確認できます。</p>
+<p class="lede">当社に依頼する場合の対応範囲と参考価格、レベニューシェアの実施条件は<a href="/services/immersive/" style="color:var(--accent)">イマーシブ制作サービス</a>で確認できます。</p>
 </div></section>
 
 <section class="section tinted" id="choose"><div class="wrap narrow">

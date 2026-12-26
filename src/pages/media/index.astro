@@ -6,7 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ListHero from '../../components/x/ListHero.astro';
 import Cls from '../../components/x/Cls.astro';
 import { jsonLd } from '../../lib/microcms';
-import { mediaItems, appearanceItems, alsoFeatured } from '../../data/media';
+import { mediaItems, appearanceItems, alsoFeatured, magazineItems } from '../../data/media';
 import { seg } from '../../lib/jpbreak';
 
 // 掲載実績をマシンリーダブルにする（AI検索が「ex Labsは日経に掲載された」
@@ -109,6 +109,16 @@ const brk = (t: string): string => {
     </div>
   </div>
   )}
+  {magazineItems.length > 0 && (
+  <div class="xm-app">
+    <h2 class="xm-app-h">雑誌</h2>
+    <ul class="xm-app-l">
+      {magazineItems.map((a) => (
+        <li><span class="xm-app-t">{a.title}</span><span class="xm-app-n">{a.note}</span><a href={a.href} data-track="show" data-show="ceo-profile" data-place="media-list">{a.linkLabel} →</a></li>
+      ))}
+    </ul>
+  </div>
+  )}
   {appearanceItems.length > 0 && (
   <div class="xm-app">
     <h2 class="xm-app-h">出演</h2>
@@ -163,6 +173,7 @@ const brk = (t: string): string => {
 .xm-app-l{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .xm-app-l li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;font-size:14.5px;line-height:1.7}
 .xm-app-t{font-weight:700}
+.xm-app-n{font-size:13.5px;color:var(--x-pale2)}
 .xm-app-l a{display:inline-flex;align-items:baseline;gap:8px;color:var(--x-lime);font-weight:700;border-bottom:1px solid currentColor;padding-bottom:1px}
 @media(max-width:560px){.xm-app{grid-template-columns:minmax(0,1fr)}}
 .xm-also{display:grid;gap:10px;min-width:0}

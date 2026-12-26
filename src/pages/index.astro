@@ -139,7 +139,8 @@ const homeFaqs = [
   { q: '株式会社ex Labsは何をしている会社ですか？', a: '謎解き・マーダーミステリー（マダミス）・頭脳戦・イマーシブなど、体験型エンターテインメントの企画・制作・集客・運営を一貫して行う制作会社です。自社主催の公演と、商業施設・店舗・ブランド・企業など法人向けの制作の両方を行っています。' },
   { q: '「ex Labs」は何と読みますか？', a: '「イーエックスラボ」と読みます。ひらがなでは「いーえっくすらぼ」です。「exラボ」「exLabs」と書かれることもありますが、いずれも株式会社ex Labsのことです。' },
   { q: 'どんな実績がありますか？', a: '累計コンテンツ体験者数は15,000人を超えています。渋谷サクラステージ全体を周遊する「ウワサバナシ調査委員会」と、閉館後の夢の島熱帯植物館で行った「午前零時の幻想集」は日本経済新聞に掲載されました。都内4会場・全10公演の「東京都頭脳王決定戦 2026」は全公演のチケットが完売しました。' },
-  { q: '制作を依頼すると、費用と準備期間はどのくらいですか？', a: '費用の目安は、マダミス制作がシナリオのみで数十万円台から、イマーシブ制作が1空間型で数十万円台から、施設や街の周遊型で数百万円規模です。有料チケット型のイベントでは、初期費用0円のレベニューシェア型も選べます。準備期間は、既存コンテンツの導入で2〜4週間、オリジナル制作で1〜3ヶ月が目安です。相談と見積もりは無料です。' },
+  { q: '制作を依頼すると、費用と準備期間はどのくらいですか？', a: '費用の目安は、マダミス制作がシナリオのみで数十万円台から、イマーシブ制作が1空間型で数十万円台から、施設や街の周遊型で数百万円規模です。有料チケット型のイベントなら、原価分をご負担いただき、残りの売上をレベニューシェアする形式で実施できます。準備期間は、既存コンテンツの導入で2〜4週間、オリジナル制作で1〜3ヶ月が目安です。相談と見積もりは無料です。' },
+  { q: '施設でイベントを行う場合、費用の負担はどうなりますか？', a: '参加者から料金をいただく有料チケット型のイベントなら、原価分をご負担いただき、残りの売上をレベニューシェアする形式で実施できます。原価分の金額と分配の割合は条件に応じて個別に決め、契約前に数字で提示します。無料の販促企画や社内イベントは、制作費・運営費をお支払いいただく受託での対応です。' },
   { q: '東京以外でも依頼できますか？', a: 'できます。企画・制作はリモートで進められ、当日の運営も全国の会場に対応しています。2026年には京都市やさいたま市でも公演を行いました。' },
 ];
 const homeFaqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
@@ -206,7 +207,7 @@ const railStyle = (gtc: string, gap: string, col: string, mt?: string) => `--gtc
       <a href="#contact" class="x-btn is-lime xt-cta" data-track="cta" data-show="contact" data-place="home-hero">相談してみる</a>
       <a href="#works" class="x-btn is-line xt-cta">実績を見る</a>
     </div>
-    {/* トップのお知らせ：日本経済新聞（いちばん大きく）・ORICON NEWS・ご出資を1枚にまとめる（2026-11-27）。ご出資の行はセガサミーホールディングス様のみ（2026-12-01 指示） */}
+    {/* トップのお知らせ：日本経済新聞（いちばん大きく）・ORICON NEWS・ご出資を1枚にまとめる（2026-11-27）。ご出資の行はセガサミーホールディングス様のみ（2026-12-01 指示）。Forbes JAPAN は一番下に小さく（2026-12-26 指示） */}
     <div class="xt-news">
       {topMedia && (
       <a href="/media/" class="xt-news-main" data-track="show" data-show="media" data-place="home-hero">
@@ -229,6 +230,12 @@ const railStyle = (gtc: string, gap: string, col: string, mt?: string) => `--gtc
           <img class="xt-news-sega" src="/assets/partners/segasammy.webp" alt="セガサミーホールディングス" width="1049" height="181">
         </span>
         <span class="xt-news-a" aria-hidden="true">↗</span>
+      </a>
+      {/* Forbes JAPAN 選出（2026-12-26 指示「小さく足す。他より大きくなくていい」）。表紙・誌面の画像は使わない */}
+      <a href="/company/iida-yuki/" class="xt-news-row is-mini" data-track="show" data-show="ceo-profile" data-place="home-hero-forbes">
+        <span class="xt-news-k">MEDIA</span>
+        <span class="xt-news-t"><Ph list={['代表の飯田が、Forbes JAPAN', '『2027年注目の人』に選出']} /></span>
+        <span class="xt-news-a" aria-hidden="true">→</span>
       </a>
     </div>
   </div>
@@ -329,13 +336,13 @@ const railStyle = (gtc: string, gap: string, col: string, mt?: string) => `--gtc
     <div class="x-rail is-bleed" style={railStyle('repeat(auto-fit,minmax(min(100%,420px),1fr))', '56px', 'calc(100% - 52px)', '64px')}>
       <div class="xt-str">
         <div class="xt-str-no">01</div>
-        <h3 class="xt-str-h"><Ph list={['受注制作の形式ではなく、', 'レベニューシェア形式で', 'イベント実施が可能。']} /></h3>
+        <h3 class="xt-str-h"><Ph list={['原価分をご負担いただき、', '残りの売上を', 'レベニューシェアする形式で', '実施できます。']} /></h3>
         <div class="xt-str-body">
-          <p><span class="x-c">弊社は法人様からではなく、</span><span class="x-c"><strong class="xt-lime">イベントのお客様から</strong></span><span class="x-c">収益回収するモデルを</span><span class="x-c">実現しております。</span></p>
-          <p><span class="x-c">有料チケット型のイベントで、</span><span class="x-c">チケット売上から</span><span class="x-c">費用を回収する形式</span><span class="x-c">（レベニューシェア）では、</span><span class="x-c">施設側の<strong class="xt-lime">初期費用を抑えた開催</strong>が</span><span class="x-c">可能です。</span></p>
-          <p><Ph list={['条件に応じて', '受託・併用でご提案します。']} /></p>
+          <p><span class="x-c">制作して納品するだけでなく、</span><span class="x-c"><strong class="xt-lime">イベントの売上を</strong></span><span class="x-c">貴社と弊社で</span><span class="x-c">分け合うモデルです。</span></p>
+          <p><span class="x-c">参加者から料金をいただく</span><span class="x-c"><strong class="xt-lime">有料チケット型のイベント</strong>が</span><span class="x-c">対象です。</span><span class="x-c">分配の割合は、</span><span class="x-c">条件に応じて</span><span class="x-c">個別に決めます。</span></p>
+          <p><Ph list={['条件に応じて', '受託でもご提案します。']} /></p>
         </div>
-        <a href="/services/shisetsu-event/#revenue" class="xt-str-link" data-track="cta" data-show="services-shisetsu" data-place="home-strength">適用条件を見る →</a>
+        <a href="/services/shisetsu-event/#revenue" class="xt-str-link" data-track="cta" data-show="services-shisetsu" data-place="home-strength">実施条件を見る →</a>
         <ul class="xt-str-ul"><li><Cls text="企画の中身だけでなく、集客成果まで責任を持ちます。" emph={false} /></li><li><Cls text="「制作して終わり」ではなく「成功するところまで伴走する」そんな会社を目指しております。" emph={false} /></li></ul>
       </div>
       <div class="xt-str">
@@ -347,25 +354,25 @@ const railStyle = (gtc: string, gap: string, col: string, mt?: string) => `--gtc
     </div>
 
     <div class="xt-model">
-      <p class="xt-model-h"><Ph list={['成果報酬型の', 'ビジネスモデルの魅力']} /></p>
+      <p class="xt-model-h"><Ph list={['レベニューシェアの', 'ビジネスモデルの魅力']} /></p>
       <div class="x-rail is-bg1" style={railStyle('repeat(auto-fit,minmax(min(100%,240px),1fr))', '1px', '76%')}>
-        <div class="xt-model-c"><div class="xt-model-en">Client</div><p class="xt-model-t">クライアント様</p><p class="xt-model-d"><span class="x-bl"><Ph list={['初期費用を抑えた', 'イベント実施が可能。']} /></span><span class="x-bl"><Ph list={['ex Labsが企画から', '運営まで伴走。']} /></span></p></div>
+        <div class="xt-model-c"><div class="xt-model-en">Client</div><p class="xt-model-t">クライアント様</p><p class="xt-model-d"><span class="x-bl"><Ph list={['ご負担いただくのは、', '原価分。']} /></span><span class="x-bl"><Ph list={['ex Labsが企画から', '運営まで伴走。']} /></span></p></div>
         <div class="xt-model-c"><div class="xt-model-en">ex Labs</div><p class="xt-model-t">弊社</p><p class="xt-model-d"><span class="x-bl">創業1年ほどで、</span><span class="x-bl"><Ph list={['多くの企業様と', '取引していただける。']} /></span></p></div>
         <div class="xt-model-c"><div class="xt-model-en">Guest</div><p class="xt-model-t">お客様</p><p class="xt-model-d"><span class="x-bl"><Ph list={['レベニューシェアの', '前提で作られた']} /></span><span class="x-bl"><Ph list={['本当に面白い', 'コンテンツを体験可能']} /></span></p></div>
       </div>
-      <p class="xt-model-punch"><Ph list={['売れなければ、', '弊社が赤字になる。']} /></p>
+      <p class="xt-model-punch"><Ph list={['売れなければ、', '弊社の利益もない。']} /></p>
       <p class="xt-model-sub"><span class="x-c">だからこそ、</span><span class="x-c">私たちは</span><span class="x-c"><strong class="xt-lime">集客・運営まで</strong></span><span class="x-c"><strong class="xt-lime">責任を持って伴走</strong>します。</span></p>
     </div>
 
     <div style="margin-top:96px">
       <p class="xt-kick-lime">Our Style</p>
       <h3 class="xt-h3">他社様との違い</h3>
-      <p class="xt-style-p"><Cls text="制作会社によって「どこまで担当するか」と「費用をどう回収するか」は異なります。ex Labsは企画・制作から集客・運営・改善まで一貫して担当し、集客型のイベントではチケット売上から費用を回収するレベニューシェアにも対応します。" emph={false} /></p>
+      <p class="xt-style-p"><Cls text="制作会社によって「どこまで担当するか」と「費用をどう分担するか」は異なります。ex Labsは企画・制作から集客・運営・改善まで一貫して担当し、有料チケット型のイベントなら、原価分をご負担いただき、残りの売上をレベニューシェアする形式でも実施できます。" emph={false} /></p>
       <div class="x-rail" style={railStyle('repeat(auto-fit,minmax(min(100%,300px),1fr))', '20px', 'calc(100% - 52px)', '36px')}>
         <div class="xt-cmp is-them"><p class="xt-cmp-h">制作のみを依頼した場合</p><ul><li>✓ 企画・コンテンツ制作</li><li>× 集客（別途手配）</li><li>× 運営（別途手配）</li><li>× 実施後の改善（別途手配）</li></ul></div>
         <div class="xt-cmp is-us"><p class="xt-cmp-h">ex Labs</p><ul><li>✓ 企画・コンテンツ制作</li><li>✓ 集客</li><li>✓ 運営</li><li>✓ コンテンツ改善</li></ul></div>
       </div>
-      <p class="xt-style-note"><span class="x-c">企画・制作に加え、</span><span class="x-c">集客・運営・</span><span class="x-c">コンテンツ改善までを</span><span class="x-c">一貫してご支援する</span><span class="x-c"><strong style="color:#fff">「伴走型」の制作体制</strong>。</span><span class="x-c">案件によっては</span><span class="x-c">初期費用を抑えたご提案や</span><span class="x-c"><strong style="color:#fff">レベニューシェア型</strong>での</span><span class="x-c">実施にも対応しております。</span></p>
+      <p class="xt-style-note"><span class="x-c">企画・制作に加え、</span><span class="x-c">集客・運営・</span><span class="x-c">コンテンツ改善までを</span><span class="x-c">一貫してご支援する</span><span class="x-c"><strong style="color:#fff">「伴走型」の制作体制</strong>。</span><span class="x-c">有料チケット型のイベントでは、</span><span class="x-c">原価分をご負担いただき、</span><span class="x-c">残りの売上を</span><span class="x-c"><strong style="color:#fff">レベニューシェア</strong>する</span><span class="x-c">形式での実施にも</span><span class="x-c">対応しております。</span></p>
     </div>
   </div>
 </section>

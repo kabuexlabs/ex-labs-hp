@@ -27,13 +27,16 @@ body.x-guide main>section.section.tinted{background:none}
 body.x-guide .wrap{padding-left:0;padding-right:0}
 
 /* 記事の冒頭（h1 を含むセクション）は青地のまま大きく見せる */
-body.x-guide main>section.section:has(h1)>.wrap{background:none;color:#fff;-webkit-mask:none;mask:none;padding:clamp(24px,5vw,56px) 8px 8px;max-width:920px}
+/* .wrap.narrow も並べて書く（書かないと、冒頭が narrow の記事だけ白いカードになり、白い文字が読めなくなる。2026-12-26 修正） */
+body.x-guide main>section.section:has(h1)>.wrap,body.x-guide main>section.section:has(h1)>.wrap.narrow{background:none;color:#fff;-webkit-mask:none;mask:none;padding:clamp(24px,5vw,56px) 8px 8px;max-width:920px}
 body.x-guide main>section.section:has(h1) .eyebrow{color:var(--x-lime)}
 body.x-guide main>section.section:has(h1) .eyebrow::after{background:rgba(225,247,62,.6)}
 body.x-guide main h1,body.x-guide main h1.h2{margin:14px 0 0;font-family:var(--x-min);font-weight:700;font-size:clamp(26px,4.6vw,44px);line-height:1.5;letter-spacing:.03em;color:#fff;text-shadow:var(--x-glow);text-align:left}
 body.x-guide main>section.section:has(h1) .lede{color:var(--x-pale);font-size:clamp(15px,1.9vw,17px)}
 body.x-guide main>section.section:has(h1) .lede strong{color:#fff;background:linear-gradient(transparent 62%,rgba(225,247,62,.45) 62%)}
-body.x-guide main>section.section:has(h1) .lede a,body.x-guide main>section.section:has(h1) .pick-line a{color:var(--x-lime)}
+/* 本文のリンクには style="color:var(--accent)"（青）が付いている。青い背景の上では見えなくなるので、ここだけ !important で黄緑にする（2026-12-26） */
+body.x-guide main>section.section:has(h1) .lede a,body.x-guide main>section.section:has(h1) .pick-line a{color:var(--x-lime)!important}
+body.x-guide .genre-cell .genre-d a{color:var(--x-lime)!important;text-decoration:underline;text-underline-offset:3px}
 body.x-guide main>section.section:has(h1) .pub-date,body.x-guide main>section.section:has(h1) .h2sub{color:var(--x-pale2)}
 
 /* ---- 見出し ---- */

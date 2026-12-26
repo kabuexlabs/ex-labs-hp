@@ -1,0 +1,335 @@
+---
+// 「頭脳戦 アニメ」「頭脳戦アニメ ランキング」「心理戦 アニメ」の受け皿（2026-12-26 新設）。/guide/zunousen-sakuhin/（漫画・映画も含む15選）からアニメだけを分けて、話数・放送時期・ゲームの仕組みまで詳しく書く。
+// 放送時期・話数は 2026-12-26 に検索で確認（WEBザテレビジョン・映画.com・作品公式の発表など）。確認できないものは書かない。作品の画像は使わない。最後は「リアルで体験する」→ HACKTALE へ送る。
+export const prerender = false;
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import LatestPosts from '../../components/LatestPosts.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import { jsonLd } from '../../lib/microcms';
+
+const site = Astro.site ?? new URL('https://kabuexlabs.com');
+const pageUrl = new URL('/guide/zunousen-anime/', site).toString();
+
+const toc = [
+  { id: 'what', label: '頭脳戦アニメとは' },
+  { id: 'list', label: '頭脳戦アニメおすすめ13選' },
+  { id: 'table', label: '話数・放送時期の一覧' },
+  { id: 'choose', label: '見る時間・好みで選ぶ' },
+  { id: 'real', label: 'アニメの頭脳戦をリアルで体験する' },
+  { id: 'faq', label: 'よくある質問' },
+];
+
+// t：作品名／y：放送時期／n：話数／k：タイプ／o：原作／g：ゲームの仕組み（制作会社の目線）／d：紹介
+const works = [
+  {
+    "t": "DEATH NOTE",
+    "y": "2006年10月〜2007年6月",
+    "n": "全37話",
+    "k": "論理型",
+    "o": "漫画（大場つぐみ・小畑健）",
+    "g": "正体を隠す側と、しぼり込む側の対決",
+    "d": "名前を書かれた人が死ぬノートを手にした夜神月と、その正体を追う名探偵Lの知恵比べ。「相手は自分をどこまで疑っているか」を読み合いながら、互いに証拠と嘘を積み上げていきます。"
+  },
+  {
+    "t": "コードギアス 反逆のルルーシュ",
+    "y": "2006年10月〜2007年7月・2008年4月〜9月",
+    "n": "全25話＋続編『R2』全25話",
+    "k": "論理型",
+    "o": "オリジナルアニメ",
+    "g": "戦力と人心を盤面に見立てる指揮戦",
+    "d": "「絶対遵守」の力を得たルルーシュが、仮面の男ゼロとして帝国に戦いを挑む物語。戦場の配置から仲間の信頼まで、すべてを手札にして先を読む集団戦の頭脳戦です。"
+  },
+  {
+    "t": "LIAR GAME",
+    "y": "2026年4月〜9月",
+    "n": "全26話",
+    "k": "心理型",
+    "o": "漫画（甲斐谷忍）",
+    "g": "多数決・取引・だまし合い",
+    "d": "巨額の賞金をだまし合いで奪い合うゲームに、正直者のカンザキナオと詐欺師のアキヤマシンイチが挑みます。ルールの抜け道を見つける論理と、参加者同士の協力と裏切りを読む心理戦の両方が楽しめます。"
+  },
+  {
+    "t": "逆境無頼カイジ Ultimate Survivor",
+    "y": "2007年10月〜2008年4月",
+    "n": "全26話（続編に『破戒録篇』）",
+    "k": "心理型",
+    "o": "漫画（福本伸行）",
+    "g": "手札の読み合いとブラフ",
+    "d": "多額の借金を負ったカイジが、限定ジャンケンやEカードなど命がけの勝負に挑みます。単純なルールの中で、相手の癖や焦りを読み、ひっくり返す瞬間が見どころです。"
+  },
+  {
+    "t": "闘牌伝説アカギ 〜闇に舞い降りた天才〜",
+    "y": "2005年10月〜2006年3月",
+    "n": "全26話",
+    "k": "心理型",
+    "o": "漫画（福本伸行）",
+    "g": "確率と、相手の心理を崩す麻雀",
+    "d": "麻雀を舞台に、赤木しげるが相手の思考を読み切り、心理を崩していく勝負師の物語。麻雀のルールを知らなくても、追い詰め方の読み合いとして楽しめます。"
+  },
+  {
+    "t": "ONE OUTS",
+    "y": "2008年10月〜2009年4月",
+    "n": "全25話",
+    "k": "心理型",
+    "o": "漫画（甲斐谷忍）",
+    "g": "1対1の読み合いと、契約条件の駆け引き",
+    "d": "投手と打者の一打席勝負で負けなしの渡久地東亜が、プロ野球の世界に入る物語。球の速さではなく、打者の心理と球団との契約の裏を読んで勝つ、スポーツものの心理戦です。"
+  },
+  {
+    "t": "賭ケグルイ",
+    "y": "2017年7月〜9月・2019年1月〜3月",
+    "n": "全12話＋続編『××』全12話",
+    "k": "心理型",
+    "o": "漫画（河本ほむら・尚村透）",
+    "g": "ブラフと、イカサマの見破り",
+    "d": "ギャンブルの強さで序列が決まる学園に、蛇喰夢子が転校してくる物語。ゲームごとに仕掛けが変わり、「相手はどこでズルをしているか」を見破る過程が楽しめます。"
+  },
+  {
+    "t": "ノーゲーム・ノーライフ",
+    "y": "2014年4月〜6月",
+    "n": "全12話",
+    "k": "論理型",
+    "o": "ライトノベル（榎宮祐）",
+    "g": "おなじみの遊びのルールを読みかえる",
+    "d": "すべてがゲームで決まる異世界で、ゲーマーの兄妹「空白」が勝負に挑みます。じゃんけんやチェスのような誰でも知っている遊びが、駆け引きしだいで別のゲームに変わる面白さがあります。"
+  },
+  {
+    "t": "約束のネバーランド",
+    "y": "2019年1月〜3月・2021年1月〜3月",
+    "n": "1期 全12話・2期 全11話",
+    "k": "論理型",
+    "o": "漫画（白井カイウ・出水ぽすか）",
+    "g": "見張られながら計画を隠して進める",
+    "d": "孤児院の秘密を知った子どもたちが、監視の目をかいくぐって脱出の計画を練ります。「どこまで気づかれているか」を探り合う1期の序盤は、静かな緊張が続く心理戦です。"
+  },
+  {
+    "t": "ジョーカー・ゲーム",
+    "y": "2016年4月〜6月",
+    "n": "全12話",
+    "k": "心理型",
+    "o": "小説（柳広司）",
+    "g": "偽装と観察",
+    "d": "戦前の日本で生まれたスパイ養成機関「D機関」の諜報員たちの物語。話ごとに主役と舞台が変わり、言葉や表情のわずかな違いから相手の嘘を見抜きます。"
+  },
+  {
+    "t": "ようこそ実力至上主義の教室へ",
+    "y": "2017年7月〜（4期は2026年4月〜6月）",
+    "n": "1〜4期",
+    "k": "論理型",
+    "o": "ライトノベル（衣笠彰梧）",
+    "g": "クラス対抗戦と、試験ルールの解釈",
+    "d": "成績と実力がすべての学校で、目立たない生徒の綾小路清隆が、特別試験のルールの裏を読んでクラスを動かしていきます。学園ものの形をした集団戦の頭脳戦です。"
+  },
+  {
+    "t": "トモダチゲーム",
+    "y": "2022年4月〜6月",
+    "n": "全12話",
+    "k": "デスゲーム型",
+    "o": "漫画（山口ミコト・佐藤友生）",
+    "g": "協力か裏切りかの選択",
+    "d": "仲の良い5人が、借金を返すためのゲームに巻き込まれます。協力すれば助かるのに、疑いが生まれると崩れていく。「信頼」そのものを賭ける心理戦です。"
+  },
+  {
+    "t": "かぐや様は告らせたい 〜天才たちの恋愛頭脳戦〜",
+    "y": "2019年・2020年・2022年",
+    "n": "1期・2期 各12話、3期 全13話",
+    "k": "心理型",
+    "o": "漫画（赤坂アカ）",
+    "g": "本音を言わせる駆け引き",
+    "d": "両思いなのに「先に告白したほうが負け」と考える生徒会の2人が、相手に告白させようと策を練るラブコメディ。副題のとおり恋愛を頭脳戦として描き、暴力の場面が苦手な人にも入りやすい作品です。"
+  }
+];
+
+const faqs = [
+  {
+    "q": "頭脳戦アニメとはどんなアニメですか？",
+    "a": "腕力や能力の強さではなく、論理・情報・駆け引きで勝敗が決まる場面を物語の中心に置いたアニメです。DEATH NOTE、LIAR GAME、逆境無頼カイジ、ノーゲーム・ノーライフなどが代表的です。"
+  },
+  {
+    "q": "初めて見るなら、どの頭脳戦アニメがおすすめですか？",
+    "a": "迷ったら「DEATH NOTE」（全37話）が定番です。短く見終えたいなら全12話の「ノーゲーム・ノーライフ」、暴力の場面が苦手なら恋愛を頭脳戦として描いた「かぐや様は告らせたい」が入りやすいです。"
+  },
+  {
+    "q": "1クール（12話前後）で見終えられる頭脳戦アニメはありますか？",
+    "a": "「ノーゲーム・ノーライフ」「ジョーカー・ゲーム」「トモダチゲーム」が全12話、「約束のネバーランド」1期と「賭ケグルイ」も全12話です。1話約24分として、12話でおよそ5時間です。"
+  },
+  {
+    "q": "2026年に放送された頭脳戦アニメはありますか？",
+    "a": "甲斐谷忍さんの漫画を原作にした「LIAR GAME」が2026年4月から9月まで全26話で放送されました。学園ものの「ようこそ実力至上主義の教室へ」4期も、2026年4月から6月に放送されています。"
+  },
+  {
+    "q": "頭脳戦アニメと心理戦アニメの違いは何ですか？",
+    "a": "頭脳戦はルールや情報を論理的に読み切る過程、心理戦は相手の感情や思考を読んでブラフや裏切りで優位に立つ過程が中心です。DEATH NOTEやノーゲーム・ノーライフは論理寄り、カイジやLIAR GAMEは心理寄りで、多くの作品は両方の要素を持っています。"
+  },
+  {
+    "q": "アニメのような頭脳戦を実際に体験できますか？",
+    "a": "できます。株式会社ex Labsの頭脳戦レーベル「HACKTALE（ハックテイル）」では、交渉と閃きで競う「プレゼント・ポーカー」（6人・約180分）や、論理と交渉で正体を探る「人狼定理」（8人・約240分）などの対人頭脳戦を公演しています。"
+  },
+  {
+    "q": "頭脳戦のイベントを企業や店舗で開催すると、費用はどのくらいですか？",
+    "a": "株式会社ex Labsにご依頼いただく場合、既存作品の貸切で数十万円台〜、テーマや人数に合わせたオリジナル制作で100万円前後〜が目安です。準備期間は、既存作品なら2〜4週間、オリジナルなら最短1ヶ月・標準1〜3ヶ月です。"
+  }
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+const listLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '頭脳戦アニメおすすめ13選',
+  itemListElement: works.map((w, i) => ({ '@type': 'ListItem', position: i + 1, name: w.t })),
+};
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '頭脳戦アニメおすすめ13選｜話数・放送年・タイプ別の選び方を一覧で',
+  about: '頭脳戦・心理戦が見どころのアニメの紹介',
+  inLanguage: 'ja',
+  image: [new URL('/assets/guide/zunousen-anime.webp', site).toString()],
+  author: { '@type': 'Organization', '@id': new URL('/#organization', site).toString(), name: '株式会社ex Labs', url: site.toString() },
+  publisher: { '@type': 'Organization', '@id': new URL('/#organization', site).toString(), name: '株式会社ex Labs', url: site.toString(), logo: { '@type': 'ImageObject', url: new URL('/assets/logo.png', site).toString() } },
+  datePublished: '2026-12-26',
+  dateModified: '2026-12-26',
+  mainEntityOfPage: pageUrl,
+};
+---
+<BaseLayout
+  title="頭脳戦アニメおすすめ13選｜話数・放送年・タイプ別の選び方を一覧で - 株式会社ex Labs"
+  description="頭脳戦が面白いアニメを13作品紹介。DEATH NOTE・LIAR GAME・カイジ・コードギアス・ノーゲーム・ノーライフなどを、論理型・心理型・デスゲーム型に分け、話数・放送時期・原作・ゲームの仕組みを一覧にしました。全12話で見終えられる作品や、頭脳戦をリアルで体験する方法も分かります。"
+  ogImage="/assets/guide/zunousen-anime.webp"
+>
+<script type="application/ld+json" set:html={jsonLd(faqLd)} />
+<script type="application/ld+json" set:html={jsonLd(listLd)} />
+<script type="application/ld+json" set:html={jsonLd(articleLd)} />
+<Breadcrumb items={[
+  { name: 'ホーム', href: '/' },
+  { name: '頭脳戦とは', href: '/guide/zunousen/' },
+  { name: '頭脳戦アニメおすすめ13選' },
+]} />
+
+<section class="section" style="padding-top:40px"><div class="wrap">
+<p class="eyebrow">ANIME GUIDE</p>
+<h1 class="h2 serif"><span class="nobr">頭脳戦アニメ</span><span class="nobr">おすすめ13選</span><br><span class="nobr">話数・放送年・タイプ別の</span><span class="nobr">選び方を一覧で</span></h1>
+<p class="lede"><strong>頭脳戦アニメ</strong>とは、腕力や能力の強さではなく、論理・情報・駆け引きで勝敗が決まるアニメのことです。この記事では13作品を<strong>論理型・心理型・デスゲーム型</strong>に分け、話数・放送時期・原作に加えて、対人の頭脳戦を制作している株式会社ex Labsの目線で「どんな仕組みの勝負か」まで紹介します。物語の結末には触れていません。</p>
+<p class="pub-date">公開日：2026年12月26日</p>
+<div class="key-points"><p class="key-points-h">この記事の要点</p><ul><li>頭脳戦アニメとは、論理・情報・駆け引きで勝敗が決まる場面を物語の中心に置いたアニメです。</li><li>定番は「DEATH NOTE」（全37話）。短く見終えたいなら全12話の「ノーゲーム・ノーライフ」「ジョーカー・ゲーム」「トモダチゲーム」が選びやすいです。</li><li>2026年は「LIAR GAME」が4月から9月まで全26話で放送されました。</li><li>ルールを読み切るのが好きなら論理型、だまし合いが好きなら心理型から選ぶと外しにくくなります。</li></ul></div>
+<nav class="toc" aria-label="目次">
+<p class="toc-h">目次</p>
+<ol>
+{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}
+</ol>
+</nav>
+</div></section>
+
+<section class="section tinted" id="what"><div class="wrap narrow">
+<p class="eyebrow">ABOUT</p><h2 class="h2 serif">頭脳戦アニメとは</h2>
+<p class="lede">頭脳戦アニメには、「ルールが視聴者にも見えている」という共通点があります。登場人物と同じ情報を持っているから、「自分ならどうするか」を考えながら見られます。勝ち方で分けると、次の3つです。</p>
+<ul class="bullets">
+<li><strong>論理型</strong>：ルールと情報を読み切って勝つ。推理やパズルが好きな人に向いています。</li>
+<li><strong>心理型</strong>：相手の感情や癖を読み、ブラフや取引で勝つ。人狼やポーカーが好きな人に向いています。</li>
+<li><strong>デスゲーム型</strong>：命や人生を賭けた極限のルールの中で選ぶ。緊張感のある展開が好きな人に向いています。</li>
+</ul>
+<p class="vc-line"><a href="/guide/zunousen/" style="color:var(--accent)">頭脳戦とは（意味・種類）→</a>／<a href="/guide/shinrisen/" style="color:var(--accent)">心理戦とは（意味・勝ち方のコツ）→</a></p>
+</div></section>
+
+<section class="section" id="list"><div class="wrap narrow">
+<p class="eyebrow">RECOMMEND</p><h2 class="h2 serif">頭脳戦アニメおすすめ13選</h2>
+<p class="lede">順位ではなく、代表作から順に並べています。「仕組み」は、対人の頭脳戦を制作する立場から見た、その作品の勝負の型です。</p>
+<ol class="wk">
+{works.map((w) => (
+  <li>
+    <h3>{w.t}</h3>
+    <p class="wk-m">{w.k}｜{w.n}｜原作：{w.o}</p>
+    <p class="wk-d">{w.d}</p>
+    <p class="wk-g"><b>仕組み</b>{w.g}</p>
+  </li>
+))}
+</ol>
+<p class="lede" style="margin-top:24px">制作陣で選ぶ楽しみ方もあります。「闘牌伝説アカギ」と「ONE OUTS」で監督をつとめた佐藤雄三さんは、2026年の「LIAR GAME」で総監督をつとめています。「ONE OUTS」と「LIAR GAME」は、どちらも原作が甲斐谷忍さんです。1作が好みに合ったら、同じ作り手の作品へ進むと見つけやすくなります。</p>
+</div></section>
+
+<section class="section tinted" id="table"><div class="wrap narrow">
+<p class="eyebrow">LIST</p><h2 class="h2 serif">話数・放送時期の一覧</h2>
+<div class="cmp-wrap"><table class="cmp-table cmp-stack"><thead><tr><th>作品</th><th>話数</th><th>放送時期</th><th>タイプ</th></tr></thead><tbody>
+{works.map((w) => <tr><th scope="row" style="white-space:normal">{w.t}</th><td data-label="話数">{w.n}</td><td data-label="放送時期">{w.y}</td><td data-label="タイプ">{w.k}</td></tr>)}
+</tbody></table></div>
+<p class="lede">放送時期と話数は、WEBザテレビジョン・映画.com・作品公式の発表などをもとに、2026年12月に確認しました。配信の有無は時期によって変わるため、各配信サービスで確認してください。</p>
+</div></section>
+
+<section class="section" id="choose"><div class="wrap narrow">
+<p class="eyebrow">CHOOSE</p><h2 class="h2 serif">見る時間・好みで選ぶ</h2>
+<ul class="bullets">
+<li><strong>休日1日で見終えたい</strong>：全12話の「ノーゲーム・ノーライフ」「ジョーカー・ゲーム」「トモダチゲーム」。1話約24分として、およそ5時間です。</li>
+<li><strong>じっくり浸りたい</strong>：全37話の「DEATH NOTE」、2期で全50話の「コードギアス」、全26話の「LIAR GAME」「逆境無頼カイジ」。</li>
+<li><strong>少しずつ見たい</strong>：話ごとに主役が変わる「ジョーカー・ゲーム」、ゲームごとに区切りがつく「賭ケグルイ」。</li>
+<li><strong>暴力の場面が苦手</strong>：恋愛を頭脳戦にした「かぐや様は告らせたい」、野球が舞台の「ONE OUTS」。</li>
+<li><strong>だまし合いが好き</strong>：「LIAR GAME」「逆境無頼カイジ」。</li>
+<li><strong>推理が好き</strong>：「DEATH NOTE」「約束のネバーランド」1期。</li>
+</ul>
+<p class="vc-line"><a href="/guide/zunousen-sakuhin/" style="color:var(--accent)">漫画・映画もあわせて探す（頭脳戦・心理戦の作品15選）→</a>／<a href="/guide/shinrisen-eiga/" style="color:var(--accent)">心理戦・頭脳戦の映画・ドラマ12選 →</a></p>
+</div></section>
+
+<section class="section tinted" id="real"><div class="wrap narrow">
+<p class="eyebrow">REAL EVENT</p><h2 class="h2 serif">アニメの頭脳戦をリアルで体験する</h2>
+<p class="lede">見て面白かった読み合いは、自分でも体験できます。株式会社ex Labsの頭脳戦レーベル<a href="/hacktale/" style="color:var(--accent)">HACKTALE（ハックテイル）</a>では、参加者同士が交渉と論理で競う公演を開いています。</p>
+<ul class="bullets">
+<li><strong>「LIAR GAME」「カイジ」の駆け引きが好きな人</strong>：交渉・閃き・論理で勝者1名を決める<a href="/hacktale/works/present-poker/" style="color:var(--accent)">プレゼント・ポーカー</a>（6人・約180分）。</li>
+<li><strong>「DEATH NOTE」の正体の探り合いが好きな人</strong>：論理と交渉で競い、途中脱落のない<a href="/hacktale/works/werewolf-theorem/" style="color:var(--accent)">人狼定理</a>（8人・約240分）。人狼のルールを知らなくても参加できます。</li>
+<li><strong>「ようこそ実力至上主義の教室へ」のような競い合いが好きな人</strong>：予選から本戦へ進む大会形式の<a href="/hacktale/event/zunouou/" style="color:var(--accent)">東京都頭脳王決定戦</a>。都内4会場で開催し、全公演完売しました。</li>
+<li><strong>物語の登場人物になりたい人</strong>：役を演じて証言と嘘を読み解く<a href="/guide/madamis/" style="color:var(--accent)">マーダーミステリー（マダミス）</a>。</li>
+</ul>
+<p class="lede">企業の懇親会や店舗の企画として開催することもできます。費用は既存作品の貸切で数十万円台〜、オリジナル制作で100万円前後〜が目安です。<a href="/services/zunousen/" style="color:var(--accent)">頭脳戦制作の対応範囲・参考価格 →</a></p>
+</div></section>
+
+<section class="section" id="faq"><div class="wrap">
+<p class="eyebrow">FAQ</p><h2 class="h2 serif">よくある質問</h2>
+<div class="faq-list tag-zunou">
+{faqs.map((f) => (
+  <div class="faq-item">
+    <p class="faq-q">{f.q}</p>
+    <p class="faq-a">{f.a}</p>
+  </div>
+))}
+</div>
+</div></section>
+
+<section class="section tinted"><div class="wrap">
+<div class="cta-mini">
+<p class="cta-mini-title serif">頭脳戦を、自分でも体験してみませんか</p>
+<a class="btn" href="/hacktale/" data-track="show" data-show="hacktale" data-place="zunousen-anime-bottom">HACKTALEの公演を見る</a>
+</div>
+<p class="vc-line" style="margin-top:48px">関連ページ：<a href="/guide/zunousen-sakuhin/" style="color:var(--accent)">頭脳戦・心理戦が面白い漫画・アニメ・映画15選</a>／<a href="/guide/shinrisen-eiga/" style="color:var(--accent)">心理戦・頭脳戦の映画・ドラマ12選</a>／<a href="/guide/zunousen/" style="color:var(--accent)">頭脳戦とは</a>／<a href="/guide/zunousen-game/" style="color:var(--accent)">頭脳戦ゲームの種類</a>／<a href="/guide/shinrisen-game/" style="color:var(--accent)">心理戦ゲームおすすめ10選</a>／<a href="/guide/zunousen-douga/" style="color:var(--accent)">頭脳戦の動画・配信企画</a></p>
+</div></section>
+
+<AuthorBox />
+
+<LatestPosts category="zunou" />
+
+</BaseLayout>
+
+<style>
+.wrap.narrow{max-width:820px}
+.pub-date{margin:18px auto 0;max-width:680px;font-size:12.5px;color:rgba(51,48,43,.55)}
+.wrap.narrow .lede{text-align:left}
+.wrap.narrow .cmp-wrap{margin-top:22px;margin-bottom:22px}
+.wrap.narrow .bullets{margin-top:18px;margin-bottom:22px}
+.wk{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:14px;text-align:left}
+.wk li{background:#fff;border:1px solid rgba(51,48,43,.1);border-radius:14px;padding:18px 20px}
+.wk h3{margin:0;font-size:17px;font-weight:800;line-height:1.55;color:var(--ink)}
+.wk-m{margin:6px 0 0;font-size:12.5px;line-height:1.7;color:rgba(51,48,43,.65)}
+.wk-d{margin:8px 0 0;font-size:14.5px;line-height:1.95;color:rgba(51,48,43,.88)}
+.wk-g{margin:8px 0 0;font-size:13px;line-height:1.8;color:rgba(51,48,43,.8)}
+.wk-g b{color:var(--accent);margin-right:.6em}
+.toc{max-width:520px;margin:28px auto 0;background:#fff;border:1px solid rgba(51,48,43,.08);border-radius:18px;padding:26px 30px;box-shadow:0 6px 22px rgba(51,48,43,.06)}
+.toc-h{margin:0 0 14px;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.toc ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px}
+.toc a{font-size:14.5px;font-weight:700;color:rgba(51,48,43,.8);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.toc a:hover{color:var(--accent);border-color:var(--accent)}
+#what,#list,#table,#choose,#real,#faq{scroll-margin-top:88px}
+@media(max-width:640px){.toc{padding:22px 22px}.wk li{padding:16px}}
+</style>

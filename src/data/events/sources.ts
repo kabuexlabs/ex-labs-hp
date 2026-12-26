@@ -121,4 +121,22 @@ export const sources: Source[] = [
     checkedBy: 'Claude（実装環境から到達できず、内容は未確認。URLは主催から提供）',
     terms: '販売ページへのリンクのみ。空席・販売状況は転載しない。',
   },
+  {
+    id: 'sunshine-official',
+    label: '「午前零時の幻想集 第二夜『水族館とさかさまの月』」公式サイト（自社運営）',
+    url: 'https://kabuexlabs.com/sunshine/',
+    kind: 'own-official',
+    checkedAt: '2026-12-26T12:00:00+09:00',
+    checkedBy: 'Claude（リポジトリ内の公式ページ src/pages/sunshine/index.astro の日程・集合時刻・所要時間・料金・定員・参加条件・注意事項を確認）',
+    terms: '自社サイトの記載。日程・集合時刻・料金・人数・注意事項・住所を自社データとして使用可。',
+  },
+  {
+    id: 'escape-id-sunshine',
+    label: 'escape.id「水族館とさかさまの月」チケットページ',
+    url: 'https://escape.id/gensou-org/e-sunshine/',
+    kind: 'ticket-site',
+    checkedAt: '2026-12-26T12:00:00+09:00',
+    checkedBy: 'Claude（実装環境から到達できず、内容は未確認。URLは主催から提供）',
+    terms: '販売ページへのリンクのみ。空席・販売状況は転載しない。',
+  },
 ];

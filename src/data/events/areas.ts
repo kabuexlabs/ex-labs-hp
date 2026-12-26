@@ -18,6 +18,7 @@ export const AREAS: Area[] = [
   { id: 'shimokitazawa', regionId: 'tokyo', name: '下北沢' },
   { id: 'kanda', regionId: 'tokyo', name: '神田' },
   { id: 'shinkiba', regionId: 'tokyo', name: '新木場・夢の島' },
+  { id: 'ikebukuro', regionId: 'tokyo', name: '池袋' },
   { id: 'saitama-city', regionId: 'saitama', name: 'さいたま市' },
   { id: 'okazaki', regionId: 'kyoto', name: '京都市・岡崎' },
 ];

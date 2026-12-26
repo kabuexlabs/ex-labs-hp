@@ -13,6 +13,7 @@ import DateGuideNote from '../../components/guide/DateGuideNote.astro';
 import AuthorBox from '../../components/AuthorBox.astro';
 import ShowCalendar from '../../components/ShowCalendar.astro';
 import GensouFeature from '../../components/guide/GensouFeature.astro';
+import SunshineFeature from '../../components/guide/SunshineFeature.astro';
 import VisualHero from '../../components/VisualHero.astro';
 import StudioCta from '../../components/guide/StudioCta.astro';
 import { shows } from '../../data/shows';
@@ -117,7 +118,7 @@ const faqs = [
   { q: 'イマーシブ体験は一人でも参加できますか？', a: soloAnswer + '公演によって「1名から申し込めるか」と「1名だけで回が成立するか」は別なので、申込条件を確認してください。' },
   { q: '2人だけで参加できますか？', a: pairAnswer + (pick.pair.length ? `${names(pick.pair)}は2名での参加ができます。` : '') },
   { q: '演技をしたことがなくても大丈夫ですか？', a: `演技は求められません。${pick.beginner.length ? pick.beginner.map((r) => `${r.w.title}は「${r.w.info.beginner}」と案内しています`).join('。') + '。' : ''}会話や選択で物語が進む形式なので、その場で反応するだけで成立します。` },
-  { q: '怖い演出はありますか？雨の日でも参加できますか？', a: `${pick.notScary.length ? `${names(pick.notScary)}はホラー演出なしと公式に案内しています。` : 'ホラー演出の有無は各公演の公式ページで確認してください。'}${pick.indoor.length ? `${names(pick.indoor)}は商業施設内で完結するため、雨天でも体験内容は変わりません。` : ''}${pick.outdoorMove.length ? `${names(pick.outdoorMove)}は受付後に屋外の徒歩移動があります。` : ''}` },
+  { q: '怖い演出はありますか？雨の日でも参加できますか？', a: `${pick.notScary.length ? `${names(pick.notScary)}はホラー演出なしと公式に案内しています。` : 'ホラー演出の有無は各公演の公式ページで確認してください。'}${pick.indoor.length ? `${names(pick.indoor)}は屋内での公演のため、雨天でも体験内容は変わりません。` : ''}${pick.outdoorMove.length ? `${names(pick.outdoorMove)}は受付後に屋外の徒歩移動があります。` : ''}` },
   { q: '所要時間はどのくらいですか？', a: durationAnswer },
   { q: '空席はどこで確認できますか？', a: 'カレンダーの◯は開催日です。空席・残席は各予約サイト（escape.id など）の表示が最新なので、◯の日付をタップして予約サイトでご確認ください。' },
   { q: '開催日や人数で探すにはどうすればいいですか？', a: '公演を探す（/events/）で、今日・明日・今週末や特定の日付、人数・エリア・予算から開催予定の回を絞り込めます。' },
@@ -139,13 +140,13 @@ const articleLd = {
   author: { '@type': 'Organization', name: '株式会社ex Labs', url: site.toString() },
   publisher: { '@type': 'Organization', name: '株式会社ex Labs', url: site.toString(), logo: { '@type': 'ImageObject', url: new URL('/assets/logo.png', site).toString() } },
   datePublished: '2026-08-07',
-  dateModified: '2026-10-22',
+  dateModified: '2026-12-26',
   mainEntityOfPage: new URL('/guide/immersive-tokyo/', Astro.site).toString(),
 };
 ---
 <BaseLayout
   title="東京で体験できるイマーシブイベント【2026年最新】｜種類・選び方・注目公演 - 株式会社ex Labs"
-  description="【2026年最新】東京のイマーシブ体験（没入型イベント）を制作会社が解説。渋谷サクラステージの周遊型「ウワサバナシ調査委員会」、六本木の会員制バーで開催する「怪盗と秘密の試験」、下北沢の「ロスト・フレーム」など注目公演と、初めての選び方を紹介。"
+  description="【2026年最新】東京のイマーシブ体験（没入型イベント）を制作会社が解説。閉館後のサンシャイン水族館を巡る「水族館とさかさまの月」（2027年2月〜3月）など、参加できる公演の開催日・料金・参加人数と、初めての選び方を紹介。"
   ogImage="/assets/guide/immersive-tokyo.webp"
 >
 <script type="application/ld+json" set:html={jsonLd(faqLd)} />
@@ -156,9 +157,10 @@ const articleLd = {
   { name: '東京のイマーシブ体験' },
 ]} />
 
-<VisualHero image="/assets/events/gensou-kv.webp" imagePos="center 28%" eyebrow="IMMERSIVE TOKYO GUIDE" catchText="東京のイマーシブ、開催日から予約へ" chips={heroChips} alt="東京のイマーシブ公演「午前零時の幻想集」のキービジュアル">
+<VisualHero image="/assets/events/gensou2-kv.webp" imagePos="center 28%" eyebrow="IMMERSIVE TOKYO GUIDE" catchText="東京のイマーシブ、開催日から予約へ" chips={heroChips} alt="東京のイマーシブ公演「午前零時の幻想集 第二夜『水族館とさかさまの月』」のキービジュアル">
   <h1 class="h2 serif"><span class="nobr">東京で体験できる</span><span class="nobr">イマーシブイベント</span><span class="nobr">【2026年最新】</span></h1>
 </VisualHero>
+<SunshineFeature place="immersive-tokyo-top" heading="2027年2月・3月に参加できるイマーシブ体験" />
 {/* 2026-10-22 予約促進：11月の公演案内を「今週・来週」カレンダーより上に置く（開催日は公演データ、空席は予約サイト） */}
 {!endedIds.has('gensou') && (
 <section class="section nov" id="nov-2026" style="padding-top:28px;padding-bottom:12px"><div class="wrap">
@@ -212,7 +214,7 @@ const articleLd = {
 {compareRows.map((r) => (
   <tr>
     <th scope="row"><a href={`/events/${r.w.slug}/`} data-track="show" data-show={r.w.id} data-place="guide-compare-now">{r.w.title}</a></th>
-    <td data-label="開催状況・開催日"><strong class={`cmp-st is-${r.status}`}>{STATUS_LABEL[r.status]}</strong><br>{r.dates.length ? `${r.datesText}。記載の日付のみ開催` : r.datesText}</td>
+    <td data-label="開催状況・開催日"><strong class={`cmp-st is-${r.status}`}>{STATUS_LABEL[r.status]}</strong><br><span>{r.dates.length ? `${r.datesText}。記載の日付のみ開催` : r.datesText}</span></td>
     <td data-label="場所">{r.venue ? (r.venue.listName ?? r.venue.name) : '公式ページで確認'}<br><span class="cmp-note">{r.venue?.station ?? (r.venue ? `${areaName(r.venue.areaId)}（最寄り駅は公式ページで確認）` : '')}</span></td>
     <td data-label="料金">{r.price.main}{r.price.sub && `（${r.price.sub}）`}<br><span class="cmp-note">{r.price.group && <>{r.price.group}<br></>}{r.price.tax}</span></td>
     <td data-label="所要時間">{r.w.duration.text}</td>
@@ -410,7 +412,7 @@ const articleLd = {
 <details class="acc" id="biz">
 <summary><span class="acc-t">イマーシブイベントを開催したい企業・施設の方へ</span><span class="acc-s">制作・運営のご相談（無料）</span></summary>
 <div class="acc-b">
-<p class="lede">株式会社ex Labsは、商業施設・店舗・街を舞台にしたオリジナルのイマーシブイベントを企画から運営まで制作しています。参加者から料金をいただく有料チケット型なら、制作費・運営費を当社が負担してチケット売上から回収するレベニューシェア（施設様の初期費用0円）も選べます。</p>
+<p class="lede">株式会社ex Labsは、商業施設・店舗・街を舞台にしたオリジナルのイマーシブイベントを企画から運営まで制作しています。参加者から料金をいただく有料チケット型なら、原価分をご負担いただき、残りの売上をレベニューシェアする形式も選べます。</p>
 <p class="vc-line"><a href="/services/immersive/" style="color:var(--accent)">イマーシブの制作依頼・お見積り（無料）→</a>／<a href="/guide/shisetsu-katsuyo/" style="color:var(--accent)">施設活用イベントとは →</a>／<a href="/?c=immersive#contact" style="color:var(--accent)">相談フォーム →</a></p>
 </div>
 </details>

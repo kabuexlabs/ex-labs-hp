@@ -22,6 +22,7 @@ const toc = [
   { id: 'genre', label: 'ジャンル別の向き不向き（謎解き・マダミス・イマーシブ・頭脳戦）' },
   { id: 'cost', label: '費用の目安と依頼の流れ' },
   { id: 'quick', label: '予算・人数・期間別の早見表' },
+  { id: 'industry', label: '業種別・予算別の企画例' },
   { id: 'faq', label: 'よくある質問' },
 ];
 
@@ -32,7 +33,7 @@ const faqs = [
   },
   {
     q: '少ない予算でも体験型イベントはできますか？',
-    a: 'できます。会議室で実施できるテーブル型の謎解きや、既存の装飾・空間をそのまま舞台にする設計なら追加の造作費を抑えられます。集客型のイベントでは、株式会社ex Labsがレベニューシェア型（制作費・運営費を当社が負担し、チケット売上から回収する形。有料チケット型なら施設側の初期費用0円）に対応しています。',
+    a: 'できます。会議室で実施できるテーブル型の謎解きや、既存の装飾・空間をそのまま舞台にする設計なら追加の造作費を抑えられます。有料チケット型のイベントなら、株式会社ex Labsでは、原価分をご負担いただき、残りの売上をレベニューシェアする形式で実施できます。',
   },
   {
     q: '盛り上がる体験型イベントと、盛り上がらないイベントの違いは？',
@@ -53,6 +54,18 @@ const faqs = [
   {
     q: '体験型イベントの企画を実施する費用の目安は？',
     a: '既存コンテンツの導入で数十万円台〜、目的や会場に合わせたオリジナル制作で100万円前後〜、街全体の周遊型で数百万円規模が目安です（株式会社ex Labsにご依頼いただく場合）。詳しくは体験型イベントの費用相場の記事をご覧ください。',
+  },
+  {
+    q: 'SNSで広まりやすい体験型イベントの企画は？',
+    a: '「人に話したくなる出来事」と「写真に撮れる場面」が1つずつある企画です。閉店後の書店や閉館後の植物館のように、普段は入れない時間と場所を使うと、参加したこと自体が話題になります。物語の結末は伏せてもらい、入口や小道具など撮ってよい場所を決めておくと、投稿しやすく、ネタバレも防げます。株式会社ex Labsの「体験する美術館」は、広告費0円（告知はXのみ）で累計約2,000人が参加しました。',
+  },
+  {
+    q: '小さな区画や少人数でもできる体験型イベントのアイデアは？',
+    a: '空き区画1つでできるのは、テーブル型の謎解き、少人数のマダミス、1空間で完結する物語体験です。各回2〜10名ほどの入れ替え制にすると、狭い場所でも混雑しません。株式会社ex Labsにご依頼いただく場合、費用は数十万円台〜、既存コンテンツを使えば準備は2〜4週間が目安です。',
+  },
+  {
+    q: '商業施設の集客イベントでは、どのアイデアが向いていますか？',
+    a: '来館のきっかけを作りたいなら季節や話題に合わせた期間限定の公演、館内を歩いてもらいたいなら複数フロアを巡る周遊型、空き区画を使いたいなら1空間型の体験が向いています。株式会社ex Labsが渋谷サクラステージで制作した周遊型イマーシブでは、参加者の70％が飲食店に立ち寄りました（配布した割引チケットの使用枚数から算出）。',
   },
 ];
 
@@ -76,7 +89,7 @@ const articleLd = {
   author: { '@type': 'Organization', name: '株式会社ex Labs', url: site.toString() },
   publisher: { '@type': 'Organization', name: '株式会社ex Labs', url: site.toString(), logo: { '@type': 'ImageObject', url: new URL('/assets/logo.png', site).toString() } },
   datePublished: '2026-09-05',
-  dateModified: '2026-09-15',
+  dateModified: '2026-12-26',
   mainEntityOfPage: new URL('/guide/taikengata-idea/', Astro.site).toString(),
 };
 ---
@@ -166,7 +179,7 @@ const articleLd = {
 <ul class="bullets">
 <li><strong>既存コンテンツの導入</strong>：短期間・低予算から。テーブル型謎解きや貸切公演など、2〜4週間で実施できます。</li>
 <li><strong>オリジナル制作</strong>：施設・会社に合わせた企画から制作まで、企画確定から1〜3ヶ月。テストプレイの回数で品質が決まります。</li>
-<li><strong>レベニューシェア型</strong>：参加者から料金をいただく集客型のイベントでは、制作費・運営費を当社が負担してチケット売上から回収するため、<strong>初期費用0円</strong>で始められます。</li>
+<li><strong>レベニューシェア型</strong>：参加者から料金をいただく有料チケット型のイベントでは、原価分をご負担いただき、残りの売上をレベニューシェアする形式で実施できます。</li>
 <li><strong>依頼の流れ</strong>：ヒアリング（無料）→ 企画提案 → 制作・テストプレイ → 告知・集客 → 当日運営 → 振り返り。株式会社ex Labsは全工程を一貫して対応します。</li>
 </ul>
 <p class="vc-line"><a href="/guide/taikengata-company/" style="color:var(--accent)">体験型イベント制作会社の選び方 →</a>／<a href="/services/" style="color:var(--accent)">サービス一覧・制作のご相談（無料）→</a></p>
@@ -176,8 +189,16 @@ const articleLd = {
 <section class="section tinted" id="quick"><div class="wrap narrow">
 <p class="eyebrow">QUICK REFERENCE</p><h2 class="h2 serif">予算・人数・期間別の早見表</h2>
 <p class="lede">企画を絞り込むときは、予算帯・参加人数・準備期間の3つから向いている形式を決めると早く進みます。数値は株式会社ex Labsにご依頼いただく場合の目安です。</p>
-<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th>予算帯</th><th>向いている形式</th><th>参加人数の目安</th><th>準備期間</th></tr></thead><tbody><tr><th scope="row">数十万円台〜</th><td>既存コンテンツの導入（貸切・出張公演）、テーブル謎解き、少人数の頭脳戦・マダミス</td><td>各回2〜10名／卓上6〜12人</td><td>2〜4週間</td></tr><tr><th scope="row">100万円前後〜</th><td>施設・店舗に合わせたオリジナルの謎解き・マダミス・1空間型イマーシブ</td><td>1日数十名〜、複数卓で数十〜数百名</td><td>最短1ヶ月・標準1〜3ヶ月</td></tr><tr><th scope="row">数百万円規模</th><td>施設全体・街全体を巡る周遊型イマーシブ、複数会場の大会形式</td><td>1日数十〜数百名（受付枠と回数で設計）</td><td>1〜3ヶ月以上</td></tr><tr><th scope="row">初期費用0円（条件付き）</th><td>有料チケット型のレベニューシェア（会期2週間〜1ヶ月以上）</td><td>受付枠による</td><td>1〜3ヶ月</td></tr></tbody></table></div>
+<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th>予算帯</th><th>向いている形式</th><th>参加人数の目安</th><th>準備期間</th></tr></thead><tbody><tr><th scope="row">数十万円台〜</th><td>既存コンテンツの導入（貸切・出張公演）、テーブル謎解き、少人数の頭脳戦・マダミス</td><td>各回2〜10名／卓上6〜12人</td><td>2〜4週間</td></tr><tr><th scope="row">100万円前後〜</th><td>施設・店舗に合わせたオリジナルの謎解き・マダミス・1空間型イマーシブ</td><td>1日数十名〜、複数卓で数十〜数百名</td><td>最短1ヶ月・標準1〜3ヶ月</td></tr><tr><th scope="row">数百万円規模</th><td>施設全体・街全体を巡る周遊型イマーシブ、複数会場の大会形式</td><td>1日数十〜数百名（受付枠と回数で設計）</td><td>1〜3ヶ月以上</td></tr><tr><th scope="row">原価分のご負担＋レベニューシェア</th><td>有料チケット型のイベント（会期2週間〜1ヶ月以上）</td><td>受付枠による</td><td>1〜3ヶ月</td></tr></tbody></table></div>
 <p class="lede">企画書にまとめる手順は<a href="/guide/event-kikakusho/" style="color:var(--accent)">体験型イベントの企画書の作り方</a>、指標の決め方は<a href="/guide/event-kpi/" style="color:var(--accent)">効果測定・KPI</a>をご覧ください。</p>
+</div></section>
+
+
+<section class="section" id="industry"><div class="wrap narrow">
+<p class="eyebrow">BY INDUSTRY</p><h2 class="h2 serif">業種別・予算別の企画例</h2>
+<p class="lede">同じ「体験型」でも、業種によって使える場所と目的が違います。費用は株式会社ex Labsにご依頼いただく場合の目安、実績は当社が制作した公演・イベントです。</p>
+<div class="cmp-wrap"><table class="cmp-table cmp-stack"><thead><tr><th>業種</th><th>合う企画</th><th>費用の目安</th><th>当社の実績</th><th>くわしく</th></tr></thead><tbody><tr><th scope="row" style="white-space:normal">商業施設・ショッピングモール</th><td data-label="合う企画">館内を巡る謎解き、施設一体型のイマーシブ</td><td data-label="費用の目安">数十万円台〜（空き区画）／100万円前後〜（フロア横断）</td><td data-label="当社の実績">渋谷サクラステージの周遊型イマーシブ。参加者の70％が飲食店に立ち寄り、日本経済新聞に掲載</td><td data-label="くわしく"><a href="/guide/shogyoshisetsu-event/" style="color:var(--accent)">商業施設の集客イベントアイデア10選</a></td></tr><tr><th scope="row" style="white-space:normal">書店・飲食店・カラオケなどの店舗</th><td data-label="合う企画">閉店後の一夜限りの公演、店内を巡るゲーム</td><td data-label="費用の目安">数十万円台〜</td><td data-label="当社の実績">閉店後の紀伊國屋書店の物語体験、カラオケ館様の周遊型コンテンツ</td><td data-label="くわしく"><a href="/guide/eigyo-jikangai/" style="color:var(--accent)">営業時間外の活用</a></td></tr><tr><th scope="row" style="white-space:normal">ホテル・宿泊施設</th><td data-label="合う企画">宿泊プランに組み込むマダミス、館内周遊</td><td data-label="費用の目安">数十万円台〜</td><td data-label="当社の実績">宿泊施設向けのマダミスで、新規宿泊予約20件以上</td><td data-label="くわしく"><a href="/guide/hotel-event/" style="color:var(--accent)">宿泊施設の体験型イベント</a></td></tr><tr><th scope="row" style="white-space:normal">美術館・水族館などの文化施設</th><td data-label="合う企画">閉館後の館内を巡る物語体験、展示に合わせた体験</td><td data-label="費用の目安">数十万円台〜／100万円前後〜（オリジナル）</td><td data-label="当社の実績">夢の島熱帯植物館の夜間公演（日本経済新聞に掲載）、京都市京セラ美術館の絵画の物語体験</td><td data-label="くわしく"><a href="/guide/bunkashisetsu-yakan-katsuyo/" style="color:var(--accent)">公共施設の夜間活用</a></td></tr><tr><th scope="row" style="white-space:normal">商店街・自治体</th><td data-label="合う企画">店舗を巡る周遊型の物語・謎解き</td><td data-label="費用の目安">100万円前後〜数百万円規模</td><td data-label="当社の実績">下北沢の周遊型イマーシブ「ロスト・フレーム」（全公演完売）</td><td data-label="くわしく"><a href="/guide/shotengai-event/" style="color:var(--accent)">商店街の回遊イベント</a></td></tr><tr><th scope="row" style="white-space:normal">企業（社内・取引先向け）</th><td data-label="合う企画">チーム対抗の謎解き、マダミス会、頭脳戦の大会</td><td data-label="費用の目安">数十万円台〜</td><td data-label="当社の実績">東京都頭脳王決定戦（全公演完売）の大会運営</td><td data-label="くわしく"><a href="/guide/shanai-event/" style="color:var(--accent)">社内イベントの企画アイデア20選</a></td></tr></tbody></table></div>
+<p class="lede">商業施設・店舗で、来館のきっかけや館内の回遊をつくりたい場合は、<a href="/services/shisetsu-event/" style="color:var(--accent)">施設活用イベントの企画・制作</a>で、対応範囲・参考価格・準備期間を確認できます。</p>
 </div></section>
 
 
@@ -214,6 +235,6 @@ const articleLd = {
 .toc ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px}
 .toc a{font-size:14.5px;font-weight:700;color:rgba(51,48,43,.8);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 .toc a:hover{color:var(--accent);border-color:var(--accent)}
-#point,#shisetsu,#shanai,#promo,#genre,#cost,#faq{scroll-margin-top:88px}
+#point,#shisetsu,#shanai,#promo,#genre,#cost,#quick,#industry,#faq{scroll-margin-top:88px}
 @media(max-width:640px){.toc{padding:22px 22px}}
 </style>

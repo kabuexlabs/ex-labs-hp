@@ -43,6 +43,8 @@
 | ワード | 担当ページ |
 |---|---|
 | 頭脳戦 / 頭脳戦とは | /guide/zunousen/ |
+| 頭脳戦 アニメ / 頭脳戦アニメ ランキング / 心理戦 アニメ | /guide/zunousen-anime/（2026-12-26 新設。漫画・映画も含む一覧は /guide/zunousen-sakuhin/） |
+| 心理戦 映画 / 頭脳戦 映画 / 心理戦 ドラマ / 頭脳戦 ドラマ | /guide/shinrisen-eiga/（2026-12-26 新設） |
 | 頭脳戦 ゲーム / 頭脳戦ゲーム | /guide/zunousen-game/ |
 | 頭脳戦制作 / 頭脳戦 イベント 制作 / 頭脳戦 大会 企画 | /guide/zunousen-seisaku/ + /services/zunousen/ |
 | 頭脳戦 動画 企画 / 頭脳戦 配信 / 心理戦 番組 企画 | /guide/zunousen-douga/（2026-09-12 新設） |

@@ -18,7 +18,7 @@ const toc = [
   { id: 'idea', label: 'イベントアイデア10選' },
   { id: 'success', label: '成功させる3つのポイント' },
   { id: 'example', label: '商業施設・店舗での実施事例3選' },
-  { id: 'cost', label: '費用（初期費用0円の形も）' },
+  { id: 'cost', label: '費用（レベニューシェアの形も）' },
   { id: 'quick', label: '目的別の早見表' },
   { id: 'faq', label: 'よくある質問' },
 ];
@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     q: '施設側の費用負担を抑える方法はありますか？',
-    a: 'あります。株式会社ex Labsはレベニューシェア型（制作費・運営費を当社が負担し、チケット売上から回収する形）に対応しており、有料チケット型のイベントなら施設側の初期費用0円で開催できます。',
+    a: 'あります。株式会社ex Labsは有料チケット型のイベントで、原価分をご負担いただき、残りの売上をレベニューシェアする形式に対応しています。',
   },
   {
     q: 'どのくらいの期間開催できますか？',
@@ -74,13 +74,13 @@ const articleLd = {
   author: { '@type': 'Organization', name: '株式会社ex Labs', url: site.toString() },
   publisher: { '@type': 'Organization', name: '株式会社ex Labs', url: site.toString(), logo: { '@type': 'ImageObject', url: new URL('/assets/logo.png', site).toString() } },
   datePublished: '2026-08-07',
-  dateModified: '2026-09-15',
+  dateModified: '2026-12-26',
   mainEntityOfPage: new URL('/guide/shogyoshisetsu-event/', Astro.site).toString(),
 };
 ---
 <BaseLayout
   title="商業施設の集客イベントアイデア10選｜体験型で回遊・滞在を伸ばす - 株式会社ex Labs"
-  description="商業施設・ショッピングモールの集客イベント企画を解説。謎解き・イマーシブなど体験型イベントが新規来館・館内回遊・滞在時間に効く理由と、渋谷サクラステージ・紀伊國屋書店・宿泊施設での実施事例3選（日経掲載）を紹介。レベニューシェア型で初期費用0円の開催も。"
+  description="商業施設・ショッピングモールの集客イベント企画を解説。謎解き・イマーシブなど体験型イベントが新規来館・館内回遊・滞在時間に効く理由と、渋谷サクラステージ・紀伊國屋書店・宿泊施設での実施事例3選（日経掲載）を紹介。有料チケット型はレベニューシェアの形式も選べます。"
   ogImage="/assets/guide/shogyoshisetsu-event.webp"
 >
 <script type="application/ld+json" set:html={jsonLd(faqLd)} />
@@ -157,16 +157,16 @@ const articleLd = {
 </div></section>
 
 <section class="section" id="cost"><div class="wrap narrow">
-<p class="eyebrow">COST</p><h2 class="h2 serif">費用（初期費用0円の形も）</h2>
-<p class="lede">株式会社ex Labsは、<strong>レベニューシェア型（制作費・運営費を当社が負担し、チケット売上から回収する形）</strong>に対応しています。施設は空間を提供し、<strong>企画・制作・集客・運営を当社が一貫して担当</strong>。案件によっては<strong>施設側の初期費用0円</strong>で開催でき、「イベントのノウハウがない」施設様でも導入しやすい形です。</p>
+<p class="eyebrow">COST</p><h2 class="h2 serif">費用（レベニューシェアの形も）</h2>
+<p class="lede">株式会社ex Labsでは、有料チケット型のイベントなら、<strong>原価分をご負担いただき、残りの売上をレベニューシェアする形式</strong>で実施できます。施設は空間を提供し、<strong>企画・制作・集客・運営を当社が一貫して担当</strong>。「イベントのノウハウがない」施設様でも導入しやすい形です。</p>
 <p class="vc-line"><a href="/guide/shisetsu-katsuyo/" style="color:var(--accent)">施設活用イベントの仕組みを詳しく →</a>／<a href="/services/shisetsu-event/" style="color:var(--accent)">施設活用イベントのご相談（無料）→</a>／<a href="/services/shisetsu-event/#purpose" style="color:var(--accent)">目的別（来館促進・館内回遊・閉館後・空き区画）の対応 →</a>／<a href="/guide/shuyu-event-seisaku/" style="color:var(--accent)">周遊イベントの制作依頼に必要な準備 →</a></p>
-<p class="lede">施設側の準備、レベニューシェアの適用条件、参考価格は<a href="/services/shisetsu-event/" style="color:var(--accent)">施設活用イベント制作サービス</a>にまとめています。</p>
+<p class="lede">施設側の準備、レベニューシェアの実施条件、参考価格は<a href="/services/shisetsu-event/" style="color:var(--accent)">施設活用イベント制作サービス</a>にまとめています。</p>
 </div></section>
 
 <section class="section tinted" id="quick"><div class="wrap narrow">
 <p class="eyebrow">QUICK REFERENCE</p><h2 class="h2 serif">目的別の早見表：目的→形式→場所→費用→期間</h2>
 <p class="lede">商業施設のイベントは「何を増やしたいか」で形式と場所が決まります。費用と期間は株式会社ex Labsにご依頼いただく場合の目安です。</p>
-<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th>目的</th><th>向いている形式</th><th>使う場所</th><th>費用の目安</th><th>準備期間</th></tr></thead><tbody><tr><th scope="row">館内回遊・滞在時間</th><td>フロアを巡る周遊型の謎解き・イマーシブ</td><td>共用部・複数フロア・テナント店内</td><td>100万円前後〜数百万円規模</td><td>1〜3ヶ月</td></tr><tr><th scope="row">新規来館・若年層</th><td>話題性のある体験型イベント、IP・キャラクター企画</td><td>催事場＋館内</td><td>100万円前後〜</td><td>1〜3ヶ月</td></tr><tr><th scope="row">空き区画・催事場の活用</th><td>1空間完結型のマダミス・謎解き、有料チケット型</td><td>空き区画・催事場</td><td>数十万円台〜（レベニューシェアなら初期費用0円も）</td><td>2〜4週間〜</td></tr><tr><th scope="row">閉館後・営業時間外</th><td>一夜限りの物語体験、貸切公演</td><td>閉店後の店舗・フロア</td><td>数十万円台〜100万円前後</td><td>1〜2ヶ月</td></tr><tr><th scope="row">季節催事（ハロウィン等）</th><td>季節テーマの周遊ミッション</td><td>館内全体</td><td>数十万円台〜100万円前後</td><td>2〜4ヶ月前に相談</td></tr></tbody></table></div>
+<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th>目的</th><th>向いている形式</th><th>使う場所</th><th>費用の目安</th><th>準備期間</th></tr></thead><tbody><tr><th scope="row">館内回遊・滞在時間</th><td>フロアを巡る周遊型の謎解き・イマーシブ</td><td>共用部・複数フロア・テナント店内</td><td>100万円前後〜数百万円規模</td><td>1〜3ヶ月</td></tr><tr><th scope="row">新規来館・若年層</th><td>話題性のある体験型イベント、IP・キャラクター企画</td><td>催事場＋館内</td><td>100万円前後〜</td><td>1〜3ヶ月</td></tr><tr><th scope="row">空き区画・催事場の活用</th><td>1空間完結型のマダミス・謎解き、有料チケット型</td><td>空き区画・催事場</td><td>数十万円台〜（有料チケット型はレベニューシェアも可）</td><td>2〜4週間〜</td></tr><tr><th scope="row">閉館後・営業時間外</th><td>一夜限りの物語体験、貸切公演</td><td>閉店後の店舗・フロア</td><td>数十万円台〜100万円前後</td><td>1〜2ヶ月</td></tr><tr><th scope="row">季節催事（ハロウィン等）</th><td>季節テーマの周遊ミッション</td><td>館内全体</td><td>数十万円台〜100万円前後</td><td>2〜4ヶ月前に相談</td></tr></tbody></table></div>
 <p class="lede">催事場を使う企画の進め方は<a href="/guide/saiji-kikaku/" style="color:var(--accent)">催事の企画・やり方</a>、商店街・街全体を使う場合は<a href="/guide/shotengai-event/" style="color:var(--accent)">商店街の回遊イベントの企画</a>をご覧ください。</p>
 </div></section>
 

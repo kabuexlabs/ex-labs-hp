@@ -25,6 +25,10 @@ const SEVENTH_DATES = ['2026-11-21', '2026-11-22', '2026-11-23'];
 const SEVENTH_TIMES: [string, string][] = [['12:00', '13:00'], ['12:45', '13:45'], ['13:30', '14:30'], ['14:15', '15:15'], ['15:00', '16:00'], ['15:45', '16:45'], ['16:30', '17:30']];
 const SEVENTH_CHECKED = '2026-11-03T21:00:00+09:00'; // 2026-11-03 公式ページと再照合
 const minus1h = (d: string, t: string) => new Date(Date.parse(`${d}T${t}:00+09:00`) - 3600000 + 9 * 3600000).toISOString().slice(0, 19) + '+09:00';
+// 午前零時の幻想集 第二夜「水族館とさかさまの月」（公式ページ /sunshine/ の months・times と同じ。変更時は両方を直す）。
+// 各日18:50〜20:00の10分おきに集合する回を、日ごとに1件（18:50〜21:10）で登録する。販売は各回の集合時刻の3時間前まで（最終回20:00 → 17:00締切）
+const SUNSHINE_DATES = ['2027-02-14', '2027-02-21', '2027-02-23', '2027-03-04', '2027-03-11', '2027-03-12', '2027-03-16', '2027-03-17', '2027-03-18', '2027-03-19'];
+const SUNSHINE_CHECKED = '2026-12-26T12:00:00+09:00';
 const KOTOHOGI_CHECKED = '2026-10-07T10:00:00+09:00';
 const minus2h = (d: string, t: string) => new Date(Date.parse(`${d}T${t}:00+09:00`) - 2 * 3600000 + 9 * 3600000).toISOString().slice(0, 19) + '+09:00';
 const CHECKED = '2026-09-17T03:02:00+09:00'; // 自社公式ページの開催日一覧を再確認（escape.id の開演時刻・受付状況は未確認）
@@ -104,4 +108,20 @@ export const occurrences: Occurrence[] = [
     sourceIds: ['7th-official', 'escape-id-7th'],
     published: true,
   }))),
+  ...SUNSHINE_DATES.map<Occurrence>((date) => ({
+    id: `sunshine-${date}`,
+    workId: 'sunshine',
+    venueId: 'sunshine-aquarium',
+    date,
+    startTime: '18:50',
+    endTime: '21:10',
+    eventStatus: 'scheduled',
+    eventCheckedAt: SUNSHINE_CHECKED,
+    eventCheckedBy: 'Claude（自社公式ページの開催日・集合時刻を確認）',
+    // 販売開始は 2026-12-25 19:00（主催＝代表がチケットサイトの設定を確認。トップの saleFrom と同じ）。空席は確認していないので unknown のまま
+    sales: { status: 'open', checkedAt: '2026-12-25T19:00:00+09:00', closesAt: `${date}T17:00:00+09:00`, channels: [{ channelId: 'escape-id', url: 'https://escape.id/gensou-org/e-sunshine/' }] },
+    seats: { status: 'unknown' },
+    sourceIds: ['sunshine-official', 'escape-id-sunshine'],
+    published: true,
+  })),
 ];
