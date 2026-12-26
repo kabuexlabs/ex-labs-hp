@@ -118,6 +118,17 @@ const months = [
   { m: '03', label: 'MAR', days: [{ d: 4, w: '木' }, { d: 11, w: '木' }, { d: 12, w: '金' }, { d: 16, w: '火' }, { d: 17, w: '水' }, { d: 18, w: '木' }, { d: 19, w: '金' }] },
 ];
 
+// チケット欄の参加費と開催日の間に置く質問（2026-12-25 ユーザー支給の文。文は変えない。強調の印だけ足した）
+const QA_GROUP = {
+  q: '何名での参加がおすすめですか？',
+  a: [
+    '本イベントは、お一人ずつ物語の世界に没入し、ご自身で体験していただくコンテンツです。',
+    '物語には、**k|全6パターン**の分岐がございます。',
+    'ご友人やパートナーと同じルートを巡り、体験後に感想を共有していただくのも、それぞれ異なるルートを巡り、お互いが体験した物語について語り合っていただくのも、おすすめの楽しみ方です。',
+    '**y|お一人様でも、複数名様でも**、それぞれの楽しみ方でご満喫いただけますので、ぜひお気軽にお越しください。',
+  ],
+};
+
 // 体験のポイント（「異変を探す」は削除。FAQ の「生き物は見られますか」は 01 にまとめた。「お連れ様は同じグループ」は原稿で未確定のまま、いまはどこにも載せていない）
 const points = [
   { t: '耳元の声と演者に導かれて、\n夜の水族館を巡る', s: 'スマートフォンとイヤホンで、音声を聞きながら進みます。' },
@@ -636,6 +647,12 @@ ul,ol{padding:0;list-style:none}
 .tk-sum small{font-size:11px;letter-spacing:.06em}
 .tk-sum .pl{padding:0;border:0;background:none;font-size:18px;text-shadow:var(--glow-s)}
 .tk-n{margin-top:10px;font-size:12.5px;line-height:1.9}
+/* 参加費と開催日の間の質問（何名での参加がおすすめか） */
+.tk-q{margin-top:26px;padding:22px 18px 24px;border:1px solid var(--line2);background:rgba(255,255,255,.05)}
+.tk-qh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;font:600 16px/1.7 var(--min);letter-spacing:.1em;text-shadow:var(--glow-s)}
+.tk-qh i{font:400 30px/1 var(--min);font-style:normal;letter-spacing:0;text-shadow:var(--glow)}
+.tk-qa{margin-top:14px;font-size:14.5px;line-height:2.05;text-wrap:pretty}
+.tk-qh + .tk-qa{margin-top:16px;padding-top:16px;border-top:1px solid var(--line2)}
 .cal{display:grid;gap:14px}
 .cal-m{display:grid;grid-template-columns:48px 1fr;gap:8px;align-items:start}
 .cal-ml{font-size:13px;line-height:1.2;white-space:nowrap;padding-top:6px}
@@ -901,6 +918,11 @@ ul,ol{padding:0;list-style:none}
           <li style="--i:3"><span>水族館の入館料</span></li>
         </ul>
         <p class="tk-n">入館料を別に<wbr>お支払いいただく<wbr>必要はありません。</p>
+      </div>
+
+      <div class="tk-q fi">
+        <h3 class="tk-qh"><i aria-hidden="true">Q.</i><span><Tx s={QA_GROUP.q} mark={MARK_TBD} /></span></h3>
+        {QA_GROUP.a.map((t) => <p class="tk-qa"><Tx s={t} mark={MARK_TBD} /></p>)}
       </div>
 
       <h3 class="sub fi">開催日<small>全10日間</small></h3>
