@@ -7,14 +7,20 @@
 //  - 診断の物語は公演の内容とは別のお話。脚本の中身は書かない（画面にも「公演の内容とは別のお話です」と出す）。
 //  - 結果を共有するときの URL は ?r=<結果> 付き。そのURLでは、リンクを貼ったときの題名と画像（OGP）が結果ごとに変わる。
 //    共有された URL から来た人には結果を見せず、「シェアされた結果」と「診断をはじめる」を出す。
-//  - 検索の扱いは LP と同じ（LP は 2026-12-26 に検索に出た。このページも noindex・合言葉なしで、canonical は ?r= を除いた URL、sitemap・llms.txt に登録）。
-//    キャッシュは middleware の既定（ほかの公開ページと同じ。?r= ごとに別の応答として残る）。
+//  - 2026-12-26 ユーザー指示「Googleに公開しない形で」：いまは URL を知っている人だけが開ける状態（noindex ＋ X-Robots-Tag、sitemap・llms.txt・LP からリンクなし、
+//    Cache-Control: private, no-store）。合言葉は付けていない。切り替えは src/data/sunshine.ts の SUNSHINE_SHINDAN_PUBLIC（true で canonical が付き、LP に入口が出る）。
 //  - 計測：/api/track の quiz（start／a<話>-<選択肢>／done-<結果>／share-<方法>／retry）。個人情報は送らない。管理画面 /contact/admin/ で見られる。
 export const prerender = false;
 import SiteGuard from '../../../components/SiteGuard.astro';
 import J from '../../../components/gensou/J.astro';
-import { SUNSHINE_TITLE, SUNSHINE_RESERVE_URL, SUNSHINE_PICK, sunshineEnded } from '../../../data/sunshine';
+import { SUNSHINE_TITLE, SUNSHINE_RESERVE_URL, SUNSHINE_PICK, SUNSHINE_SHINDAN_PUBLIC, sunshineEnded } from '../../../data/sunshine';
 import { SHINDAN_STORIES, SHINDAN_RESULTS, SHINDAN_RELATION_TEXT, partnerLabel, relationLabel, isResultKey, shindanTable } from '../../../lib/sunshineShindan';
+
+// 公開前は検索に出さず、CDN にも残さない（直した内容がすぐ見えるように）
+if (!SUNSHINE_SHINDAN_PUBLIC) {
+  Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  Astro.response.headers.set('Cache-Control', 'private, no-store');
+}
 
 const SITE = 'https://kabuexlabs.com';
 const PATH = '/sunshine/shindan/';
@@ -75,7 +81,7 @@ const btnBubbles = Array.from({ length: 7 }, (_, i) => ({ x: 6 + ((i * 53) % 88)
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content={description}>
-<link rel="canonical" href={CANONICAL}>
+{SUNSHINE_SHINDAN_PUBLIC ? <link rel="canonical" href={CANONICAL}> : <meta name="robots" content="noindex, nofollow, noarchive">}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="午前零時の幻想集">
 <meta property="og:title" content={title}>

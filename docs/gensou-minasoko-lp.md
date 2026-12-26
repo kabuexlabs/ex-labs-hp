@@ -42,7 +42,7 @@
 - sitemap・llms.txt に登録し `npm run llms:full`。/gensou/・/events/（src/data/events/）・関連ガイドから内部リンク。
 - 公演データ（src/data/events/）への登録は、販売先・開催日を公式で確認してから。
 
-## 物語診断 /sunshine/shindan/（2026-12-26 作成。検索の扱いは LP と同じ）
+## 物語診断 /sunshine/shindan/（2026-12-26 作成。いまは検索に出さず、URL を知っている人だけが開ける）
 
 チケットの6種（相手＝彼・彼女 × 関係＝初恋・家族・親友）で迷う人に、短い物語を7話読んでもらい、「あなたなら、どうする？」の選択からおすすめの1種を出すページ。結果を X・LINE で共有してもらうことも狙う（ユーザーの案：ショートストーリー＋トロッコ的な意思決定のくり返し）。
 
@@ -60,8 +60,11 @@
   - `scripts/shindan-test.mjs`：テスト。`scripts/gen-shindan-ogp.mjs`：共有用の画像を作る（`node --experimental-strip-types scripts/gen-shindan-ogp.mjs`）。
   - `public/assets/gensou2/shindan/og.jpg`・`og-<相手>-<関係>.jpg`（6枚）：リンクを貼ったときの画像。自作の図形だけで、キービジュアルや写真は使っていない。
 - **共有**：結果の URL は `/sunshine/shindan/?r=he-hatsukoi` の形。この URL を貼ると題名と画像がその結果になる。開いた人には結果そのものは見せず、「シェアされた結果 彼 × 初恋」と開始ボタンを出す（自分でやってもらうため）。共有の文は「物語診断の結果は【彼 × 初恋】でした。／あなたが記憶を分かち合うのは、誰？／#水族館とさかさまの月」。
-- **LP からの入口は2か所**：「どんな体験？」の相手×関係の図のすぐ下（「迷ったら、物語診断で選ぶ（約3分）」）と、チケット欄「Q. 何名での参加がおすすめですか？」のすぐ下。LP の文とほかの配置は変えていない。外すときは index.astro の `SHINDAN_URL` を使っている2つのリンクを消す。
-- **検索・公開の扱いは LP と同じ**：作っている途中に LP が検索に出た（2026-12-26 ユーザー指示。合言葉も外れた）ので、診断ページも noindex・合言葉なしにし、canonical（`?r=` を除いた URL）を付けて sitemap・llms.txt に登録した。合言葉を残すと、LP の入口から来た人に合言葉を求めてしまう。本番に出るのは、ユーザーがプレビューを見て「本番に出して」と言ったあと。検索に出したくない場合は、index.astro に `<meta name="robots" content="noindex">` を戻し、sitemap・llms.txt から外す。
+- **LP からの入口は2か所（いまは非表示）**：「どんな体験？」の相手×関係の図のすぐ下（「迷ったら、物語診断で選ぶ（約3分）」）と、チケット欄「Q. 何名での参加がおすすめですか？」のすぐ下。`SUNSHINE_SHINDAN_PUBLIC` が true の間だけ出る。LP の文とほかの配置は変えていない。
+- **公開の状態（2026-12-26 ユーザー指示「Googleに公開しないウェブサイトの実装をして、リンクをもらっていいですか」）**：本番の https://kabuexlabs.com/sunshine/shindan/ に置き、検索には出さない（meta robots noindex ＋ `X-Robots-Tag`、`Cache-Control: private, no-store`、sitemap・llms.txt に載せない、LP に入口を出さない）。合言葉は付けていない（リンクを知っていれば開ける。リポジトリが公開なので URL は秘密ではない）。
+  - 切り替えは `src/data/sunshine.ts` の `SUNSHINE_SHINDAN_PUBLIC`（いまは false）。**一般に公開するとき**：これを true にする（noindex が外れて canonical が付き、LP に入口が2か所出て、sitemap に載る）＋ `public/llms.txt` の /sunshine/ の行の下に次の1行を足す。
+    - `- [物語診断｜水族館とさかさまの月](https://kabuexlabs.com/sunshine/shindan/): 「午前零時の幻想集 第二夜『水族館とさかさまの月』」のチケット選びを助ける診断ページ。7つの短い物語を読んで「あなたなら、どうする？」を選ぶと、全6パターン（相手：彼・彼女 × 関係：初恋・家族・親友）の中からおすすめの物語が分かる。所要約3分。診断の物語は公演の内容とは別のお話。企画・制作：株式会社ex Labs`
+  - 途中で一度、LP に合わせて検索に出す形（noindex なし・sitemap と llms.txt に登録）にしてプレビューに出したが、本番に出す前にこの指示で戻した。
 - **終了後**：最終日（2027-03-19）を過ぎると、チケットのボタンが「本公演は終了しました」に替わる（`sunshineEnded`。LP と同じ判定）。
 - **計測**：`/api/track` の `quiz`（start／a<話>-<選択肢>／done-<結果>／share-<x・line・copy・native>／retry）。個人情報は送らない。/contact/admin/ の「問い合わせ導線の計測」に「物語診断の利用」として出る。チケットのボタンは既存の `ticket`（data-place="shindan-<結果>"）。
 - **確かめ方**：`node scripts/serve-build.mjs` でビルド結果を開き、幅 320・360・390・402・1280px で最初から結果まで操作する。2026-12-26 に6つの結果すべてで、エラー・横のはみ出し・語の途中の改行がないことを確認した。「」の後ろはブラウザが勝手に折るので、「彼」と・「家族」の記憶を、のような語は J.astro の `nowrap` で包んである。
@@ -254,3 +257,4 @@
 - 2026-12-26 ユーザー指示：この LP の構成の考え方を、次の公演 LP で使えるように `.claude/skills/exlabs-koen-lp/SKILL.md` にまとめた（欄の順番、作り手が気づきにくい項目の洗い出し方、書き方、出す前の点検）。
 - 2026-12-26 ユーザー指示「Google検索で表示されない。しっかり表示できるようにしてほしい」：検索に出した。meta robots の noindex・X-Robots-Tag・Cache-Control: private, no-store・合言葉（Basic 認証）・referrer の制限を外し、canonical を追加。構造化データに url と image を追加。sitemap.xml と llms.txt に登録。/gensou/（第一夜）の「本公演は終了しました」の下に、第二夜へのリンクを追加（2027-03-19 を過ぎると自動で元の文に戻る）。Google に載るまでは数日〜数週間かかる。Search Console の URL 検査で登録をリクエストすると早まることがある。
 - 2026-12-26 ユーザー指示「サンシャイン企画のサブページとして、診断ページを作りたい」：物語診断 /sunshine/shindan/ を作成（上の「物語診断」の節）。LP に入口を2か所足した。LP の題・予約URL・開催日・相手と関係の呼び名・終了の判定を `src/data/sunshine.ts` に移した（LP の画面は変わらない。移した時点の HTML が変更前と一致することを確認）。作業ブランチのプレビューで確認してもらい、ユーザーの「本番に出して」のあとに main へ出す。
+- 2026-12-26 ユーザー指示「Googleに公開しないウェブサイトの実装をして、リンクをもらっていいですか？」：物語診断を本番の /sunshine/shindan/ に、検索に出さない形で置いた（noindex、sitemap・llms.txt 非掲載、LP の入口は非表示。`SUNSHINE_SHINDAN_PUBLIC` = false）。LP の画面は変わらない。

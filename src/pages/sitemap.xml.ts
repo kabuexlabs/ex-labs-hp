@@ -9,6 +9,7 @@ import { BLOG_REDIRECTS } from '../data/redirects';
 import { EXPERIENCE_DATE_PUBLISHED } from '../data/experienceDate';
 import { NIGHT_PUBLISHED, XMAS_PUBLISHED } from '../data/seasonalDate';
 import { eventsData } from '../data/events/index';
+import { SUNSHINE_SHINDAN_PUBLIC } from '../data/sunshine';
 
 // NOTE: keep every URL here in its canonical trailing-slash form, and
 // never list pages that carry noindex (unlisted LPs, private tools) —
@@ -147,7 +148,7 @@ const STATIC_PATHS = [
   '/kaitou/',
   '/gensou/',
   '/sunshine/',
-  '/sunshine/shindan/',
+  ...(SUNSHINE_SHINDAN_PUBLIC ? ['/sunshine/shindan/'] : []), // 物語診断：公開してから載せる
   ...htPaths,
   '/hacktale-award/',
   '/factroom-nextopia/',

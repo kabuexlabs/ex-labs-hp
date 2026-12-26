@@ -38,3 +38,8 @@ export const SUNSHINE_PICK = [
   { k: '相手', v: SUNSHINE_PARTNERS.map((p) => p.label) },
   { k: '関係', v: SUNSHINE_RELATIONS.map((r) => r.label) },
 ];
+
+// 物語診断（/sunshine/shindan/）を一般に公開しているか（2026-12-26 ユーザー指示「Googleに公開しない形で」→ false）。
+//  false の間：診断ページは検索に出さない（noindex）、LP に入口を出さない、sitemap に載せない。URL を知っている人だけが開ける。
+//  true にすると：noindex が外れて canonical が付き、LP に入口が2か所出て、sitemap に載る。public/llms.txt の1行だけは手で足す（docs/gensou-minasoko-lp.md）。
+export const SUNSHINE_SHINDAN_PUBLIC: boolean = false;

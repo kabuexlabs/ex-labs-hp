@@ -26,7 +26,7 @@ import Head from '../../components/gensou/Head.astro';
 import AppNotice from '../../components/gensou/AppNotice.astro';
 import { mediaItems } from '../../data/media';
 // 題名・販売ページ・開催日・券種の呼び名は、診断ページ（/sunshine/shindan/）と共通（2026-12-26。値は src/data/sunshine.ts で直す）
-import { SUNSHINE_TITLE, SUNSHINE_RESERVE_URL, SUNSHINE_MONTHS, SUNSHINE_DATES, SUNSHINE_PICK, sunshineEnded } from '../../data/sunshine';
+import { SUNSHINE_TITLE, SUNSHINE_RESERVE_URL, SUNSHINE_MONTHS, SUNSHINE_DATES, SUNSHINE_PICK, SUNSHINE_SHINDAN_PUBLIC, sunshineEnded } from '../../data/sunshine';
 
 const CANONICAL = 'https://kabuexlabs.com/sunshine/';
 
@@ -36,6 +36,7 @@ const MARK_TBD = false; // 2026-12-19 ユーザーが残りの未確定項目を
 // チケット販売ページの URL（2026-12-17 ユーザーが確定：ESCAPE.ID）。値は src/data/sunshine.ts。null にすると、予約ボタンはページ内のチケット欄（#ticket）へ移動するだけになる
 const RESERVE_URL = SUNSHINE_RESERVE_URL;
 // 物語診断（2026-12-26 追加。チケットの相手と関係をどれにするか迷う人向けのサブページ）
+// 入口の2つのボタンは、src/data/sunshine.ts の SUNSHINE_SHINDAN_PUBLIC が true の間だけ出る（いまは false＝診断はまだ一般公開していない）
 const SHINDAN_URL = '/sunshine/shindan/';
 const X_URL = 'https://x.com/Gennsousyuu';
 const X_ID = '@Gennsousyuu';
@@ -831,7 +832,7 @@ ul,ol{padding:0;list-style:none}
           <>
             <p class="you-p fi"><Tx s={y.s} mark={MARK_TBD} />{'one' in y && <span class="you-one">{y.one}</span>}{'after' in y && <Tx s={y.after} mark={MARK_TBD} />}</p>
             {'pick' in y && (<>
-              <div class="pick pick-w fi a-z" role="img" aria-label="相手は彼・彼女の2通り、関係は初恋・家族・親友の3通り。あわせて全6パターン">
+              <div class={`pick ${SUNSHINE_SHINDAN_PUBLIC ? 'pick-w ' : ''}fi a-z`} role="img" aria-label="相手は彼・彼女の2通り、関係は初恋・家族・親友の3通り。あわせて全6パターン">
                 {PICK.map((g, gi) => (
                   <>
                     {gi > 0 && <span class="pick-x" aria-hidden="true">×</span>}
@@ -841,7 +842,7 @@ ul,ol{padding:0;list-style:none}
                 <span class="pick-eq" aria-hidden="true">全6パターン</span>
               </div>
               {/* 2026-12-26 追加：どの組み合わせにするか迷う人向けの物語診断（/sunshine/shindan/）への入口。図の下にくっつけた細い帯（地図の下の「Google マップで開く」と同じ形） */}
-              <a class="btn-o pick-go fi" href={SHINDAN_URL} data-track="show" data-show="gensou-shindan" data-place="minasoko-about"><span>迷ったら、物語診断で選ぶ<small>（約3分）</small></span><svg width="12" height="12" aria-hidden="true"><use href="#arw"/></svg></a>
+              {SUNSHINE_SHINDAN_PUBLIC && <a class="btn-o pick-go fi" href={SHINDAN_URL} data-track="show" data-show="gensou-shindan" data-place="minasoko-about"><span>迷ったら、物語診断で選ぶ<small>（約3分）</small></span><svg width="12" height="12" aria-hidden="true"><use href="#arw"/></svg></a>}
             </>)}
           </>
         ))}
@@ -909,7 +910,7 @@ ul,ol{padding:0;list-style:none}
         <h3 class="tk-qh"><i aria-hidden="true">Q.</i><span><Tx s={QA_GROUP.q} mark={MARK_TBD} /></span></h3>
         {QA_GROUP.a.map((t) => <p class="tk-qa"><Tx s={t} mark={MARK_TBD} /></p>)}
       </div>
-      <a class="btn-o tk-go fi" href={SHINDAN_URL} data-track="show" data-show="gensou-shindan" data-place="minasoko-ticket"><span>迷ったら、物語診断で選ぶ<small>（約3分）</small></span><svg width="12" height="12" aria-hidden="true"><use href="#arw"/></svg></a>
+      {SUNSHINE_SHINDAN_PUBLIC && <a class="btn-o tk-go fi" href={SHINDAN_URL} data-track="show" data-show="gensou-shindan" data-place="minasoko-ticket"><span>迷ったら、物語診断で選ぶ<small>（約3分）</small></span><svg width="12" height="12" aria-hidden="true"><use href="#arw"/></svg></a>}
 
       <h3 class="sub fi">開催日<small>全10日間</small></h3>
       <div class="cal">
