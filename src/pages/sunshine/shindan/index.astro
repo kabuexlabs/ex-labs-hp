@@ -53,7 +53,8 @@ const CANONICAL = `${SITE}${PATH}`;
 const CATCH = ['あなたが今夜、', '記憶を分かち合うのは', '誰ですか。'];
 // 選んだあとの文で、途中で折りたくない語（幅の狭い画面で「放って／おけなかった」のように割れるのを防ぐ）
 const KEEP_BODY = ['一緒にいたい', '大事にしたい', '覚えている', 'ないでしょうか。'];
-const KEEP_AFTER = ['背中のほうが、', '屋上のほうは', '何も言わずに', '会いに行くと', '遅くまでついていた。', '放っておけなかった。', '引き返さなかった。', '一度も見なかった。', 'となりにいた。', '呼び止めてほしいのだと', 'もっと泣いた。', '思い出した。', '気がした。'];
+const KEEP_AFTER = ['声をかけると、', '振り返って', '大きく手を振った。', '歩幅をゆるめた。', '言いたかった言葉は、', '花火の音で半分も届かなかった。', '教室へ戻った。', '親友が笑った。', '背中のほうが、', '会いに行くと', '遅くまでついていた。', '放っておけなかった。', '引き返さなかった。', 'となりにいた。', '呼び止めてほしいのだと', 'もっと泣いた。', '思い出した。', '気がした。'];
+const NOWRAP_AFTER = ['「ごめん、屋上には行けない」と', '「遅いよ」と'];
 const REVEAL = [`${N}つの分かれ道の先で、`, 'あなたを待っているのは――'];
 
 // 結果ごとの文と、共有用のリンク（リンク先のドメインは、画面を開いたあとに今いるドメインへ書き換える。プレビューでも動くように）
@@ -68,14 +69,19 @@ const results = SHINDAN_RESULTS.map((r) => {
   };
 });
 
-// はじめの説明：2026-12-26 ユーザー支給の文（改行の位置も支給のまま。文は変えない）。1行ずつ順に出す。**b|…**＝光らせる語、**y|…**＝マーカー
+// はじめの説明：2026-12-26 ユーザー支給の文（改行の位置も支給のまま）。1行ずつ順に出す。**b|…**＝光らせる語、**y|…**＝マーカー
+// 1段落めの2〜5行めは、同日の読み合わせの指摘（「関係性を選ぶ相手とその相手との関係性の累計6パターン」は仕組みを知らない人に分かりづらい）で
+// 「あなたとの物語を紡ぐ相手（彼・彼女）と／その相手との関係（初恋・家族・親友）を／組み合わせた全6パターンのルートから／物語を選んでいただける体験です。」に直した。
+// 呼び名は図・LP・チケットサイトと同じ「相手」「関係」（src/data/sunshine.ts から読む）
+const PARTNERS = SUNSHINE_PICK[0].v.join('・');
+const RELATIONS = SUNSHINE_PICK[1].v.join('・');
 const INTRO: { t: string; keep?: string[]; nowrap?: string[]; markMax?: number }[][] = [
   [
     { t: `『${SHORT}』は`, nowrap: [`『${SHORT}』は`] },
-    { t: '関係性を選ぶ相手と', keep: ['関係性を選ぶ相手と'] },
-    { t: 'その相手との関係性の', keep: ['その相手との関係性の'] },
-    { t: '累計**b|6パターン**のルートから', keep: ['累計6パターンの', 'ルートから'] },
-    { t: '物語を選んでいただくことができる体験です。', keep: ['選んでいただく', 'できる体験です。'] },
+    { t: `あなたとの物語を紡ぐ相手（${PARTNERS}）と`, keep: ['あなたとの', '物語を紡ぐ'], nowrap: [`相手（${PARTNERS}）と`] },
+    { t: `その相手との関係（${RELATIONS}）を`, keep: ['その相手との'], nowrap: [`関係（${RELATIONS}）を`] },
+    { t: '組み合わせた全**b|6パターン**のルートから', keep: ['組み合わせた', '全6パターンの', 'ルートから'] },
+    { t: '物語を選んでいただける体験です。', keep: ['選んでいただける', '体験です。'] },
   ],
   [
     { t: `これから、${N}つの短い物語を読んでいただき`, keep: ['読んでいただき', `${N}つの短い物語を`] },
@@ -411,6 +417,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;-webkit-text-stroke:inh
 .q-ask::before,.q-ask::after{content:"";flex:0 1 46px;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
 .q-ask::after{background:linear-gradient(90deg,var(--line),transparent)}
 /* 「あなたなら、どうする？」は、選ぶまで文字が波のようにゆれる */
+.q-ask .al{display:block}
 .q-ask .ch{animation:wv 2.8s ease-in-out calc(var(--c) * .09s) infinite}
 @keyframes wv{0%,55%,100%{transform:none}28%{transform:translateY(-4px)}}
 .q.done .q-ask .ch{animation:none}
@@ -480,6 +487,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit;-webkit-text-stroke:inh
 .js .sv .mk-y,.js .svl .mk-y{background-size:0 .42em;transition:background-size 1.3s ease calc(var(--sd,0s) + .6s)}
 .js .sv.iv .mk-y,.js .svl.iv .mk-y{background-size:100% .42em}
 .r-tn{margin-top:16px;font-size:13px;line-height:1.95;text-wrap:pretty}
+.r-care{margin-top:22px;padding:15px 18px 16px;border:1px solid var(--line2);background:rgba(255,255,255,.05);text-align:left;font-size:13px;line-height:1.95;text-wrap:pretty}
+.r-care p + p{margin-top:7px}
 .r-tn b{display:inline-block;margin:0 .2em;padding:0 .7em;border:1px solid rgba(255,255,255,.8);border-radius:999px;background:rgba(255,255,255,.1);font-weight:500;line-height:1.7;white-space:nowrap}
 .sub{display:flex;align-items:center;gap:12px;margin:44px 0 14px;font:600 15px/1.6 var(--min);letter-spacing:.16em;text-shadow:var(--glow-s);white-space:nowrap}
 .sub::before,.sub::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line));transform-origin:100% 50%}
@@ -607,6 +616,9 @@ button{font:inherit;color:inherit;letter-spacing:inherit;-webkit-text-stroke:inh
   {/* ---- 物語（7話）。本文と題の出方は話ごとに替える ---- */}
   {SHINDAN_STORIES.map((s, i) => {
     const qc = lineStart + s.lines.length * lineStep + 0.5;
+    // 問いかけは1文字ずつゆらす。「\n」で分けた行ごとに1つの箱に入れる（文字の番号は行をまたいで続ける）
+    let ai = 0;
+    const askLines = s.ask.split('\n').map((l) => [...l].map((ch) => ({ ch, i: ai++ })));
     return (
       <section class="scr q" data-i={i} aria-labelledby={`q${i}-t`} hidden>
         <div class="wrap">
@@ -614,13 +626,13 @@ button{font:inherit;color:inherit;letter-spacing:inherit;-webkit-text-stroke:inh
           <h2 class={`q-t chs ${TITLE_MODES[i % 3]}`} id={`q${i}-t`} style="--d0:.25s" tabindex="-1" data-focus><span class="sr">{s.title}</span>{[...s.title].map((ch, ci) => <span class="ch" aria-hidden="true" style={`--c:${ci}`}>{ch}</span>)}</h2>
           <div class={`q-b lines ${LINE_MODES[i % 3]}`} style={`--d0:${lineStart}s;--st:${lineStep}s`}>{s.lines.map((l, li) => <span class={`ln${/[「」]/.test(l) ? ' say' : ''}${li === s.lines.length - 1 ? ' end' : ''}`} style={`--i:${li}`}>{l}</span>)}</div>
           <div class="q-c">
-            <p class="q-ask a" style={`--d:${qc.toFixed(2)}s`}><span class="sr">{s.ask}</span><span aria-hidden="true">{[...s.ask].map((ch, ci) => <span class="ch" style={`--c:${ci}`}>{ch}</span>)}</span></p>
+            <p class="q-ask a" style={`--d:${qc.toFixed(2)}s`}><span class="sr">{s.ask.replace(/\n/g, '')}</span><span aria-hidden="true">{askLines.map((l) => <span class="al">{l.map((c) => <span class="ch" style={`--c:${c.i}`}>{c.ch}</span>)}</span>)}</span></p>
             <div class="q-o">
               {s.options.map((o, oi) => (
                 <button type="button" class="opt" data-o={oi} style={`--d:${(qc + 0.3 + oi * 0.16).toFixed(2)}s`}><span class="opt-l"><J t={o.label} /></span>{o.sub && <span class="opt-s"><J t={o.sub} /></span>}</button>
               ))}
             </div>
-            <p class="q-af" aria-live="polite">{s.options.map((o, oi) => <span data-o={oi} hidden>{o.after.split(/(?<=。)/).map((x, xi) => <span class="ph" style={`--p:${xi}`}><J t={x} keep={KEEP_AFTER} /></span>)}</span>)}</p>
+            <p class="q-af" aria-live="polite">{s.options.map((o, oi) => <span data-o={oi} hidden>{o.after.split(/(?<=。)/).map((x, xi) => <span class="ph" style={`--p:${xi}`}><J t={x} keep={KEEP_AFTER} nowrap={NOWRAP_AFTER} /></span>)}</span>)}</p>
             <button type="button" class="nx" hidden><span>{i < N - 1 ? '次の物語へ' : '結果を見る'}</span><span class="arw" aria-hidden="true"><svg width="12" height="12"><use href="#arw"/></svg></span></button>
           </div>
         </div>
@@ -669,6 +681,14 @@ button{font:inherit;color:inherit;letter-spacing:inherit;-webkit-text-stroke:inh
           </div>
           {!ENDED && <p class="r-tn sv" data-at="6100">チケットサイトでは、<wbr><span class="nw">相手が<b>{r.p}</b>、</span><wbr><span class="nw">関係が<b>{r.rel}</b>の</span><wbr>チケットを<wbr>お選びください。</p>}
 
+          {/* 2026-12-26 読み合わせの指摘で追加：先に別のルートを買った方が気にしないように */}
+          {!ENDED && (
+            <div class="r-care sv" data-at="6150">
+              <p><J t={'あくまでも簡易的な診断です。\n結果は参考程度に、ご興味のあるルートをご自由にお選びください。'} keep={['あくまでも', '簡易的な診断です。', '参考程度に、', 'ご興味のある', 'ご自由に', 'お選びください。']} /></p>
+              <p><J t="体験はお一人おひとりの独立したものですが、お連れ様と同じルートを選んで物語を分かち合うことも、違うルートを選んで後から新しい視点を知ることもできます。" keep={['お一人おひとりの', '独立したものですが、', 'お連れ様と', '同じルートを', '分かち合うことも、', '違うルートを', '新しい視点を', '知ることもできます。']} /></p>
+            </div>
+          )}
+
           <h3 class="sub sv" data-at="6200"><span>結果をシェアする</span></h3>
           <div class="sh svg g-f" data-at="6300" data-share={r.key} data-text={r.shareText}>
             <a href={r.xHref} target="_blank" rel="noopener" data-sh="x"><svg aria-hidden="true"><use href="#xlogo"/></svg><span>Xでポスト</span></a>
@@ -684,7 +704,6 @@ button{font:inherit;color:inherit;letter-spacing:inherit;-webkit-text-stroke:inh
           </ul>
           <ul class="r-nt svg" data-at="6500">
             <li><J t="相手や関係を変えると、違う物語をたどれます（全6パターン）。" keep={['違う物語を', 'たどれます', '（全6パターン）。']} /></li>
-            <li><J t="お連れ様と結果が分かれたときは、それぞれの物語を巡って、体験のあとに語り合うのもおすすめです。" keep={['お連れ様と', 'おすすめです。', '語り合うのも']} /></li>
             <li><J t="診断の物語は、公演の内容とは別のお話です。" keep={['別のお話です。']} /></li>
           </ul>
         </div>
