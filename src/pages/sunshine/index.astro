@@ -28,6 +28,8 @@ import MustBring from '../../components/gensou/MustBring.astro';
 import Head from '../../components/gensou/Head.astro';
 import AppNotice from '../../components/gensou/AppNotice.astro';
 import { mediaItems } from '../../data/media';
+// 題名・販売ページ・開催日・券種の呼び名は、診断ページ（/sunshine/shindan/）と共通（2026-12-26。値は src/data/sunshine.ts で直す）
+import { SUNSHINE_TITLE, SUNSHINE_RESERVE_URL, SUNSHINE_MONTHS, SUNSHINE_DATES, SUNSHINE_PICK, sunshineEnded } from '../../data/sunshine';
 
 const readEnv = (name: string) => ((import.meta.env as Record<string, string | undefined>)[name] ?? process.env[name])?.trim() || undefined;
 const PREVIEW_PASSWORD = readEnv('GENSOU2_PREVIEW_PASSWORD');
@@ -54,8 +56,10 @@ for (const [k, v] of Object.entries(noIndexHeaders)) Astro.response.headers.set(
 // ---- 確定したら埋める項目 ----
 // 原稿の 🟥（未確定）に「要確認」の印を付けるか。本公開の前に false にし、未定の項目が残っていないか確認する
 const MARK_TBD = false; // 2026-12-19 ユーザーが残りの未確定項目をすべて確定し、「関係者確認用」の帯も削除の指示
-// チケット販売ページの URL（2026-12-17 ユーザーが確定：ESCAPE.ID）。null にすると、予約ボタンはページ内のチケット欄（#ticket）へ移動するだけになる
-const RESERVE_URL: string | null = 'https://escape.id/gensou-org/e-sunshine/';
+// チケット販売ページの URL（2026-12-17 ユーザーが確定：ESCAPE.ID）。値は src/data/sunshine.ts。null にすると、予約ボタンはページ内のチケット欄（#ticket）へ移動するだけになる
+const RESERVE_URL = SUNSHINE_RESERVE_URL;
+// 物語診断（2026-12-26 追加。チケットの相手と関係をどれにするか迷う人向けのサブページ）
+const SHINDAN_URL = '/sunshine/shindan/';
 const X_URL = 'https://x.com/Gennsousyuu';
 const X_ID = '@Gennsousyuu';
 const SERIES_URL = '/gensou/';
@@ -67,8 +71,8 @@ const MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIC
 const reserveHref = RESERVE_URL ?? '#ticket';
 const reserveAttrs = RESERVE_URL ? { target: '_blank', rel: 'noopener', 'data-track': 'ticket', 'data-show': 'gensou-minasoko' } : {};
 
-// 題名は「水族館とさかさまの月」（2026-12-19 ユーザー指示。それまでの仮題「水底の夢」は使わない。キービジュアルの題字・告知・プレスリリースと同じ）
-const TITLE = '午前零時の幻想集 第二夜「水族館とさかさまの月」';
+// 題名は「水族館とさかさまの月」（2026-12-19 ユーザー指示。それまでの仮題「水底の夢」は使わない。キービジュアルの題字・告知・プレスリリースと同じ）。値は src/data/sunshine.ts
+const TITLE = SUNSHINE_TITLE;
 // オープニングのコピー（2026-11-15 ユーザー指定。2026-12-15 の指示でも「今と同じように」）
 const OP_COPY = ['閉館後の水族館で', '1夜きりの物語体験を'];
 // キャッチ（2026-12-13 支給のモックの文言。1行ずつ浮かび上がる）
@@ -85,10 +89,8 @@ const YOU = [
   // 支給の文のとおり「イヤホンから…導きます。」のすぐ下の行に続ける（同じ段落）
   { s: 'イヤホンから聞こえる声は、物語の主人公である「あなた」を思い出の中へと導きます。', one: '何かを演じる必要はありません。', after: '声に耳を傾け、歩き、相手を見届けることが、この物語でのあなたの役目です。' },
 ];
-const PICK = [
-  { k: '相手', v: ['彼', '彼女'] },
-  { k: '関係', v: ['初恋', '家族', '親友'] },
-];
+// 相手＝彼・彼女、関係＝初恋・家族・親友（値は src/data/sunshine.ts。診断ページの結果と同じ呼び名にするため）
+const PICK = SUNSHINE_PICK;
 const EXP = [
   { k: '聴く', icon: 'i-ear', s: 'イヤホンから流れる声が、あなたを館内へ案内します。' },
   { k: '歩く', icon: 'i-walk', s: '閉館後の水族館で、\n水槽を見ながら進みます。' },
@@ -112,11 +114,8 @@ const LAST_END = (() => { const [h, m] = times[times.length - 1].split(':').map(
 // 2026-12-25 ユーザー指示：「耳元の声に導かれ」→「耳元の声と演者に導かれ」（リンクを貼ったときに出る説明文）
 const description = `閉館後のサンシャイン水族館で、耳元の声と演者に導かれて夜の水槽を巡る体験型イベント「午前零時の幻想集 第二夜『水族館とさかさまの月』」。2027年2月14日〜3月19日の全10日間、各日${times[0]}〜${times[times.length - 1]}の10分おきに集合、所要約70分。参加費5,800円（税込・水族館の入館料込み）。`;
 
-// ---- 開催日（原稿「開催概要・日程」）。2026-11-19 ユーザーより本確定の連絡（2月：14・21・23日／3月：4・11・12・16・17・18・19日の全10日間。曜日は暦で照合済み） ----
-const months = [
-  { m: '02', label: 'FEB', days: [{ d: 14, w: '日' }, { d: 21, w: '日' }, { d: 23, w: '火・祝' }] },
-  { m: '03', label: 'MAR', days: [{ d: 4, w: '木' }, { d: 11, w: '木' }, { d: 12, w: '金' }, { d: 16, w: '火' }, { d: 17, w: '水' }, { d: 18, w: '木' }, { d: 19, w: '金' }] },
-];
+// ---- 開催日（原稿「開催概要・日程」）。2026-11-19 ユーザーより本確定の連絡（2月：14・21・23日／3月：4・11・12・16・17・18・19日の全10日間。曜日は暦で照合済み）。値は src/data/sunshine.ts ----
+const months = SUNSHINE_MONTHS;
 
 // チケット欄の参加費と開催日の間に置く質問（2026-12-25 ユーザー支給の文。文は変えない。強調の印だけ足した）
 const QA_GROUP = {
@@ -274,9 +273,9 @@ const venueLd = {
   name: 'サンシャイン水族館',
   address: { '@type': 'PostalAddress', streetAddress: '東池袋3-1 サンシャインシティ ワールドインポートマートビル 屋上', addressLocality: '豊島区', addressRegion: '東京都', addressCountry: 'JP' },
 };
-const eventDates = months.flatMap((mo) => mo.days.map((d) => `2027-${mo.m}-${String(d.d).padStart(2, '0')}`));
-// 最終開催日を過ぎたら、予約ボタンを「本公演は終了しました」に替え、画面下の予約ボタンと構造化データの offers を外す（日本時間で判定。手で書き換えない）
-const ENDED = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10) > eventDates[eventDates.length - 1];
+const eventDates = SUNSHINE_DATES;
+// 最終開催日を過ぎたら、予約ボタンを「本公演は終了しました」に替え、画面下の予約ボタンと構造化データの offers を外す（日本時間で判定。手で書き換えない。診断ページの予約ボタンも同じ判定）
+const ENDED = sunshineEnded();
 const eventLd = {
   '@context': 'https://schema.org',
   '@type': 'EventSeries',
@@ -465,6 +464,12 @@ ul,ol{padding:0;list-style:none}
 /* 1行に収める文（いまは15字。字数を変えたら割る数も直す）。画面の幅から文字の大きさを決める（.wrap の左右の余白 24px×2 を引いた幅 ÷ 23.6） */
 .you-one{display:block;margin-top:2.05em;white-space:nowrap;letter-spacing:.04em;font-weight:600;font-size:min(1em,calc((min(100vw,560px) - 48px) / 16))}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);align-items:center;gap:10px 12px;margin:20px 0 22px;padding:20px 12px 18px;border:1px solid var(--line);background:rgba(255,255,255,.07)}
+.pick.pick-w{margin-bottom:0}
+/* 物語診断への入口（図・質問の枠の下にくっつく帯） */
+.pick-go{margin-bottom:22px}
+.tk-go{border-color:var(--line2)}
+.pick-go small,.tk-go small{font-size:.88em;letter-spacing:.06em}
+.pick-go span,.tk-go span{white-space:nowrap}
 .pick-g{display:contents}
 .pick-k{grid-column:2;font:400 12px/1 var(--min);letter-spacing:.3em;opacity:.85;white-space:nowrap}
 .pick-v{grid-column:3;justify-self:center;display:flex;gap:8px}
@@ -847,8 +852,8 @@ ul,ol{padding:0;list-style:none}
         {YOU.map((y) => (
           <>
             <p class="you-p fi"><Tx s={y.s} mark={MARK_TBD} />{'one' in y && <span class="you-one">{y.one}</span>}{'after' in y && <Tx s={y.after} mark={MARK_TBD} />}</p>
-            {'pick' in y && (
-              <div class="pick fi a-z" role="img" aria-label="相手は彼・彼女の2通り、関係は初恋・家族・親友の3通り。あわせて全6パターン">
+            {'pick' in y && (<>
+              <div class="pick pick-w fi a-z" role="img" aria-label="相手は彼・彼女の2通り、関係は初恋・家族・親友の3通り。あわせて全6パターン">
                 {PICK.map((g, gi) => (
                   <>
                     {gi > 0 && <span class="pick-x" aria-hidden="true">×</span>}
@@ -857,7 +862,9 @@ ul,ol{padding:0;list-style:none}
                 ))}
                 <span class="pick-eq" aria-hidden="true">全6パターン</span>
               </div>
-            )}
+              {/* 2026-12-26 追加：どの組み合わせにするか迷う人向けの物語診断（/sunshine/shindan/）への入口。図の下にくっつけた細い帯（地図の下の「Google マップで開く」と同じ形） */}
+              <a class="btn-o pick-go fi" href={SHINDAN_URL} data-track="show" data-show="gensou-shindan" data-place="minasoko-about"><span>迷ったら、物語診断で選ぶ<small>（約3分）</small></span><svg width="12" height="12" aria-hidden="true"><use href="#arw"/></svg></a>
+            </>)}
           </>
         ))}
       </div>
@@ -924,6 +931,7 @@ ul,ol{padding:0;list-style:none}
         <h3 class="tk-qh"><i aria-hidden="true">Q.</i><span><Tx s={QA_GROUP.q} mark={MARK_TBD} /></span></h3>
         {QA_GROUP.a.map((t) => <p class="tk-qa"><Tx s={t} mark={MARK_TBD} /></p>)}
       </div>
+      <a class="btn-o tk-go fi" href={SHINDAN_URL} data-track="show" data-show="gensou-shindan" data-place="minasoko-ticket"><span>迷ったら、物語診断で選ぶ<small>（約3分）</small></span><svg width="12" height="12" aria-hidden="true"><use href="#arw"/></svg></a>
 
       <h3 class="sub fi">開催日<small>全10日間</small></h3>
       <div class="cal">

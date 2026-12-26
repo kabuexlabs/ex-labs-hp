@@ -255,6 +255,11 @@ const stats = (() => {
         <p style="margin:0 0 6px;font-weight:700">公演詳細ページへのクリック <strong>{mSum('show')}</strong>（公演-掲載箇所）</p>
         <ul style="margin:0;padding-left:1.2em;line-height:1.9">{mByCat('show').map(([k, n]) => <li>{k}：<strong>{n}</strong></li>)}</ul>
       </div>
+      <div>
+        {/* 2026-12-26 追加：/sunshine/shindan/。start＝開始、done-<相手>-<関係>＝結果まで到達、a<話>-<選択肢>＝各話の答え（0が上の選択肢）、share-<方法>＝共有、retry＝やり直し */}
+        <p style="margin:0 0 6px;font-weight:700">物語診断（サンシャイン水族館）の利用 開始 <strong>{mByCat('quiz').find(([k]) => k === 'start')?.[1] ?? 0}</strong>／結果まで <strong>{mByCat('quiz').filter(([k]) => k.startsWith('done-')).reduce((a, [, n]) => a + n, 0)}</strong></p>
+        <ul style="margin:0;padding-left:1.2em;line-height:1.9">{mByCat('quiz').map(([k, n]) => <li>{k}：<strong>{n}</strong></li>)}</ul>
+      </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;font-size:13px;margin-top:14px;padding-top:12px;border-top:1px dotted rgba(51,48,43,.25)">
       <div>
